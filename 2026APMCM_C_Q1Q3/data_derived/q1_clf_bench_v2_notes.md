@@ -1,0 +1,15 @@
+# Q1 classifier benchmark v2 (in-fold standardization) - notes
+- Setup: 108 calls (flat 44 / mod 40 / tv 24), 8 classifiers x 3 feature sets, LeaveOneOut (108 folds, no KFold); every random seed is 0.
+- S1 = Duration, F01, Fpeak, Q25, Q50, Q75; S2 = S1 + has_F02 + has_pulse; S3 = S2 + PulseRate median-imputed inside each training fold (reference only).
+- F02 is never imputed: its 84 missing values are exactly the flat+mod calls, so missingness itself is the signal; Location (105/3) is not a feature.
+- StandardScaler is fitted inside each training fold (Pipeline) for LDA, LOGREG, SVC-RBF and KNN; RF/ET/HGB and GNB stay unscaled (trees are scale-invariant, GNB's per-class Gaussians are too, and flags are 0/1).
+- Metrics: accuracy, macro-F1, balanced accuracy and per-class F1 (flat/mod/tv); ci_low/ci_high are a 95% percentile bootstrap (2000 resamples) of LOOCV accuracy only.
+- Folds are evaluated in parallel worker processes with single-threaded fits (this sandbox blocks joblib thread pools), and fit_time_s sums the CPU seconds inside the 108 fits (scaler included, prediction excluded).
+- LOGREG converged within max_iter=5000 on every fold after standardization; no iteration-cap warning was raised.
+- Random baseline for three balanced classes is 1/3 = 33.3%; the best model per set beats it by S1 +19.4 pp, S2 +61.1 pp, S3 +61.1 pp.
+- Best per feature set (accuracy / macro-F1 / balanced accuracy): S1 = et (0.528 / 0.476 / 0.481); S2 = logreg (0.944 / 0.952 / 0.950); S3 = logreg (0.944 / 0.952 / 0.950).
+- Mean accuracy over the 8 models: S1 = 0.466, S2 = 0.931 (+46.4 pp), S3 = 0.927 (-0.3 pp vs S2); S1 -> S2 improves 8/8 models.
+- Best overall: logreg on S2_plus_flags (accuracy 0.944, balanced 0.950; per-class F1 flat 0.936, mod 0.919, tv 1.000; 1.4 CPU-s).
+- Recommendation: logreg + S2_plus_flags.
+- Reason (accuracy / balanced accuracy / cost / interpretability): accuracy 0.944 (102/108, level with the best S2 accuracy, so cost and interpretability decide); balanced accuracy 0.950; 1.4 CPU-s for 108 fits; and standardized linear coefficients are directly interpretable.
+- All 8 models completed all 108 folds on all 3 feature sets (24 combinations); no model was skipped.

@@ -1,0 +1,9 @@
+measure,kw_p_fdr,rf_importance_rank,kept
+duration,0.408052,4,False
+F01,0.0310061,5,False
+has_F02,,1,True
+Fpeak,0.0129572,3,True
+Q25,0.408052,6,False
+Q50,0.0804951,7,False
+Q75,0.771175,8,False
+PulseRate,,2,True

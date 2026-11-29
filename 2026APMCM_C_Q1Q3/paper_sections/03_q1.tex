@@ -1,0 +1,126 @@
+\section{Call Types: Acoustic Characterisation and Classification}
+\label{sec:q1}
+
+\subsection{Descriptive Statistics}
+
+Table~\ref{tab:q1desc} reports the median and interquartile range ($Q_1$--$Q_3$) for the
+eight acoustic measures by call type. We report medians rather than means because several
+measures are right-skewed at this sample size ($n=108$), so the mean is pulled by outliers.
+Two cells are structurally empty: the second fundamental $F_{02}$ is present only in two-voice
+calls, and pulse rate is absent in flat calls. This is not missing data in the usual sense but a
+defining property of the call type, and we treat it as a feature rather than imputing it
+(Section~\ref{sec:q1clf}).
+
+We argue that this missingness is biological rather than an artefact of the recording chain.
+The second fundamental $F_{02}$ arises only when two sound sources are active, and among the
+three call types only the two-voice call has two sources, so flat and modulated calls have no
+second fundamental to record. The pulse-rate pattern corroborates this reading: flat calls are
+a continuous, unpulsed tone and carry no pulse rate at all, whereas modulated and two-voice
+calls do. Both absences therefore align with the vocal mechanism of each call type, not with a
+recording threshold. Throughout, we assume that the missingness of $F_{02}$ (and of pulse rate
+in flat calls) reflects vocal structure rather than a recording limit, and we encode it with an
+indicator rather than imputing it.
+
+\begin{table}[!htbp]
+  \centering
+  \caption{Acoustic measures by call type (median $[Q_1$--$Q_3]$).}
+  \label{tab:q1desc}
+  \begin{tabular}{@{}lccc@{}}
+    \toprule
+    Measure & flat ($n=44$) & modulated ($n=40$) & two-voice ($n=24$) \\
+    \midrule
+    Duration (s)      & 0.367 [0.315--0.432] & 0.394 [0.349--0.446] & 0.383 [0.344--0.462] \\
+    $F_{01}$ (Hz)     & 298 [267--310] & 287 [272--299] & 275 [264--282] \\
+    $F_{\text{peak}}$ (Hz) & 916 [826--964] & 831 [285--907] & 830 [296--913] \\
+    $Q_{25}$ (Hz)     & 538 [468--622] & 501 [460--557] & 495 [407--587] \\
+    $Q_{50}$ (Hz)     & 908 [826--937] & 865 [822--900] & 845 [827--892] \\
+    $Q_{75}$ (Hz)     & 1099 [986--1196] & 1098 [1030--1151] & 1083 [1018--1119] \\
+    Pulse rate (Hz)   & --   & 28.4 [21.7--35.7] & 31.1 [27.5--35.3] \\
+    $F_{02}$ (Hz)     & --   & --   & 304 [300--316] \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\begin{figure}[!htbp]
+  \centering
+  \includegraphics[width=0.95\textwidth]{figures/F2.pdf}
+  \caption{Distribution of acoustic measures across the three call types. Peak frequency
+  separates flat calls from modulated and two-voice calls, while the presence of a second
+  fundamental separates two-voice calls from both.}
+  \label{fig:q1dist}
+\end{figure}
+
+\subsection{Nonparametric Tests}
+
+Because the measures are non-normal and the groups are unbalanced, we apply two nonparametric
+procedures: a Kruskal--Wallis test across the three call types, followed by pairwise
+Mann--Whitney $U$ tests with Benjamini--Hochberg control of the false discovery rate. We report
+both the corrected $p$-values and Cliff's delta as an effect size, since with $n=108$ a
+significant $p$-value alone says little about practical separation.
+
+Across the three call types, the Kruskal--Wallis test is significant after FDR correction for
+two continuous measures: the first fundamental $F_{01}$ ($p=0.031$) and peak frequency
+$F_{\text{peak}}$ ($p=0.013$). Duration, the spectral quartiles $Q_{25}/Q_{50}/Q_{75}$, and pulse
+rate do not reach significance. Pairwise Mann--Whitney tests localise the peak-frequency
+difference: flat calls have a substantially higher $F_{\text{peak}}$ than modulated calls
+(Cliff's $\delta=0.41$, $p=0.024$), while the flat--two-voice comparison is marginal after
+correction ($\delta=0.38$, $p=0.062$). The first fundamental similarly separates flat from
+two-voice calls ($\delta=0.40$, $p=0.062$). The pattern is therefore bimodal: flat calls are
+distinguished along a continuous axis (higher $F_{\text{peak}}$ and $F_{01}$), while two-voice
+calls are distinguished structurally (the second harmonic is present only there).
+
+\subsection{Classification}
+\label{sec:q1clf}
+
+We benchmark eight classifiers under leave-one-out cross-validation: a random forest
+\cite{breiman2001}, extremely randomised trees, histogram gradient boosting, linear
+discriminant analysis, multinomial logistic regression, an RBF support vector machine,
+$k$-nearest neighbours, and Gaussian naive Bayes. The four scale-sensitive models (LDA,
+logistic regression, SVM, $k$NN) are wrapped in a pipeline that standardises features
+\emph{within each training fold}, so no information from the held-out call reaches the model.
+Each classifier is evaluated on three feature sets: the six continuous measures ($S_1$), $S_1$
+plus the two missingness indicators for $F_{02}$ and pulse rate ($S_2$), and $S_2$ plus the
+median-imputed pulse rate ($S_3$).
+
+\begin{figure}[!htbp]
+  \centering
+  \includegraphics[width=0.95\textwidth]{figures/F3_bench_v2.pdf}
+  \caption{Leave-one-out accuracy of eight classifiers on three feature sets. On continuous
+  measures alone no classifier exceeds 52.8\%, close to the 33.3\% chance level; adding the two
+  structural indicators lifts every classifier above 90\%, and the leading six fall within one
+  or two calls of each other.}
+  \label{fig:q1clf}
+\end{figure}
+
+On $S_1$ the eight classifiers range from 38.9\% to 52.8\% (best: extremely randomised trees),
+against a 33.3\% chance level for three balanced classes. Adding the two indicators raises the
+mean accuracy across classifiers from 46.6\% to 93.1\% ($+46.4$ percentage points), and all
+eight improve. On $S_2$ the leading group---multinomial logistic regression and Gaussian naive
+Bayes at 94.4\%, random forest, extremely randomised trees, SVM and $k$NN at 93.5\%---differs by
+at most one call, while LDA reaches 90.7\%. A single leave-one-out step is $1/108 \approx 0.93$
+percentage points and the bootstrap interval of the leaders spans the whole 93.5--94.4\% band,
+so we do not rank them. $S_3$ lies 0.3 points below $S_2$ on average, confirming that an imputed
+pulse rate adds nothing once its missingness is encoded.
+
+The gain is concentrated in the two-voice class: its $F_1$ rises from 0.11--0.33 on $S_1$ to
+0.98--1.00 on $S_2$, whereas flat and modulated calls remain the confusable pair ($F_1$ 0.92 and
+0.91). Both model families have precedent in this literature: discriminant analysis has been
+applied to the call repertoire of this species \cite{favaro2014,favaro2015}, and tree-based
+ensembles to call discrimination in a closely related seabird \cite{thiebault2019}. Our
+benchmark indicates that, once the structural indicators are available, the choice among
+well-tuned classifiers matters far less than the decision to encode missingness as a feature.
+
+The difference between feature sets is not a gradient of acoustic similarity. With the six
+continuous measures alone, the best classifier reaches 52.8\% in the three-way task, and a
+binary flat-versus-modulated discrimination attains 67.9\% (57 of 84 correct; LDA 57.1\%). The
+two single-source call types are therefore only partially separable along the continuous
+acoustic axis, and the jump to 93--94\% is carried almost entirely by structural missingness---
+the presence of a second fundamental and of pulse rate---rather than by graded shifts in the
+measured quantities.
+
+\subsection{Key Acoustic Quantities Passed Downstream}
+
+We retain the measures that are both informative and highly ranked by the classifier: the
+presence of $F_{02}$, pulse rate, and peak frequency $F_{\text{peak}}$. These enter the
+degradation models of Section~\ref{sec:q2} as the quantities whose fidelity must be preserved
+over distance.

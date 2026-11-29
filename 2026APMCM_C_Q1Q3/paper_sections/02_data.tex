@@ -1,0 +1,71 @@
+\section{Data and Preprocessing}
+\label{sec:data}
+
+\subsection{Data Sources}
+
+The dataset comprises 11 comma-separated files organised into three families
+(Table~\ref{tab:data}). All analyses were performed in Python 3.13 with NumPy, SciPy,
+scikit-learn and Matplotlib.
+
+\begin{table}[!htbp]
+  \centering
+  \caption{Structure of the 11 data files.}
+  \label{tab:data}
+  \begin{tabular}{@{}llll@{}}
+    \toprule
+    File & Unit of observation & Shape & Used in \\
+    \midrule
+    Data01 & one sea-surface call (8 acoustic measures) & $108 \times 11$ & Section~\ref{sec:q1} \\
+    Data02 & one playback trial (behaviour) & $278 \times 40$ & Section~\ref{sec:q3} \\
+    Data03--05 & spectrogram correlation (flat / mod / tv) & $300 \times 7$ each & Section~\ref{sec:q2} \\
+    Data06--08 & amplitude-spectrum correlation (flat / mod / tv) & $300 \times 7$ each & Section~\ref{sec:q2} \\
+    Data09--11 & envelope correlation (flat / mod / tv) & $300 \times 7$ each & Section~\ref{sec:q2} \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+Data03--11 are stored in wide format with one column per distance
+(4, 8, 16, 32, 64, 128, 256~m) and one row per bootstrap replicate; they are reshaped to long
+format before modelling. Data01 records eight acoustic measures per call: duration, the first
+and second fundamental frequencies $F_{01}$ and $F_{02}$, peak frequency $F_{\text{peak}}$, the
+spectral quartiles $Q_{25}$, $Q_{50}$, $Q_{75}$, and pulse rate, together with sampling date,
+location, and the call type (flat, modulated, or two-voice).
+
+\subsection{Missingness and Covariates}
+
+Table~\ref{tab:missing} reports the missing values in Data01. Two measures are structurally
+incomplete: $F_{02}$ is present in all 24 two-voice calls and absent in every flat and modulated
+call (84 missing in total), and pulse rate is absent in all 44 flat calls but present in most
+modulated (34/40) and two-voice (20/24) calls. No other measure is missing.
+
+\begin{table}[!htbp]
+  \centering
+  \caption{Missing values in Data01 ($n=108$), by call type.}
+  \label{tab:missing}
+  \begin{tabular}{@{}lcccc@{}}
+    \toprule
+    Measure & flat (44) & modulated (40) & two-voice (24) & Total missing \\
+    \midrule
+    $F_{02}$          & 44 & 40 & 0 & 84 \\
+    Pulse rate        & 44 & 6  & 4 & 54 \\
+    All other measures & 0  & 0  & 0 & 0 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+This is a missing-not-at-random (MNAR) pattern in which the missingness is itself determined by
+the call type; we therefore treat it as a feature (Section~\ref{sec:q1}) and never impute it.
+
+Two covariates cannot enter the models. First, location is extremely imbalanced: 105 calls come
+from False Bay and only 3 from Sea Point, so location would overfit or be unidentifiable and is
+excluded. Second, peak frequency in modulated calls is bimodal (median 831~Hz but first quartile
+285~Hz), reflecting a mix of low- and high-frequency modulated calls; we keep all observations
+and note this in the interpretation of Section~\ref{sec:q1}.
+
+\subsection{Playback Design}
+
+Data02 is a paired design: each of 139 experiments contributes one natural-call trial and one
+control trial, giving 278 rows. Trials are nested in context (after foraging 36, commuting 65,
+searching 38), in playback track, and in distance (13 levels from 5 to 200~m). All models in
+Section~\ref{sec:q3} therefore use standard errors clustered by experiment identifier, and we
+treat the pairing explicitly where it affects inference.

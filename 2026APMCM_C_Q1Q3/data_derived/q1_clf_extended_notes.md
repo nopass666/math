@@ -1,0 +1,15 @@
+# Q1 extended classifier benchmark - notes
+- Setup: 108 calls (flat 44 / mod 40 / tv 24), 8 classifiers x 3 feature sets, LeaveOneOut (108 folds, no KFold); every random seed is 0.
+- S1 = Duration, F01, Fpeak, Q25, Q50, Q75; S2 = S1 + has_F02 + has_pulse; S3 = S2 + PulseRate median-imputed inside each training fold (reference only).
+- F02 is never imputed: its 84 missing values are exactly the flat+mod calls, so missingness itself is the signal; Location (105/3) is not a feature.
+- Metrics: accuracy, macro-F1, balanced accuracy; ci_low/ci_high are a 95% percentile bootstrap (2000 resamples) of LOOCV accuracy only.
+- Folds are evaluated in parallel worker processes with single-threaded fits (this sandbox blocks joblib thread pools; n_jobs does not change seeded forests), and fit_time_s sums the CPU seconds inside the 108 fits (prediction excluded).
+- Models use the raw unscaled features as specified, so SVC-RBF, KNN and LOGREG are handicapped relative to tree ensembles; S3's PulseRate is imputed from the training fold only.
+- Best per feature set (accuracy / macro-F1 / balanced accuracy): S1 = et (0.528 / 0.476 / 0.481); S2 = logreg (0.944 / 0.952 / 0.950); S3 = gnb (0.944 / 0.952 / 0.950).
+- Mean accuracy over the 8 models: S1 = 0.473, S2 = 0.796 (+32.3 pp), S3 = 0.795 (-0.1 pp vs S2); S1 -> S2 improves 6/8 models.
+- Best overall combination: logreg on S2_plus_flags (accuracy 0.944, macro-F1 0.952, balanced accuracy 0.950, fit_time 208.47 s).
+- Recommendation: et + S2_plus_flags.
+- Reason: it has the highest mean balanced accuracy across S1 and S2 (0.712), its S2 score (0.935 accuracy / 0.942 balanced) is only 1 call(s) behind the best raw accuracy and inside the CI; it does not depend on feature scaling and 108 fits cost 114 CPU-s and it is 26% cheaper to fit than RF; S3 adds nothing over S2.
+- Caveat: LOOCV accuracy moves in steps of 1/108 (0.93 pp), so gaps of 1-2 calls (under ~3 pp) are within bootstrap noise and model ranks are not decisive.
+- LOGREG hit the 5000-iteration cap in 73/108/108 folds (S1/S2/S3): unscaled inputs leave its coefficients approximate, so read its accuracy as a lower-bound reference.
+- All 8 models completed all 108 folds on all 3 feature sets (24 combinations); no model was skipped.

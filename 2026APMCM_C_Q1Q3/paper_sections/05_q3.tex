@@ -1,0 +1,124 @@
+\section{Behavioural Responses in Playback Experiments}
+\label{sec:q3}
+
+\subsection{Overall Response Rates}
+
+Natural calls elicit a response in \textbf{64.7\%} of trials against \textbf{12.9\%} for control
+sounds (risk difference 51.8 percentage points, 95\% CI [43.2, 60.4]). Because the design is
+paired---each experiment plays one natural call and one control---we use McNemar's exact test as
+the primary comparison and report Fisher's exact test only as an unpaired control
+(Table~\ref{tab:q3rate}).
+
+\begin{table}[!htbp]
+  \centering
+  \caption{Response rates by stimulus type (\%) and paired (McNemar) $p$-values.}
+  \label{tab:q3rate}
+  \begin{tabular}{@{}lccc@{}}
+    \toprule
+    Behaviour & natural call & control & McNemar $p$ \\
+    \midrule
+    Any response & 64.7 & 12.9 & $7.7\times10^{-20}$ \\
+    Head up      & 39.6 & 9.4  & $1.3\times10^{-10}$ \\
+    Vocalise     & 54.7 & 3.6  & $1.5\times10^{-19}$ \\
+    Approach     & 16.5 & \textbf{0.0} & $2.4\times10^{-7}$ \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+The approach row is not a small effect but a \emph{complete separation}: 23 of 139 natural-call
+trials elicited approach, and no control trial did. A standard logistic regression cannot
+estimate a finite coefficient under such separation, so for this outcome we fit the model on the
+natural-call group only (flat call type as reference) and flag the separation explicitly rather
+than allowing an unstable estimate to enter the model.
+
+\begin{figure}[!htbp]
+  \centering
+  \includegraphics[width=0.95\textwidth]{figures/F6.pdf}
+  \caption{Response rates by context and stimulus type. The call--control gap holds in every
+  context, but the raw rates are noisy because each cell holds 36--65 trials.}
+  \label{fig:q3rate}
+\end{figure}
+
+\subsection{What Predicts a Response}
+
+We fit a logistic model for any response on call type, context, distance and group size, with
+standard errors clustered by experiment identifier to respect the paired design. Effects are
+reported as odds ratios with 95\% confidence intervals.
+
+Playing a natural call multiplies the odds of a response by \textbf{16.05 [8.37, 30.78]} relative
+to the control sound. Decomposing the natural-call effect by call type, flat, modulated and
+two-voice calls all raise the odds of a response relative to control (odds ratios 13.07, 15.30 and
+19.88, all $p<0.001$), but they do \emph{not} differ among themselves: modulated versus flat is
+1.17 ($p=0.73$) and two-voice versus flat is 1.52 ($p=0.34$). Distance has a weak and
+non-significant effect on the response odds (odds ratio 0.997 per metre, $p=0.46$), as does
+context (commuting 0.84, searching 1.83, both $p>0.2$); group size has a small negative effect
+(0.944 per additional bird, $p=0.006$). The behaviour is therefore driven almost entirely by
+\emph{whether} the sound is a conspecific call, not by the call type or by range.
+
+\subsection{Response Combinations}
+
+Each trial yields one of $2^3=8$ combinations of head-up, vocalisation and approach, and we
+compare the empirical distributions for natural calls and controls with a permutation test
+(10000 relabellings) because several cells are empty.
+
+The distributions are strongly separated ($p=10^{-4}$ for the dominant cells). Controls sit almost
+entirely in the no-response cell (87.1\%); natural calls spread that mass into response cells,
+led by vocalise-only (20.9\%), head-up plus vocalise (20.1\%), and all three behaviours (10.1\%),
+each of which is essentially absent in controls. Approach-containing cells are empty in controls
+and rare in calls, consistent with the complete separation above. Because each experiment is a
+pair, the comparison is reported per combination as a probability difference rather than a single
+omnibus statistic.
+
+\subsection{Response Latency}
+
+Latency is observed only when a response occurs. Trials without a response are right-censored,
+not zero; however, the observation window of a non-responder is not recorded in the data, so a
+censored survival model cannot be identified without inventing a censoring time. We therefore
+model latency in two stages: the response probability (Section~\ref{sec:q3} above) and, among
+responders only, the latency itself---a quantity we report \emph{conditionally on responding}. As
+the problem emphasises, absence of a response does not imply absence of perception.
+
+\begin{figure}[!htbp]
+  \centering
+  \includegraphics[width=0.85\textwidth]{figures/F7.pdf}
+  \caption{Kaplan--Meier curves of heads-up latency by playback distance, with censored trials
+  (no response) marked as ticks. Survival falls fastest at 50~m, but the curves are close,
+  reflecting a weak distance effect on how quickly birds respond.}
+  \label{fig:q3lat}
+\end{figure}
+
+Fitting a Weibull accelerated-failure-time model to responders at the median group size of 8
+birds gives the latencies in Table~\ref{tab:q3pred}.
+
+\begin{table}[!htbp]
+  \centering
+  \caption{Predicted heads-up latency (s, conditional on responding) at group size 8, by call
+  type and distance. Entries marked with a dagger have zero observed events at that distance and
+  are model-based only.}
+  \label{tab:q3pred}
+  \begin{tabular}{@{}lccc@{}}
+    \toprule
+    Call type & 50~m & 100~m & 150~m \\
+    \midrule
+    flat      & 1.85 & 2.15 & 2.43$^\dagger$ \\
+    modulated & 1.75 & 1.95$^\dagger$ & 2.25$^\dagger$ \\
+    two-voice & 2.36 & 2.83 & 3.07 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+The zero-event cells (flat at 150~m, modulated at 100~m and 150~m; 3, 5 and 3 trials
+respectively) are identified by the model only and should be read as extrapolations. Single-cell
+comparisons against the raw median are limited by sample size: flat at 50~m has an empirical
+conditional median of 6.0~s across only three responders, while the model gives 1.85~s; the two
+agree at the population level (the overall conditional median is 2.0~s), and the discrepancy is a
+small-sample artefact, not a model failure.
+
+The substantive finding is that distance acts weakly on \emph{both} stages of the response.
+Between 50 and 150~m the predicted latency rises by only about 30\% (from 1.8--2.4~s to
+2.2--3.1~s), and the response probability falls only slightly (0.73 to 0.67). Distance therefore
+controls how far a call can be \emph{recognised} (the fidelity $F$ of Section~\ref{sec:q2}) far
+more than it controls whether a bird is willing to respond or how quickly it does so. This
+decoupling of fidelity and responsiveness is the point at which the acoustic (Section~\ref{sec:q1}),
+propagation (Section~\ref{sec:q2}) and behavioural (this section) analyses meet, and it is the
+basis of the communication index of Section~\ref{sec:q4}.
