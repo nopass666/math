@@ -58,9 +58,9 @@ rec("T78", "1240; 0.00128195; 0.0243571; 0.409091",
     close(r.U, 1240) and close(r.p_raw, 0.00128195) and close(r.p_bh, 0.0243571) and close(r.cliff_delta, 0.409091),
     "q1_pairwise_effects.Fpeak flat-mod")
 r = prow("F01", "all", "flat", "tv")
-rec("T79", "737.5; 0.00729473; 0.0618156; 0.396780",
+rec("T79", "737.5; 0.00729473; 0.0618154; 0.396780",
     f"{r.U}; {r.p_raw}; {r.p_bh}; {r.cliff_delta}",
-    close(r.U, 737.5) and close(r.p_raw, 0.00729473) and close(r.p_bh, 0.0618156) and close(r.cliff_delta, 0.396780),
+    close(r.U, 737.5) and close(r.p_raw, 0.00729473) and close(r.p_bh, 0.0618154) and close(r.cliff_delta, 0.396780),
     "q1_pairwise_effects.F01 flat-tv")
 r = prow("Fpeak", "high_mode_ge500Hz", "flat", "mod")
 rec("T80", "0.139767; 0.419301; 0.220000",

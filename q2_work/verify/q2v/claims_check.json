@@ -1,0 +1,492 @@
+{
+  "upstream_columns": [
+    "call_type",
+    "model",
+    "model_label",
+    "n_parameters",
+    "sse",
+    "rmse",
+    "r2",
+    "aicc",
+    "observation_aicc",
+    "observation_rmse",
+    "loo_rmse",
+    "monotonic_violation",
+    "boundary_ok",
+    "parameters_json",
+    "aicc_rank_within_type",
+    "selected_global_model"
+  ],
+  "upstream_shape": [
+    51,
+    16
+  ],
+  "upstream_model_table": [
+    {
+      "call_type": "flat",
+      "n_rows": 17,
+      "n_unique_models": 17,
+      "models": [
+        "exp1_anchor",
+        "exp2",
+        "exp2_floor_anchor",
+        "exp3_floor",
+        "gompertz3_anchor",
+        "gompertz4",
+        "hill3_anchor",
+        "hill3_upper1",
+        "hill4",
+        "logistic3_anchor",
+        "logistic3_upper1",
+        "logistic4",
+        "power1_anchor",
+        "power2",
+        "weibull3_anchor",
+        "weibull3_upper1",
+        "weibull4"
+      ],
+      "n_unique_aicc6": 16,
+      "duplicate_aicc_groups": {
+        "-41.373527": [
+          "logistic3_anchor",
+          "logistic3_upper1"
+        ]
+      }
+    },
+    {
+      "call_type": "mod",
+      "n_rows": 17,
+      "n_unique_models": 17,
+      "models": [
+        "exp1_anchor",
+        "exp2",
+        "exp2_floor_anchor",
+        "exp3_floor",
+        "gompertz3_anchor",
+        "gompertz4",
+        "hill3_anchor",
+        "hill3_upper1",
+        "hill4",
+        "logistic3_anchor",
+        "logistic3_upper1",
+        "logistic4",
+        "power1_anchor",
+        "power2",
+        "weibull3_anchor",
+        "weibull3_upper1",
+        "weibull4"
+      ],
+      "n_unique_aicc6": 16,
+      "duplicate_aicc_groups": {
+        "-34.653918": [
+          "logistic3_anchor",
+          "logistic3_upper1"
+        ]
+      }
+    },
+    {
+      "call_type": "tv",
+      "n_rows": 17,
+      "n_unique_models": 17,
+      "models": [
+        "exp1_anchor",
+        "exp2",
+        "exp2_floor_anchor",
+        "exp3_floor",
+        "gompertz3_anchor",
+        "gompertz4",
+        "hill3_anchor",
+        "hill3_upper1",
+        "hill4",
+        "logistic3_anchor",
+        "logistic3_upper1",
+        "logistic4",
+        "power1_anchor",
+        "power2",
+        "weibull3_anchor",
+        "weibull3_upper1",
+        "weibull4"
+      ],
+      "n_unique_aicc6": 14,
+      "duplicate_aicc_groups": {
+        "-27.065414": [
+          "logistic3_anchor",
+          "logistic3_upper1"
+        ],
+        "-20.171095": [
+          "gompertz4",
+          "logistic4"
+        ],
+        "-20.171094": [
+          "hill4",
+          "weibull4"
+        ]
+      }
+    }
+  ],
+  "anchor_vs_upper1_params": {
+    "flat": {
+      "n_parameters": [
+        3.0,
+        3.0
+      ],
+      "sse": [
+        0.0025680879216195,
+        0.0025680879216195
+      ],
+      "rmse": [
+        0.0191538430370646,
+        0.0191538430370646
+      ],
+      "observation_aicc": [
+        -9725.52849601546,
+        -9725.52849601546
+      ],
+      "observation_rmse": [
+        0.0835311293776854,
+        0.0835311293776854
+      ],
+      "loo_rmse": [
+        0.0313288254836942,
+        0.0313288225229588
+      ],
+      "monotonic_violation": [
+        0.0,
+        0.0
+      ],
+      "aicc_rank_within_type": [
+        3.0,
+        2.0
+      ]
+    },
+    "mod": {
+      "n_parameters": [
+        3.0,
+        3.0
+      ],
+      "sse": [
+        0.0067066909109263,
+        0.0067066909109263
+      ],
+      "rmse": [
+        0.0309531694913606,
+        0.0309531694913606
+      ],
+      "observation_aicc": [
+        -10502.338686071816,
+        -10502.338686071816
+      ],
+      "observation_rmse": [
+        0.0751504121938052,
+        0.0751504121938052
+      ],
+      "loo_rmse": [
+        0.0392971990917684,
+        0.0392971980304879
+      ],
+      "monotonic_violation": [
+        0.0,
+        0.0
+      ],
+      "aicc_rank_within_type": [
+        2.0,
+        1.0
+      ]
+    },
+    "tv": {
+      "n_parameters": [
+        3.0,
+        3.0
+      ],
+      "sse": [
+        0.0198296388314388,
+        0.0198296388314515
+      ],
+      "rmse": [
+        0.0532241068252761,
+        0.0532241068252931
+      ],
+      "observation_aicc": [
+        -9363.271696308342,
+        -9363.271696307824
+      ],
+      "observation_rmse": [
+        0.080570322874423,
+        0.0805703228744343
+      ],
+      "loo_rmse": [
+        0.1213376323842496,
+        0.1213376341221706
+      ],
+      "monotonic_violation": [
+        0.0,
+        0.0
+      ],
+      "aicc_rank_within_type": [
+        3.0,
+        4.0
+      ]
+    }
+  },
+  "complete_vs_equal": [
+    {
+      "call_type": "flat",
+      "rows": 2100,
+      "all_family_missing": 140,
+      "not_complete": 140,
+      "n_both": 1960,
+      "max_abs_diff": 0.0,
+      "equal_nan_but_complete_nan_same_mask": true
+    },
+    {
+      "call_type": "mod",
+      "rows": 2100,
+      "all_family_missing": 70,
+      "not_complete": 70,
+      "n_both": 2030,
+      "max_abs_diff": 0.0,
+      "equal_nan_but_complete_nan_same_mask": true
+    },
+    {
+      "call_type": "tv",
+      "rows": 2100,
+      "all_family_missing": 240,
+      "not_complete": 240,
+      "n_both": 1860,
+      "max_abs_diff": 0.0,
+      "equal_nan_but_complete_nan_same_mask": true
+    }
+  ],
+  "complete_vs_equal_totals": {
+    "rows": 6300,
+    "all_family_missing": 450,
+    "n_both": 5850,
+    "max_abs_diff": 0.0
+  },
+  "pair_mismatch": {
+    "n": 139,
+    "n_mismatch": 90,
+    "n_matched": 49,
+    "median_gap": 20.0,
+    "max_gap": 150.0
+  },
+  "q3_columns": [
+    "model",
+    "behavior",
+    "term",
+    "odds_ratio",
+    "ci_low",
+    "ci_high",
+    "p_value",
+    "n_obs"
+  ],
+  "q3_models": [
+    "A_pooled",
+    "B_control_ref",
+    "B_flat_ref"
+  ],
+  "q3_B_flat_ref": [
+    {
+      "behavior": "any",
+      "Intercept": {
+        "or": 3.582258348613184,
+        "p": 0.0337018973119475
+      },
+      "CallType=control": {
+        "or": 0.0765396814368677,
+        "p": 2.0795578676526665e-11
+      },
+      "CallType=mod": {
+        "or": 1.171276734585533,
+        "p": 0.7321416539933164
+      },
+      "CallType=tv": {
+        "or": 1.5214270361000666,
+        "p": 0.3348143226477011
+      },
+      "Context=commuting": {
+        "or": 0.8495165866338846,
+        "p": 0.7206964843965933
+      },
+      "Context=searching": {
+        "or": 1.7938747245806286,
+        "p": 0.2478269474893039
+      },
+      "Distance": {
+        "or": 0.9969244540939396,
+        "p": 0.4583515932295448
+      },
+      "Npenguins": {
+        "or": 0.94192380264312,
+        "p": 0.0054194037274854
+      }
+    },
+    {
+      "behavior": "vocal",
+      "Intercept": {
+        "or": 1.329274556264098,
+        "p": 0.6593991287083814
+      },
+      "CallType=control": {
+        "or": 0.0191835755902962,
+        "p": 5.676940712971855e-10
+      },
+      "CallType=mod": {
+        "or": 0.7877932474108842,
+        "p": 0.6172962513010025
+      },
+      "CallType=tv": {
+        "or": 1.1717324507239362,
+        "p": 0.7166263147670704
+      },
+      "Context=commuting": {
+        "or": 0.8173594366824931,
+        "p": 0.6410691024205735
+      },
+      "Context=searching": {
+        "or": 2.579943573095224,
+        "p": 0.0917471378141756
+      },
+      "Distance": {
+        "or": 1.0049530301203902,
+        "p": 0.2240413638095444
+      },
+      "Npenguins": {
+        "or": 0.9453995837573146,
+        "p": 0.0340076778507948
+      }
+    },
+    {
+      "behavior": "headsup",
+      "Intercept": {
+        "or": 3.039295501701572,
+        "p": 0.0642341029072309
+      },
+      "CallType=control": {
+        "or": 0.1244099617185491,
+        "p": 2.0183885783216738e-07
+      },
+      "CallType=mod": {
+        "or": 1.032765154068606,
+        "p": 0.9408474282147642
+      },
+      "CallType=tv": {
+        "or": 0.6258035971678866,
+        "p": 0.2757442020478755
+      },
+      "Context=commuting": {
+        "or": 1.1140207098395043,
+        "p": 0.8159746915365175
+      },
+      "Context=searching": {
+        "or": 1.065990365045364,
+        "p": 0.9079308490942908
+      },
+      "Distance": {
+        "or": 0.9892785523521456,
+        "p": 0.0650962058363571
+      },
+      "Npenguins": {
+        "or": 0.9415393220617252,
+        "p": 0.0040885246500523
+      }
+    },
+    {
+      "behavior": "approach",
+      "Intercept": {
+        "or": 0.2609340312852559,
+        "p": 0.2508939875570056
+      },
+      "CallType=mod": {
+        "or": 3.183135244548269,
+        "p": 0.0948037005821397
+      },
+      "CallType=tv": {
+        "or": 2.538148189723369,
+        "p": 0.1398572470458315
+      },
+      "Context=commuting": {
+        "or": 0.9268468914857892,
+        "p": 0.9024045692897072
+      },
+      "Context=searching": {
+        "or": 1.6599674620222635,
+        "p": 0.5267998901413249
+      },
+      "Distance": {
+        "or": 0.988142658166039,
+        "p": 0.1652801773830329
+      },
+      "Npenguins": {
+        "or": 0.9696707324866344,
+        "p": 0.4477058032562976
+      }
+    }
+  ],
+  "q3_distance_or": {
+    "any": 0.9969244540939396,
+    "vocal": 1.0049530301203902,
+    "headsup": 0.9892785523521456,
+    "approach": 0.988142658166039
+  },
+  "q3_distance_p": {
+    "any": 0.4583515932295448,
+    "vocal": 0.2240413638095444,
+    "headsup": 0.0650962058363571,
+    "approach": 0.1652801773830329
+  },
+  "q3_calltype_terms": {
+    "any": {
+      "CallType=control": {
+        "or": 0.0765396814368677,
+        "p": 2.0795578676526665e-11
+      },
+      "CallType=mod": {
+        "or": 1.171276734585533,
+        "p": 0.7321416539933164
+      },
+      "CallType=tv": {
+        "or": 1.5214270361000666,
+        "p": 0.3348143226477011
+      }
+    },
+    "vocal": {
+      "CallType=control": {
+        "or": 0.0191835755902962,
+        "p": 5.676940712971855e-10
+      },
+      "CallType=mod": {
+        "or": 0.7877932474108842,
+        "p": 0.6172962513010025
+      },
+      "CallType=tv": {
+        "or": 1.1717324507239362,
+        "p": 0.7166263147670704
+      }
+    },
+    "headsup": {
+      "CallType=control": {
+        "or": 0.1244099617185491,
+        "p": 2.0183885783216738e-07
+      },
+      "CallType=mod": {
+        "or": 1.032765154068606,
+        "p": 0.9408474282147642
+      },
+      "CallType=tv": {
+        "or": 0.6258035971678866,
+        "p": 0.2757442020478755
+      }
+    },
+    "approach": {
+      "CallType=mod": {
+        "or": 3.183135244548269,
+        "p": 0.0948037005821397
+      },
+      "CallType=tv": {
+        "or": 2.538148189723369,
+        "p": 0.1398572470458315
+      }
+    }
+  }
+}

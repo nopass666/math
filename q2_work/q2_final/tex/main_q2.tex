@@ -1,0 +1,119 @@
+% !Mode:: "TeX:UTF-8"
+%% Main file for the Q2 paper section, 2026 APMCM Problem C.
+%% Compile inside this directory:  pdflatex main_q2.tex  (twice)
+\documentclass{apmcmthesis}
+
+\usepackage{url}
+\usepackage{booktabs}
+\graphicspath{{../figures/}{figures/}}
+
+\newcommand{\doi}[1]{\url{https://doi.org/#1}}
+
+%%%%%%%%%%%% Fill in the competition information %%%%%%%%%%%%
+\tihao{C}
+\baominghao{apmcm263XXXXX}
+
+\begin{document}
+
+% compact layout for the Q2 section (body target 7--8 pages)
+\linespread{1.0}\selectfont
+\setlength{\textfloatsep}{7pt plus 2pt minus 2pt}
+\setlength{\intextsep}{7pt plus 2pt minus 2pt}
+\setlength{\floatsep}{7pt plus 2pt minus 2pt}
+
+\pagestyle{frontmatterstyle}
+
+\begin{abstract}
+Sea-surface calls are the main acoustic channel by which African penguins
+maintain contact at sea, but an effective communication range requires both a
+similarity measure that decays with distance and evidence that the similarity
+is behaviourally usable. Using the nine propagation files (three call types,
+three acoustic representations, 300 replicate rows, seven distances from 4 to
+256~m) we build an equal-weight Fisher-$z$ composite fidelity $F(d)$ and fit a
+four-parameter logistic to flat, modulated (mod) and two-voice (tv) calls. We
+report the point estimate, a same-estimator bootstrap interval, a
+$k$-profile range and a model-form range separately. At $F=0.50$ the effective
+distances are 92.46~m for flat (same-estimator 95\% CI 90.52--94.50;
+$k$-profile 84.68--106.81; model-form 89.41--92.46), 144.65~m for mod
+(140.39--149.17; 128.12--180.08; 144.65--158.34) and 131.77~m for tv
+(131.68--131.86; 128.22--204.09; 131.76--173.05); at $F=0.70$ they are 48.88,
+93.59 and 127.17~m. The narrow tv interval is only the sampling error of the
+mean curve: its steepness is not identified ($k=0.44$, profile 0.0062 to
+$>50$), so 131.8~m is not a precise turning point. At 256~m all three types
+have observations ($n=290/300/210$; means 0.176/0.251/0.279; maxima
+0.317/0.386/0.419) and no observed value exceeds 0.5; the old ``$\ge 256$~m
+right-censored'' claim is withdrawn because it was an extrapolation of refits
+that lacked the 256~m observation. In the playback layer the identifiable
+contrast is call versus control (vocal odds ratio 48.14, 95\% CI
+17.13--135.30; heads-up 6.59, 3.55--12.22; approach structurally separated),
+whereas the within-call fidelity slope is weak (vocal $-1.61$, $p=0.189$;
+heads-up 2.33, $p=0.068$; approach 4.98, $p=0.065$). A no-fidelity model beats
+the shipped vocal model by $\Delta$BIC $=27.37$, so the vocal linked distances
+are not estimable; the heads-up and approach projections are model-dependent
+tendencies, not measured behavioural ranges. Q3's direct distance odds ratios
+are null (0.9969 any, $p=0.458$; 1.005 vocal, $p=0.224$; 0.9893 heads-up,
+$p=0.065$; 0.9881 approach, $p=0.165$) and call types do not differ, so Q2's
+behavioural projections are not validated by Q3. The robust conclusions are:
+flat degrades earliest and is worst at long range; mod is furthest under the
+loose criterion; tv is best under the strict criterion and has the highest
+far-field floor; the mod--tv ordering is a tendency, not an established
+ranking.
+
+\keywords{acoustic fidelity\quad four-parameter logistic\quad effective
+communication range\quad $k$-profile\quad model-form uncertainty\quad
+call-indicator model\quad behavioural identifiability}
+\end{abstract}
+
+\newpage
+\tableofcontents
+
+\newpage
+\pagestyle{mainmatterstyle}
+\setcounter{page}{1}
+
+% 11pt body for the compact Q2 section (abstract keeps 12pt)
+\fontsize{11}{13.2}\selectfont
+\input{04_q2_v2.tex}
+
+% References
+\begin{thebibliography}{99}
+\bibitem{thiebault2026} Thiebault A, Huetz C, Aubin T, Pichegru L,
+Carpenter-Kling T, McInnes A, Charrier I. Contact and recruit --- the importance
+of acoustic communication in the foraging strategy of a flightless seabird.
+\emph{Open Research Europe} 6:343, 2026. Version 1; peer review: awaiting peer
+review. \doi{10.12688/openreseurope.24618.1}
+
+\bibitem{mcinnes2020} McInnes AM, Thiebault A, Cloete T, Pichegru L, Aubin T,
+McGeorge C, Pistorius PA. Social context and prey composition are associated
+with calling behaviour in a diving seabird. \emph{Ibis} 162(3):1047--1059, 2020.
+\doi{10.1111/ibi.12806}
+
+\bibitem{favaro2014} Favaro L, Ozella L, Pessani D. The vocal repertoire of the
+African penguin (\emph{Spheniscus demersus}): structure and function of calls.
+\emph{PLoS ONE} 9(7):e103460, 2014. \doi{10.1371/journal.pone.0103460}
+
+\bibitem{favaro2015} Favaro L, Gamba M, Alfieri C, Pessani D, McElligott AG.
+Vocal individuality cues in the African penguin (\emph{Spheniscus demersus}): a
+source--filter theory approach. \emph{Scientific Reports} 5:17255, 2015.
+\doi{10.1038/srep17255}
+
+\bibitem{aubin2000} Aubin T, Jouventin P, Hildebrand C. Penguins use the
+two-voice system to recognize each other. \emph{Proceedings of the Royal Society
+of London B} 267(1448):1081--1087, 2000. \doi{10.1098/rspb.2000.1112}
+
+\bibitem{aubin2002} Aubin T, Jouventin P. Localisation of an acoustic signal in
+a noisy environment: the display call of the king penguin
+(\emph{Aptenodytes patagonicus}). \emph{Journal of Experimental Biology}
+205(24):3793--3798, 2002. \doi{10.1242/jeb.205.24.3793}
+
+\bibitem{kondo2009} Kondo N, Watanabe S. Contact calls: information and social
+function. \emph{Japanese Psychological Research} 51(3):197--208, 2009.
+\doi{10.1111/j.1468-5884.2009.00399.x}
+
+\bibitem{zenodo} Thiebault A. African penguins sea-surface vocalisations and
+playback experiment at sea. Zenodo data set, 2026.
+\doi{10.5281/zenodo.21376649}
+
+\end{thebibliography}
+
+\end{document}

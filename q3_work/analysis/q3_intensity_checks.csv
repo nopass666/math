@@ -1,0 +1,17 @@
+check,n,detail
+vocal_responders,81,VocalYesNo=1; all VocalNcalls>=1
+vocal_zeros_among_responders,0,none: counts are strictly positive by construction
+vocal_inconsistent_flag0_but_ncalls,4,"VocalYesNo=0 but VocalNcalls>=1; excluded from primary, included in sensitivity"
+vocal_control_responders,5,very small control cell; call-vs-control IRRs are imprecise
+vocal_plus_sensitivity_n,85,primary responders plus the 4 inconsistent rows = legacy latency definition
+headsup_responders,68,HeadsUpYesNo=1; legacy latency set is identical
+headsup_zeros_among_responders,0,none
+headsup_at_60s,4,4/55 call + 0/13 control; possible observation ceiling
+headsup_at_60s_call,4,4/55 call responders at exactly 60 s
+headsup_control_responders,13,control cell is small
+approach_responders,23,ApproachYesNo=1; all call trials
+approach_control_responders,0,structural zero: no control approach
+approach_zeros_among_responders,0,none
+approach_at_60s,7,7/23 call responders at exactly 60 s; sensitivity excludes these
+approach_legacy_extra_zero_duration,5,latency non-missing adds 5 ApproachYesNo=0 rows with ApproachDuration=0; a duration model cannot use them without treating no-response as zero
+vocal_legacy_extra_positive,4,the 4 extra vocal rows all have VocalNcalls>=1; legacy latency set = plus model

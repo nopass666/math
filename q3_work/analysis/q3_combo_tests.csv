@@ -1,0 +1,24 @@
+model,test,combo,chi2,df,p_value,p_bh,n_obs,n_clusters,note
+firth_mnlogit_8cat,call_vs_control_joint,C100,4.924987736907558,3,0.17737303992697637,0.17737303992697637,278,139,Wald test flat=mod=tv=0 for this combination
+firth_mnlogit_8cat,calltype_within_joint,C100,1.3560355143197877,2,0.5076222262510641,0.6987495289205375,278,139,Wald test mod=flat and tv=flat within call trials
+firth_mnlogit_8cat,call_vs_control_avg,C100,2.7826643464879393,1,0.09528952738562695,0.09528952738562695,278,139,average of flat/mod/tv vs control
+firth_mnlogit_8cat,call_vs_control_joint,C010,26.72447501683066,3,6.724689565262856e-06,7.845471159473333e-06,278,139,Wald test flat=mod=tv=0 for this combination
+firth_mnlogit_8cat,calltype_within_joint,C010,3.161338853133737,2,0.20583725914374398,0.4802869380020693,278,139,Wald test mod=flat and tv=flat within call trials
+firth_mnlogit_8cat,call_vs_control_avg,C010,20.95607951408982,1,4.699341389171565e-06,5.482564954033492e-06,278,139,average of flat/mod/tv vs control
+firth_mnlogit_8cat,call_vs_control_joint,C001,77.03602679781667,3,1.3263495580447564e-16,3.094815635437765e-16,278,139,Wald test flat=mod=tv=0 for this combination
+firth_mnlogit_8cat,calltype_within_joint,C001,4.324587194506619,2,0.11506091476442713,0.40271320167549496,278,139,Wald test mod=flat and tv=flat within call trials
+firth_mnlogit_8cat,call_vs_control_avg,C001,44.00374045357139,1,3.277489421129714e-11,7.647475315969334e-11,278,139,average of flat/mod/tv vs control
+firth_mnlogit_8cat,call_vs_control_joint,C110,287.5671966649692,3,4.879651723852979e-62,3.415756206697085e-61,278,139,Wald test flat=mod=tv=0 for this combination
+firth_mnlogit_8cat,calltype_within_joint,C110,1.025227217029715,2,0.5989281676461751,0.6987495289205375,278,139,Wald test mod=flat and tv=flat within call trials
+firth_mnlogit_8cat,call_vs_control_avg,C110,272.8673500789489,1,2.69150250877873e-61,1.884051756145111e-60,278,139,average of flat/mod/tv vs control
+firth_mnlogit_8cat,call_vs_control_joint,C101,33.03930315242546,3,3.159774569812804e-07,4.4236843977379256e-07,278,139,Wald test flat=mod=tv=0 for this combination
+firth_mnlogit_8cat,calltype_within_joint,C101,0.30017382540175885,2,0.8606331732208795,0.8606331732208795,278,139,Wald test mod=flat and tv=flat within call trials
+firth_mnlogit_8cat,call_vs_control_avg,C101,31.848521693093623,1,1.6667648003615177e-08,2.3334707205061246e-08,278,139,average of flat/mod/tv vs control
+firth_mnlogit_8cat,call_vs_control_joint,C011,51.16013738396857,3,4.5224752889064324e-11,7.914331755586257e-11,278,139,Wald test flat=mod=tv=0 for this combination
+firth_mnlogit_8cat,calltype_within_joint,C011,15.838652868722162,2,0.0003636471842699123,0.002545530289889386,278,139,Wald test mod=flat and tv=flat within call trials
+firth_mnlogit_8cat,call_vs_control_avg,C011,40.546755581951096,1,1.9196702401122683e-10,3.3594229201964697e-10,278,139,average of flat/mod/tv vs control
+firth_mnlogit_8cat,call_vs_control_joint,C111,158.45549022314106,3,3.948539655622478e-34,1.3819888794678674e-33,278,139,Wald test flat=mod=tv=0 for this combination
+firth_mnlogit_8cat,calltype_within_joint,C111,1.0319747916507713,2,0.596910916196361,0.6987495289205375,278,139,Wald test mod=flat and tv=flat within call trials
+firth_mnlogit_8cat,call_vs_control_avg,C111,153.95032641240675,1,2.3745675749033805e-35,8.310986512161832e-35,278,139,average of flat/mod/tv vs control
+firth_mnlogit_8cat,global_call_vs_control,ALL,565.2579554297719,21,3.1828084194745624e-106,3.1828084194745624e-106,278,139,all 21 call-type-vs-control coefficients = 0
+firth_mnlogit_8cat,global_calltype_within,ALL,31.20285258677789,14,0.005192113542696903,0.005192113542696903,278,139,all 14 within-call CallType contrasts = 0

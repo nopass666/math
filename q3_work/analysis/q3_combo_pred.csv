@@ -1,0 +1,65 @@
+model,prob_type,call_type,combo,combo_label,prob,ci_low,ci_high,observed_prob,n_group,note
+firth_mnlogit_8cat,marginal_standardized,control,C000,No response,0.8369637999358656,0.700387750848556,0.8672269862988558,0.8705035971223022,139,prediction averaged over the observed covariate mix of this group
+firth_mnlogit_8cat,reference_profile,control,C000,No response,0.8305113860289983,0.6273694510084412,0.91250664049011,,139,"Context=after, Distance=50 m, Npenguins=10"
+firth_mnlogit_8cat,marginal_standardized,control,C100,Heads-up only,0.09959792842114694,0.06213198591445793,0.18995906948960728,0.09352517985611511,139,prediction averaged over the observed covariate mix of this group
+firth_mnlogit_8cat,reference_profile,control,C100,Heads-up only,0.1249305182026252,0.047967282278415006,0.28347013048131636,,139,"Context=after, Distance=50 m, Npenguins=10"
+firth_mnlogit_8cat,marginal_standardized,control,C010,Vocal only,0.04015382107457933,0.01747367473254097,0.10071240852027198,0.03597122302158273,139,prediction averaged over the observed covariate mix of this group
+firth_mnlogit_8cat,reference_profile,control,C010,Vocal only,0.02177665715434964,0.0044901875483205275,0.09764274281432671,,139,"Context=after, Distance=50 m, Npenguins=10"
+firth_mnlogit_8cat,marginal_standardized,control,C001,Approach only,0.005496971634352701,0.004797142833572865,0.10851338940032236,0.0,139,prediction averaged over the observed covariate mix of this group
+firth_mnlogit_8cat,reference_profile,control,C001,Approach only,0.005067304595201048,0.002014145084321185,0.011477571996710421,,139,"Context=after, Distance=50 m, Npenguins=10"
+firth_mnlogit_8cat,marginal_standardized,control,C110,Heads-up + vocal,0.0037698342701604597,0.00343399860638594,0.004990627553676702,0.0,139,prediction averaged over the observed covariate mix of this group
+firth_mnlogit_8cat,reference_profile,control,C110,Heads-up + vocal,0.0024671575073651713,0.0008503924345464767,0.0067909155710136875,,139,"Context=after, Distance=50 m, Npenguins=10"
+firth_mnlogit_8cat,marginal_standardized,control,C101,Heads-up + approach,0.005413568761142927,0.004535052934415194,0.013016158895200103,0.0,139,prediction averaged over the observed covariate mix of this group
+firth_mnlogit_8cat,reference_profile,control,C101,Heads-up + approach,0.010785929684744252,0.003197657765147599,0.03525016322422645,,139,"Context=after, Distance=50 m, Npenguins=10"
+firth_mnlogit_8cat,marginal_standardized,control,C011,Vocal + approach,0.004702913504119597,0.0041610176994417245,0.030665693854790926,0.0,139,prediction averaged over the observed covariate mix of this group
+firth_mnlogit_8cat,reference_profile,control,C011,Vocal + approach,0.0018758029684435946,3.0934077978915086e-05,0.07119185481739831,,139,"Context=after, Distance=50 m, Npenguins=10"
+firth_mnlogit_8cat,marginal_standardized,control,C111,All three,0.003901162398632367,0.0036030944379046624,0.00669608042193166,0.0,139,prediction averaged over the observed covariate mix of this group
+firth_mnlogit_8cat,reference_profile,control,C111,All three,0.0025852438582729615,0.0008375600120448025,0.006816126593488877,,139,"Context=after, Distance=50 m, Npenguins=10"
+firth_mnlogit_8cat,marginal_standardized,flat,C000,No response,0.36250104472877265,0.22794866103309958,0.4609139531440436,0.3958333333333333,48,prediction averaged over the observed covariate mix of this group
+firth_mnlogit_8cat,reference_profile,flat,C000,No response,0.3562889480888685,0.14436861710827603,0.5508668126710765,,48,"Context=after, Distance=50 m, Npenguins=10"
+firth_mnlogit_8cat,marginal_standardized,flat,C100,Heads-up only,0.04909835338637756,0.01409184103287226,0.14650749209051617,0.041666666666666664,48,prediction averaged over the observed covariate mix of this group
+firth_mnlogit_8cat,reference_profile,flat,C100,Heads-up only,0.06663926170008248,0.014358296371235296,0.2074986141894206,,48,"Context=after, Distance=50 m, Npenguins=10"
+firth_mnlogit_8cat,marginal_standardized,flat,C010,Vocal only,0.16183186059999663,0.07892389786936369,0.26039449382395313,0.16666666666666666,48,prediction averaged over the observed covariate mix of this group
+firth_mnlogit_8cat,reference_profile,flat,C010,Vocal only,0.13805867448151204,0.0389998825669207,0.301348959758968,,48,"Context=after, Distance=50 m, Npenguins=10"
+firth_mnlogit_8cat,marginal_standardized,flat,C001,Approach only,0.015199941348180446,0.012189584348240197,0.06987475606559776,0.0,48,prediction averaged over the observed covariate mix of this group
+firth_mnlogit_8cat,reference_profile,flat,C001,Approach only,0.023545319718480315,0.004251008061270727,0.08102980543136916,,48,"Context=after, Distance=50 m, Npenguins=10"
+firth_mnlogit_8cat,marginal_standardized,flat,C110,Heads-up + vocal,0.2945780220134583,0.1684583810985076,0.39602846168103367,0.3125,48,prediction averaged over the observed covariate mix of this group
+firth_mnlogit_8cat,reference_profile,flat,C110,Heads-up + vocal,0.2735463152790764,0.10426966320689143,0.46212780770629713,,48,"Context=after, Distance=50 m, Npenguins=10"
+firth_mnlogit_8cat,marginal_standardized,flat,C101,Heads-up + approach,0.033433417078229145,0.015350479363710662,0.08410699671133384,0.020833333333333332,48,prediction averaged over the observed covariate mix of this group
+firth_mnlogit_8cat,reference_profile,flat,C101,Heads-up + approach,0.05968607439045316,0.007329309714166077,0.3546487494712194,,48,"Context=after, Distance=50 m, Npenguins=10"
+firth_mnlogit_8cat,marginal_standardized,flat,C011,Vocal + approach,0.012068443831243206,0.010663248461011169,0.06336575760425595,0.0,48,prediction averaged over the observed covariate mix of this group
+firth_mnlogit_8cat,reference_profile,flat,C011,Vocal + approach,0.0070291603269358105,0.00013312290232454224,0.1867451918431903,,48,"Context=after, Distance=50 m, Npenguins=10"
+firth_mnlogit_8cat,marginal_standardized,flat,C111,All three,0.07128891701374207,0.02706993653577139,0.17855281948217638,0.0625,48,prediction averaged over the observed covariate mix of this group
+firth_mnlogit_8cat,reference_profile,flat,C111,All three,0.07520624601459112,0.014332527914667081,0.2480231318590082,,48,"Context=after, Distance=50 m, Npenguins=10"
+firth_mnlogit_8cat,marginal_standardized,mod,C000,No response,0.3190707106075531,0.16146790859181373,0.4158843420611186,0.36363636363636365,33,prediction averaged over the observed covariate mix of this group
+firth_mnlogit_8cat,reference_profile,mod,C000,No response,0.3079492118978591,0.07870522214809295,0.4794415456616799,,33,"Context=after, Distance=50 m, Npenguins=10"
+firth_mnlogit_8cat,marginal_standardized,mod,C100,Heads-up only,0.1204088791596909,0.04067839956836559,0.25889869965413537,0.12121212121212122,33,prediction averaged over the observed covariate mix of this group
+firth_mnlogit_8cat,reference_profile,mod,C100,Heads-up only,0.1590943238099569,0.028929100399358025,0.34358095107710734,,33,"Context=after, Distance=50 m, Npenguins=10"
+firth_mnlogit_8cat,marginal_standardized,mod,C010,Vocal only,0.09223295367588341,0.028179017901086692,0.22562390855694073,0.09090909090909091,33,prediction averaged over the observed covariate mix of this group
+firth_mnlogit_8cat,reference_profile,mod,C010,Vocal only,0.08338186608021612,0.011417560331142641,0.2633827739497102,,33,"Context=after, Distance=50 m, Npenguins=10"
+firth_mnlogit_8cat,marginal_standardized,mod,C001,Approach only,0.019341545150724854,0.01377624047576426,0.16353235529989107,0.0,33,prediction averaged over the observed covariate mix of this group
+firth_mnlogit_8cat,reference_profile,mod,C001,Approach only,0.023152932761776487,0.0065743277743626986,0.03259586299648106,,33,"Context=after, Distance=50 m, Npenguins=10"
+firth_mnlogit_8cat,marginal_standardized,mod,C110,Heads-up + vocal,0.171810730968328,0.07263608782079647,0.2929529230687616,0.18181818181818182,33,prediction averaged over the observed covariate mix of this group
+firth_mnlogit_8cat,reference_profile,mod,C110,Heads-up + vocal,0.15483307613922295,0.029096802848665587,0.3527849979059321,,33,"Context=after, Distance=50 m, Npenguins=10"
+firth_mnlogit_8cat,marginal_standardized,mod,C101,Heads-up + approach,0.05038012278505529,0.015736144454655272,0.19039982868882216,0.030303030303030304,33,prediction averaged over the observed covariate mix of this group
+firth_mnlogit_8cat,reference_profile,mod,C101,Heads-up + approach,0.09472545077343772,0.013472432617057049,0.3028623196517823,,33,"Context=after, Distance=50 m, Npenguins=10"
+firth_mnlogit_8cat,marginal_standardized,mod,C011,Vocal + approach,0.10483499174132553,0.04543053289258131,0.29062495092978824,0.09090909090909091,33,prediction averaged over the observed covariate mix of this group
+firth_mnlogit_8cat,reference_profile,mod,C011,Vocal + approach,0.059675186377295276,0.0011618429848023156,0.7028188137780287,,33,"Context=after, Distance=50 m, Npenguins=10"
+firth_mnlogit_8cat,marginal_standardized,mod,C111,All three,0.12192006591143885,0.04711732219388928,0.23327136513848518,0.12121212121212122,33,prediction averaged over the observed covariate mix of this group
+firth_mnlogit_8cat,reference_profile,mod,C111,All three,0.11718795216023532,0.02239667113664985,0.2401146053826579,,33,"Context=after, Distance=50 m, Npenguins=10"
+firth_mnlogit_8cat,marginal_standardized,tv,C000,No response,0.28002870133906954,0.15208494968188752,0.3656218561363022,0.3103448275862069,58,prediction averaged over the observed covariate mix of this group
+firth_mnlogit_8cat,reference_profile,tv,C000,No response,0.270856566869877,0.09266490380065458,0.4488527186061519,,58,"Context=after, Distance=50 m, Npenguins=10"
+firth_mnlogit_8cat,marginal_standardized,tv,C100,Heads-up only,0.07255435640378585,0.028896714070135884,0.15663920080747798,0.06896551724137931,58,prediction averaged over the observed covariate mix of this group
+firth_mnlogit_8cat,reference_profile,tv,C100,Heads-up only,0.10099854754705624,0.03042018741805699,0.21049250336577735,,58,"Context=after, Distance=50 m, Npenguins=10"
+firth_mnlogit_8cat,marginal_standardized,tv,C010,Vocal only,0.2853652235383323,0.16274062481269935,0.36699636730271157,0.3103448275862069,58,prediction averaged over the observed covariate mix of this group
+firth_mnlogit_8cat,reference_profile,tv,C010,Vocal only,0.2426319212712245,0.08837258756075533,0.40066636193011074,,58,"Context=after, Distance=50 m, Npenguins=10"
+firth_mnlogit_8cat,marginal_standardized,tv,C001,Approach only,0.03718143541545738,0.022997973520976683,0.14490676874957553,0.017241379310344827,58,prediction averaged over the observed covariate mix of this group
+firth_mnlogit_8cat,reference_profile,tv,C001,Approach only,0.04934529033633809,0.006133511949737314,0.22133286084079198,,58,"Context=after, Distance=50 m, Npenguins=10"
+firth_mnlogit_8cat,marginal_standardized,tv,C110,Heads-up + vocal,0.12106859948674428,0.056670416863675396,0.22301110244008784,0.1206896551724138,58,prediction averaged over the observed covariate mix of this group
+firth_mnlogit_8cat,reference_profile,tv,C110,Heads-up + vocal,0.1139196431748377,0.031240369804338725,0.27273827082249175,,58,"Context=after, Distance=50 m, Npenguins=10"
+firth_mnlogit_8cat,marginal_standardized,tv,C101,Heads-up + approach,0.030025590110215956,0.009480183150501982,0.1168865310327364,0.017241379310344827,58,prediction averaged over the observed covariate mix of this group
+firth_mnlogit_8cat,reference_profile,tv,C101,Heads-up + approach,0.06698900657337276,0.015541923146066117,0.18681177966460674,,58,"Context=after, Distance=50 m, Npenguins=10"
+firth_mnlogit_8cat,marginal_standardized,tv,C011,Vocal + approach,0.048614597126558357,0.024801251580916443,0.1658455522660627,0.034482758620689655,58,prediction averaged over the observed covariate mix of this group
+firth_mnlogit_8cat,reference_profile,tv,C011,Vocal + approach,0.02525163065266625,0.0006290702153673787,0.41263313644421035,,58,"Context=after, Distance=50 m, Npenguins=10"
+firth_mnlogit_8cat,marginal_standardized,tv,C111,All three,0.1251614965798363,0.06053419585579295,0.24386345540468668,0.1206896551724138,58,prediction averaged over the observed covariate mix of this group
+firth_mnlogit_8cat,reference_profile,tv,C111,All three,0.13000739357462748,0.03724791892667113,0.2859307084937849,,58,"Context=after, Distance=50 m, Npenguins=10"

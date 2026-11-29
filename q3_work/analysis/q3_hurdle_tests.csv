@@ -1,0 +1,9 @@
+model,test,combo,chi2,df,p_value,p_bh,note
+hurdle_stage1_any,calltype_3df,ALL,68.86537134767715,3,7.46774706031086e-15,2.987098824124344e-14,flat=mod=tv=0 (cluster-robust Wald)
+hurdle_stage1_any,within_call_2df,ALL,0.9371998276701345,2,0.6258779381751821,0.6258779381751821,"flat=mod=tv, common call effect retained (cluster-robust Wald)"
+hurdle_stage1_any,context_2df,ALL,3.349425762961995,2,0.18736196685035222,0.37472393370070445,commuting=searching=0 (cluster-robust Wald)
+hurdle_stage1_any,distance_1df,ALL,0.5499170407151939,1,0.4583515932295472,0.6111354576393963,Distance coefficient = 0 (cluster-robust Wald)
+hurdle_stage2_profile,calltype_2df,VO_only,2.8810222416935063,2,0.23680669090825213,0.45014596823222525,mod=flat and tv=flat for this profile
+hurdle_stage2_profile,calltype_2df,HU_VO,2.1717308948359717,2,0.3376094761741689,0.45014596823222525,mod=flat and tv=flat for this profile
+hurdle_stage2_profile,calltype_2df,anyAP,0.3284251843703801,2,0.8485616051373868,0.8485616051373868,mod=flat and tv=flat for this profile
+hurdle_stage2_profile,calltype_global,ALL,9.329217440145653,6,0.15589204827695546,0.45014596823222525,all 6 CallType coefficients across the three profile equations = 0 (cluster-robust Wald)

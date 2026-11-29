@@ -1,0 +1,21 @@
+call_type,outcome,prob,n_trials,n_responders,note
+control,none,0.8705035971223022,139,18,1 - P(any response)
+control,HU_only,0.09352517985611508,139,18,conditional profile is empirical for control (n=18 responders)
+control,VO_only,0.035971223021582725,139,18,conditional profile is empirical for control (n=18 responders)
+control,HU_VO,0.0,139,18,conditional profile is empirical for control (n=18 responders)
+control,anyAP,0.0,139,18,conditional profile is empirical for control (n=18 responders)
+flat,none,0.39583333333333326,48,29,1 - P(any response)
+flat,HU_only,0.04166666666666667,48,29,model-based conditional profile
+flat,VO_only,0.16666666666666669,48,29,model-based conditional profile
+flat,HU_VO,0.3125,48,29,model-based conditional profile
+flat,anyAP,0.08333333333333334,48,29,model-based conditional profile
+mod,none,0.36363636363636365,33,21,1 - P(any response)
+mod,HU_only,0.1212121212121212,33,21,model-based conditional profile
+mod,VO_only,0.09090909090909093,33,21,model-based conditional profile
+mod,HU_VO,0.1818181818181818,33,21,model-based conditional profile
+mod,anyAP,0.2424242424242424,33,21,model-based conditional profile
+tv,none,0.31034482758620674,58,40,1 - P(any response)
+tv,HU_only,0.06896551724137931,58,40,model-based conditional profile
+tv,VO_only,0.31034482758620696,58,40,model-based conditional profile
+tv,HU_VO,0.1206896551724138,58,40,model-based conditional profile
+tv,anyAP,0.18965517241379315,58,40,model-based conditional profile

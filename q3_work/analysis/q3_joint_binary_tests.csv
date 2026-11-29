@@ -1,0 +1,7 @@
+model,test,chi2,df,p_value,p_bh,note
+binary_heads_up,calltype_3df,35.38344782016072,3,1.0109123704082498e-07,1.0109123704082498e-07,flat=mod=tv=0 (cluster-robust Wald)
+binary_heads_up,within_call_2df,1.5773492093025132,2,0.4544467178676568,0.6816700768014852,"flat=mod=tv, common call effect retained (cluster-robust Wald)"
+binary_vocal,calltype_3df,47.6386610007019,3,2.5419169127303914e-10,3.812875369095587e-10,flat=mod=tv=0 (cluster-robust Wald)
+binary_vocal,within_call_2df,0.6874527501105894,2,0.70912293522964,0.7091229352296399,"flat=mod=tv, common call effect retained (cluster-robust Wald)"
+binary_approach,calltype_3df,310.0999103216117,3,6.482532794106733e-67,1.9447598382320197e-66,Firth Wald; flat=mod=tv=0
+binary_approach,within_call_2df,3.283030055027698,2,0.19368637969930713,0.5810591390979214,Firth Wald; mod=flat and tv=flat

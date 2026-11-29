@@ -1,0 +1,94 @@
+=== A. q2_fit vs q2_selected_parameters ===
+flat {'L': 2.7755575615628914e-17, 'U': 1.1102230246251565e-16, 'd50': 0.0, 'k': 3.122502256758253e-17}
+mod {'L': 5.551115123125783e-17, 'U': 0.0, 'd50': 0.0, 'k': 2.0816681711721685e-17}
+tv {'L': 0.0, 'U': 0.0, 'd50': 0.0, 'k': 5.551115123125783e-17}
+
+=== B. q4 fidelity vs Q2 selected_curve (exact formula, rounded) ===
+rows 21 max |fid_q4 - round(fid_q2,4)| 0.0
+max |fid_q4 - fid exact from fit| 4.8978261280918645e-05
+call_type  distance_m  fidelity  fitted_fidelity  diff
+     flat         4.0    0.8581         0.858051   0.0
+     flat         8.0    0.8472         0.847161   0.0
+     flat        16.0    0.8235         0.823461   0.0
+     flat        32.0    0.7684         0.768353   0.0
+     flat        64.0    0.6321         0.632134   0.0
+     flat       128.0    0.3582         0.358246   0.0
+     flat       256.0    0.1780         0.177951   0.0
+      mod         4.0    0.8297         0.829738   0.0
+      mod         8.0    0.8280         0.827987   0.0
+      mod        16.0    0.8239         0.823883   0.0
+      mod        32.0    0.8126         0.812644   0.0
+      mod        64.0    0.7717         0.771667   0.0
+      mod       128.0    0.5709         0.570923   0.0
+      mod       256.0    0.2510         0.250986   0.0
+       tv         4.0    0.7672         0.767204   0.0
+       tv         8.0    0.7672         0.767204   0.0
+       tv        16.0    0.7672         0.767204   0.0
+       tv        32.0    0.7672         0.767204   0.0
+       tv        64.0    0.7672         0.767204   0.0
+       tv       128.0    0.6759         0.675890   0.0
+       tv       256.0    0.2792         0.279230   0.0
+
+=== C. q4 p_resp vs q3_presp context=all ===
+rows 21 max |p_q4 - round(P,4)| 0.0
+max |p_q4 - P exact| 4.991936234932659e-05
+
+=== D. E = F x P internal consistency ===
+max |index - round(Fexact*Pexact,4)| 0.0
+rows where index != round(rounded_F*rounded_P,4): 6
+call_type  distance_m  fidelity  p_resp  index        E  E_from_rounded
+     flat         4.0    0.8581  0.6959 0.5971 0.597143        0.597152
+     flat        16.0    0.8235  0.6902 0.5683 0.568337        0.568380
+     flat       256.0    0.1780  0.5319 0.0946 0.094650        0.094678
+       tv         8.0    0.7672  0.7965 0.6110 0.611048        0.611075
+       tv        64.0    0.7672  0.7760 0.5954 0.595363        0.595347
+       tv       256.0    0.2792  0.6531 0.1824 0.182357        0.182346
+
+=== E. independent radius on exact E (PCHIP+Brent) ===
+flat E0=0.597143 Eend=0.094650 monotone True radius_exactE=39.6972 linear=39.3341 radius_from_rounded_index=39.7102 committed 39.7
+mod E0=0.624293 Eend=0.148677 monotone True radius_exactE=89.1234 linear=86.7275 radius_from_rounded_index=89.1283 committed 89.1
+tv E0=0.611927 Eend=0.182357 monotone True radius_exactE=128.8397 linear=128.6061 radius_from_rounded_index=128.8333 committed 128.8
+
+=== F. radius using Q3 v2 P (5-200) with same F ===
+flat grid 5.0 200.0 E0=0.5949 Eend=0.1203 radius50=39.82 radius60=nan radius70=nan
+mod grid 5.0 200.0 E0=0.6237 Eend=0.2016 radius50=91.89 radius60=34.10 radius70=nan
+tv grid 5.0 200.0 E0=0.6117 Eend=0.1937 radius50=128.17 radius60=49.69 radius70=nan
+
+=== G. scenario maxima and 20% check ===
+flat Emax=0.5971 x0.95=0.5672 x0.90=0.5374 x0.80=0.4777
+mod Emax=0.6243 x0.95=0.5931 x0.90=0.5619 x0.80=0.4994
+tv Emax=0.6119 x0.95=0.5813 x0.90=0.5507 x0.80=0.4895
+20% scenario unique values: ['not_crossed']
+0.6 thresholds:
+ threshold  decay_pct call_type    radius_m
+       0.6          0      flat not_crossed
+       0.6          0       mod        34.1
+       0.6          0        tv        51.5
+0.7 thresholds:
+ threshold  decay_pct call_type    radius_m
+       0.7          0      flat not_crossed
+       0.7          0       mod not_crossed
+       0.7          0        tv not_crossed
+rows total 36 combos 12
+
+=== H. responders internal check ===
+max |R - round(8*P,2)| no p_resp col
+max |R - round(8*p_resp_idx,2)| 0.0
+R range 4.26 6.38
+P=0.6959 -> per-bird q=0.1383, E[responders]=Nq=1.106 (N*P=5.567)
+P=0.7524 -> per-bird q=0.1601, E[responders]=Nq=1.281 (N*P=6.019)
+P=0.7976 -> per-bird q=0.1810, E[responders]=Nq=1.448 (N*P=6.381)
+P=0.5319 -> per-bird q=0.0905, E[responders]=Nq=0.724 (N*P=4.255)
+P=0.5924 -> per-bird q=0.1061, E[responders]=Nq=0.849 (N*P=4.739)
+P=0.6531 -> per-bird q=0.1240, E[responders]=Nq=0.992 (N*P=5.225)
+
+=== I. F weighting: equal vs entropy ===
+flat 4 stored fidelity=0.753429 recomputed equal-z=0.753429 entropy_geometric=0.596781 diff_eq=0.00e+00 diff_ent=0.1566
+flat 8 stored fidelity=0.803053 recomputed equal-z=0.803053 entropy_geometric=0.646619 diff_eq=0.00e+00 diff_ent=0.1564
+flat 256 stored fidelity=0.202170 recomputed equal-z=0.202170 entropy_geometric=0.193085 diff_eq=-8.33e-17 diff_ent=0.0091
+flat 4 stored fidelity=0.744378 recomputed equal-z=0.744378 entropy_geometric=0.559705 diff_eq=0.00e+00 diff_ent=0.1847
+weights:
+     family    equal  q1_information   critic  entropy
+spectrogram 0.333333           0.416 0.296634 0.294869
+  amplitude 0.333333           0.371 0.270224 0.267045
+   envelope 0.333333           0.213 0.433141 0.438086

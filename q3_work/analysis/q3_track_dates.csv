@@ -1,0 +1,13 @@
+date,n_call_trials,n_control_trials,n_tracks,tracks,n_call_types,call_types,n_contexts
+2022-06-06,9,9,2,tv1;tv2,1,tv,3
+2022-06-07,12,12,4,flat2;flatN1;flatN2;tvN2,2,flat;tv,3
+2022-06-08,7,7,3,flat2;flatN2;tvN2,2,flat;tv,2
+2022-06-09,14,14,5,flatN1;flatN3;tv1;tv2;tvN3,2,flat;tv,3
+2022-06-10,4,4,3,mod1;mod2;tvN2,2,mod;tv,2
+2022-06-15,9,9,4,flat09_N1;flat10_N3;mod09_N1;mod09_N2,2,flat;mod,3
+2022-06-16,14,14,5,flat09_N1;flat10_N3;mod09_N1;tv09_N1;tv10_N1,3,flat;mod;tv,3
+2022-06-22,20,20,7,flat16_N7;flat16_N9;flatN4;mod15;mod15_N2;mod16;tv16,3,flat;mod;tv,3
+2022-06-25,16,16,5,flat2;flat22_N3;mod15;tv09_N1;tv22_N1,3,flat;mod;tv,3
+2022-06-26,4,4,3,flat09_N1;flat2;mod09_N2,2,flat;mod,2
+2022-06-27,16,16,7,flat16_N11;mod15_N2;mod2;tv09_N1;tv10_N1;tv22_N1;tv25_N2,3,flat;mod;tv,3
+2022-06-28,14,14,8,flat16_N9;flatN3;flatN4;mod09_N2;mod2;tv16;tv25;tv25_N2,3,flat;mod;tv,2

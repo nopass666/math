@@ -6,3 +6,17 @@ model/
 **/__pycache__/
 *.pyc
 audit/stub/
+
+# 验证重跑与诊断日志
+verify/rerun/
+verify/q2v/*.out
+verify/q2v/*.log
+audit2/code_copy/
+audit2/logs/
+
+# 大体积原始抽样表（可由 run_all 重生成；保留汇总/效应表）
+model_v2/q2_behavior_joint_bootstrap_v2.csv
+model_v2/q2_behavior_effects_bootstrap.csv
+model_v2/q2_bootstrap_weighted_fit.csv
+model_v2/q2_complete_vs_equal_check.csv
+model_v2/q2_replicate_refit_spread.csv

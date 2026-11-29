@@ -1,0 +1,28 @@
+behavior,model,term,estimate,se_expid,p_expid,n_rows,n_expid_clusters,note
+vocal,call_indicator_F_group_plus_gap,intercept,-3.6746386495648546,0.5084430554559568,4.929390229335695e-13,278,139,pair-level |control distance - call distance| per 10 m
+vocal,call_indicator_F_group_plus_gap,call,4.905427995112484,0.97645014565078,5.067581860807024e-07,278,139,pair-level |control distance - call distance| per 10 m
+vocal,call_indicator_F_group_plus_gap,fidelity,-1.5512547867476256,1.2380364967517072,0.2102071599293014,278,139,pair-level |control distance - call distance| per 10 m
+vocal,call_indicator_F_group_plus_gap,group_log_z,-0.8860095269347534,0.19192230591796505,3.902640475450525e-06,278,139,pair-level |control distance - call distance| per 10 m
+vocal,call_indicator_F_group_plus_gap,pair_abs_gap_per_10m,0.013345076255623116,0.06080452207325494,0.826280003905715,278,139,pair-level |control distance - call distance| per 10 m
+vocal,call_indicator_F_group_distance_matched,intercept,-3.644486929693992,0.8253908791497135,1.0079173775379147e-05,98,49,49 distance-matched pairs (98 rows); call/control distances equal
+vocal,call_indicator_F_group_distance_matched,call,7.397836480262107,1.7424823249951742,2.1803518910346043e-05,98,49,49 distance-matched pairs (98 rows); call/control distances equal
+vocal,call_indicator_F_group_distance_matched,fidelity,-5.080649415934419,2.2032280160803968,0.02111049003781784,98,49,49 distance-matched pairs (98 rows); call/control distances equal
+vocal,call_indicator_F_group_distance_matched,group_log_z,-0.9264701012055677,0.3197245785283795,0.003758942689726208,98,49,49 distance-matched pairs (98 rows); call/control distances equal
+head_up,call_indicator_F_group_plus_gap,intercept,-2.4363548004551037,0.37555346107610105,8.734679646238419e-11,278,139,pair-level |control distance - call distance| per 10 m
+head_up,call_indicator_F_group_plus_gap,call,0.36876719917400297,0.8751453224440738,0.6734789032318313,278,139,pair-level |control distance - call distance| per 10 m
+head_up,call_indicator_F_group_plus_gap,fidelity,2.2706044106931214,1.2865408901839634,0.07758209016796713,278,139,pair-level |control distance - call distance| per 10 m
+head_up,call_indicator_F_group_plus_gap,group_log_z,-0.37879353086398965,0.15826490816436942,0.01669236993080081,278,139,pair-level |control distance - call distance| per 10 m
+head_up,call_indicator_F_group_plus_gap,pair_abs_gap_per_10m,0.035867220307747055,0.05535053954112548,0.5169841243092632,278,139,pair-level |control distance - call distance| per 10 m
+head_up,call_indicator_F_group_distance_matched,intercept,-2.015306500965208,0.4836089796257017,3.083327280473114e-05,98,49,49 distance-matched pairs (98 rows); call/control distances equal
+head_up,call_indicator_F_group_distance_matched,call,1.5601584407672666,1.184664120619777,0.1878511328572643,98,49,49 distance-matched pairs (98 rows); call/control distances equal
+head_up,call_indicator_F_group_distance_matched,fidelity,-0.4659990110130595,1.851953512432945,0.8013304286182124,98,49,49 distance-matched pairs (98 rows); call/control distances equal
+head_up,call_indicator_F_group_distance_matched,group_log_z,-0.20352723521555374,0.2652608416166935,0.44291977042389696,98,49,49 distance-matched pairs (98 rows); call/control distances equal
+approach,call_indicator_F_group_plus_gap,intercept,-14.226288749615579,0.31559676707961704,0.0,278,139,pair-level |control distance - call distance| per 10 m
+approach,call_indicator_F_group_plus_gap,call,9.269441961305857,1.8043478893075886,2.7874214314493884e-07,278,139,pair-level |control distance - call distance| per 10 m
+approach,call_indicator_F_group_plus_gap,fidelity,4.830563903455828,2.7100765001673626,0.07467659676097371,278,139,pair-level |control distance - call distance| per 10 m
+approach,call_indicator_F_group_plus_gap,group_log_z,-0.5168722852726338,0.2515473532844531,0.03990109829993149,278,139,pair-level |control distance - call distance| per 10 m
+approach,call_indicator_F_group_plus_gap,pair_abs_gap_per_10m,-0.04905689237528993,0.08396822369191143,0.5590644823758892,278,139,pair-level |control distance - call distance| per 10 m
+approach,call_indicator_F_group_distance_matched,intercept,-13.474375533205468,0.5097490259253983,0.0,98,49,49 distance-matched pairs (98 rows); call/control distances equal
+approach,call_indicator_F_group_distance_matched,call,9.07881078185633,2.9273254760602962,0.0019260712665911672,98,49,49 distance-matched pairs (98 rows); call/control distances equal
+approach,call_indicator_F_group_distance_matched,fidelity,3.943793422485889,4.529829261825359,0.38395763672659466,98,49,49 distance-matched pairs (98 rows); call/control distances equal
+approach,call_indicator_F_group_distance_matched,group_log_z,-0.627022338964996,0.44438646901008816,0.15824923803868507,98,49,49 distance-matched pairs (98 rows); call/control distances equal

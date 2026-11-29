@@ -1,0 +1,411 @@
+[
+  {
+    "file": "q2_all_model_distances.csv",
+    "n_rows_com": 153,
+    "n_rows_reg": 153,
+    "n_cols_com": 5,
+    "n_cols_reg": 5,
+    "columns_identical": true,
+    "status": "COMPARED",
+    "max_abs_numeric_diff": 0.024999999999977263,
+    "n_numeric_cols": 2,
+    "n_string_mismatches": 0,
+    "details": [
+      "distance_m: max|d|=0.025, n>1e-9=3"
+    ]
+  },
+  {
+    "file": "q2_behavior_joint_bootstrap.csv",
+    "n_rows_com": 40500,
+    "n_rows_reg": 40500,
+    "n_cols_com": 10,
+    "n_cols_reg": 10,
+    "columns_identical": true,
+    "status": "COMPARED",
+    "max_abs_numeric_diff": 0.17942088285460045,
+    "n_numeric_cols": 5,
+    "n_string_mismatches": 0,
+    "details": [
+      "fidelity_threshold: max|d|=3.18e-06, n>1e-9=39002",
+      "distance_m: max|d|=0.179, n>1e-9=35193"
+    ]
+  },
+  {
+    "file": "q2_behavior_joint_curves.csv",
+    "n_rows_com": 1764,
+    "n_rows_reg": 1764,
+    "n_cols_com": 9,
+    "n_cols_reg": 9,
+    "columns_identical": true,
+    "status": "COMPARED",
+    "max_abs_numeric_diff": 0.001837086908205221,
+    "n_numeric_cols": 6,
+    "n_string_mismatches": 0,
+    "details": [
+      "fidelity: max|d|=0.0018, n>1e-9=759",
+      "p_vocal: max|d|=0.00184, n>1e-9=1761",
+      "p_head_up: max|d|=0.00105, n>1e-9=1755",
+      "p_approach: max|d|=0.000621, n>1e-9=1658"
+    ]
+  },
+  {
+    "file": "q2_behavior_joint_summary.csv",
+    "n_rows_com": 81,
+    "n_rows_reg": 81,
+    "n_cols_com": 13,
+    "n_cols_reg": 13,
+    "columns_identical": true,
+    "status": "COMPARED",
+    "max_abs_numeric_diff": 0.1170180450550049,
+    "n_numeric_cols": 8,
+    "n_string_mismatches": 0,
+    "details": [
+      "fidelity_threshold: max|d|=4.96e-07, n>1e-9=81",
+      "distance_m: max|d|=0.0712, n>1e-9=73",
+      "ci_low: max|d|=0.0465, n>1e-9=72",
+      "ci_high: max|d|=0.117, n>1e-9=72"
+    ]
+  },
+  {
+    "file": "q2_behavior_joint_thresholds.csv",
+    "n_rows_com": 81,
+    "n_rows_reg": 81,
+    "n_cols_com": 12,
+    "n_cols_reg": 12,
+    "columns_identical": true,
+    "status": "COMPARED",
+    "max_abs_numeric_diff": 0.07121634718873793,
+    "n_numeric_cols": 7,
+    "n_string_mismatches": 0,
+    "details": [
+      "near_fidelity: max|d|=2.3e-09, n>1e-9=27",
+      "near_behavior_probability: max|d|=3.53e-07, n>1e-9=78",
+      "target_behavior_probability: max|d|=2.47e-07, n>1e-9=78",
+      "fidelity_threshold: max|d|=4.96e-07, n>1e-9=81",
+      "distance_m: max|d|=0.0712, n>1e-9=73"
+    ]
+  },
+  {
+    "file": "q2_behavior_linked_trials.csv",
+    "n_rows_com": 278,
+    "n_rows_reg": 278,
+    "n_cols_com": 10,
+    "n_cols_reg": 10,
+    "columns_identical": true,
+    "status": "COMPARED",
+    "max_abs_numeric_diff": 9.400832746642163e-06,
+    "n_numeric_cols": 7,
+    "n_string_mismatches": 0,
+    "details": [
+      "fidelity: max|d|=9.4e-06, n>1e-9=60"
+    ]
+  },
+  {
+    "file": "q2_behavior_model_comparison.csv",
+    "n_rows_com": 18,
+    "n_rows_reg": 18,
+    "n_cols_com": 15,
+    "n_cols_reg": 15,
+    "columns_identical": true,
+    "status": "COMPARED",
+    "max_abs_numeric_diff": 0.00013865017959346915,
+    "n_numeric_cols": 11,
+    "n_string_mismatches": 0,
+    "details": [
+      "log_likelihood: max|d|=6.93e-05, n>1e-9=18",
+      "aic: max|d|=0.000139, n>1e-9=18",
+      "bic: max|d|=0.000139, n>1e-9=18",
+      "fidelity_coefficient: max|d|=1.12e-05, n>1e-9=18",
+      "grouped_cv_log_loss: max|d|=2.65e-07, n>1e-9=18",
+      "grouped_cv_brier: max|d|=5.47e-08, n>1e-9=14"
+    ]
+  },
+  {
+    "file": "q2_behavior_parameters.csv",
+    "n_rows_com": 9,
+    "n_rows_reg": 9,
+    "n_cols_com": 7,
+    "n_cols_reg": 7,
+    "columns_identical": true,
+    "status": "COMPARED",
+    "max_abs_numeric_diff": 0.0007742008731383976,
+    "n_numeric_cols": 5,
+    "n_string_mismatches": 0,
+    "details": [
+      "estimate: max|d|=5.67e-06, n>1e-9=9",
+      "cluster_robust_se: max|d|=8.32e-07, n>1e-9=9",
+      "ci_low: max|d|=5.21e-06, n>1e-9=9",
+      "ci_high: max|d|=6.13e-06, n>1e-9=9",
+      "odds_ratio: max|d|=0.000774, n>1e-9=9"
+    ]
+  },
+  {
+    "file": "q2_bootstrap_distances.csv",
+    "n_rows_com": 2610,
+    "n_rows_reg": 2610,
+    "n_cols_com": 6,
+    "n_cols_reg": 6,
+    "columns_identical": true,
+    "status": "COMPARED",
+    "max_abs_numeric_diff": 155.04000000000002,
+    "n_numeric_cols": 4,
+    "n_string_mismatches": 6,
+    "details": [
+      "distance_m: max|d|=155, n>1e-9=551",
+      "right_censored: 6 bool mismatches",
+      "fit_rmse: max|d|=1.93e-05, n>1e-9=3"
+    ]
+  },
+  {
+    "file": "q2_composite.csv",
+    "n_rows_com": 6300,
+    "n_rows_reg": 6300,
+    "n_cols_com": 8,
+    "n_cols_reg": 8,
+    "columns_identical": true,
+    "status": "COMPARED",
+    "max_abs_numeric_diff": 0.0,
+    "n_numeric_cols": 7,
+    "n_string_mismatches": 0,
+    "details": []
+  },
+  {
+    "file": "q2_composite_weighted.csv",
+    "n_rows_com": 5850,
+    "n_rows_reg": 5850,
+    "n_cols_com": 15,
+    "n_cols_reg": 15,
+    "columns_identical": true,
+    "status": "COMPARED",
+    "max_abs_numeric_diff": 0.0,
+    "n_numeric_cols": 14,
+    "n_string_mismatches": 0,
+    "details": []
+  },
+  {
+    "file": "q2_distance_summary.csv",
+    "n_rows_com": 21,
+    "n_rows_reg": 21,
+    "n_cols_com": 6,
+    "n_cols_reg": 6,
+    "columns_identical": true,
+    "status": "COMPARED",
+    "max_abs_numeric_diff": 0.0,
+    "n_numeric_cols": 5,
+    "n_string_mismatches": 0,
+    "details": []
+  },
+  {
+    "file": "q2_distance_table.csv",
+    "n_rows_com": 9,
+    "n_rows_reg": 9,
+    "n_cols_com": 10,
+    "n_cols_reg": 10,
+    "columns_identical": true,
+    "status": "COMPARED",
+    "max_abs_numeric_diff": 2.18274999999997,
+    "n_numeric_cols": 6,
+    "n_string_mismatches": 0,
+    "details": [
+      "distance_m: max|d|=0.025, n>1e-9=3",
+      "ci_low: max|d|=0.304, n>1e-9=4",
+      "ci_high: max|d|=2.18, n>1e-9=4"
+    ]
+  },
+  {
+    "file": "q2_long.csv",
+    "n_rows_com": 18900,
+    "n_rows_reg": 18900,
+    "n_cols_com": 5,
+    "n_cols_reg": 5,
+    "columns_identical": true,
+    "status": "COMPARED",
+    "max_abs_numeric_diff": 0.0,
+    "n_numeric_cols": 3,
+    "n_string_mismatches": 0,
+    "details": []
+  },
+  {
+    "file": "q2_model_comparison.csv",
+    "n_rows_com": 51,
+    "n_rows_reg": 51,
+    "n_cols_com": 16,
+    "n_cols_reg": 16,
+    "columns_identical": true,
+    "status": "COMPARED",
+    "max_abs_numeric_diff": 1.0,
+    "n_numeric_cols": 10,
+    "n_string_mismatches": 48,
+    "details": [
+      "loo_rmse: max|d|=2.33e-05, n>1e-9=10",
+      "parameters_json: 48 string mismatches",
+      "aicc_rank_within_type: max|d|=1, n>1e-9=2"
+    ]
+  },
+  {
+    "file": "q2_model_global_summary.csv",
+    "n_rows_com": 17,
+    "n_rows_reg": 17,
+    "n_cols_com": 14,
+    "n_cols_reg": 14,
+    "columns_identical": true,
+    "status": "COMPARED",
+    "max_abs_numeric_diff": 0.3333333333333335,
+    "n_numeric_cols": 11,
+    "n_string_mismatches": 0,
+    "details": [
+      "mean_aicc_rank: max|d|=0.333, n>1e-9=2",
+      "mean_loo_rmse: max|d|=7.77e-06, n>1e-9=6",
+      "max_loo_rmse: max|d|=4.57e-09, n>1e-9=5"
+    ]
+  },
+  {
+    "file": "q2_model_uncertainty.csv",
+    "n_rows_com": 9,
+    "n_rows_reg": 9,
+    "n_cols_com": 6,
+    "n_cols_reg": 6,
+    "columns_identical": true,
+    "status": "COMPARED",
+    "max_abs_numeric_diff": 0.024999999999977263,
+    "n_numeric_cols": 4,
+    "n_string_mismatches": 0,
+    "details": [
+      "logistic_distance_m: max|d|=0.025, n>1e-9=3",
+      "range_low_m: max|d|=0.025, n>1e-9=2",
+      "range_high_m: max|d|=0.01, n>1e-9=1"
+    ]
+  },
+  {
+    "file": "q2_profile_k.csv",
+    "n_rows_com": 3,
+    "n_rows_reg": 3,
+    "n_cols_com": 9,
+    "n_cols_reg": 9,
+    "columns_identical": true,
+    "status": "COMPARED",
+    "max_abs_numeric_diff": 0.0033673230654051034,
+    "n_numeric_cols": 7,
+    "n_string_mismatches": 0,
+    "details": [
+      "k_mle: max|d|=0.00337, n>1e-9=1"
+    ]
+  },
+  {
+    "file": "q2_rank_stability.csv",
+    "n_rows_com": 24,
+    "n_rows_reg": 24,
+    "n_cols_com": 7,
+    "n_cols_reg": 7,
+    "columns_identical": true,
+    "status": "COMPARED",
+    "max_abs_numeric_diff": 0.0,
+    "n_numeric_cols": 4,
+    "n_string_mismatches": 0,
+    "details": []
+  },
+  {
+    "file": "q2_ranking.csv",
+    "n_rows_com": 9,
+    "n_rows_reg": 9,
+    "n_cols_com": 8,
+    "n_cols_reg": 8,
+    "columns_identical": true,
+    "status": "COMPARED",
+    "max_abs_numeric_diff": 2.3470000000000044,
+    "n_numeric_cols": 7,
+    "n_string_mismatches": 0,
+    "details": [
+      "median_difference_m: max|d|=0.383, n>1e-9=8",
+      "ci_low_m: max|d|=2.35, n>1e-9=9",
+      "ci_high_m: max|d|=1.29, n>1e-9=4",
+      "probability_left_greater: max|d|=0.00215, n>1e-9=9"
+    ]
+  },
+  {
+    "file": "q2_selected_curve.csv",
+    "n_rows_com": 21,
+    "n_rows_reg": 21,
+    "n_cols_com": 4,
+    "n_cols_reg": 4,
+    "columns_identical": true,
+    "status": "COMPARED",
+    "max_abs_numeric_diff": 6.355011239467245e-08,
+    "n_numeric_cols": 2,
+    "n_string_mismatches": 0,
+    "details": [
+      "fitted_fidelity: max|d|=6.36e-08, n>1e-9=8"
+    ]
+  },
+  {
+    "file": "q2_selected_parameters.csv",
+    "n_rows_com": 3,
+    "n_rows_reg": 3,
+    "n_cols_com": 3,
+    "n_cols_reg": 3,
+    "columns_identical": true,
+    "status": "COMPARED",
+    "max_abs_numeric_diff": 0.0,
+    "n_numeric_cols": 0,
+    "n_string_mismatches": 3,
+    "details": [
+      "parameters_json: 3 string mismatches"
+    ]
+  },
+  {
+    "file": "q2_sensitivity_distances.csv",
+    "n_rows_com": 72,
+    "n_rows_reg": 72,
+    "n_cols_com": 5,
+    "n_cols_reg": 5,
+    "columns_identical": true,
+    "status": "COMPARED",
+    "max_abs_numeric_diff": 0.03999999999999204,
+    "n_numeric_cols": 2,
+    "n_string_mismatches": 0,
+    "details": [
+      "distance_m: max|d|=0.04, n>1e-9=15"
+    ]
+  },
+  {
+    "file": "q2_sensitivity_parameters.csv",
+    "n_rows_com": 24,
+    "n_rows_reg": 24,
+    "n_cols_com": 3,
+    "n_cols_reg": 3,
+    "columns_identical": true,
+    "status": "COMPARED",
+    "max_abs_numeric_diff": 0.0,
+    "n_numeric_cols": 0,
+    "n_string_mismatches": 24,
+    "details": [
+      "parameters_json: 24 string mismatches"
+    ]
+  },
+  {
+    "file": "q2_transition_evidence.csv",
+    "n_rows_com": 9,
+    "n_rows_reg": 9,
+    "n_cols_com": 5,
+    "n_cols_reg": 5,
+    "columns_identical": true,
+    "status": "COMPARED",
+    "max_abs_numeric_diff": 0.0,
+    "n_numeric_cols": 4,
+    "n_string_mismatches": 0,
+    "details": []
+  },
+  {
+    "file": "q2_weight_schemes.csv",
+    "n_rows_com": 3,
+    "n_rows_reg": 3,
+    "n_cols_com": 5,
+    "n_cols_reg": 5,
+    "columns_identical": true,
+    "status": "COMPARED",
+    "max_abs_numeric_diff": 0.0,
+    "n_numeric_cols": 4,
+    "n_string_mismatches": 0,
+    "details": []
+  }
+]

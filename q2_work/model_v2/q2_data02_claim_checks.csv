@@ -1,0 +1,6 @@
+claim,value,status
+call/control pairs are distance-matched,90/139 pairs differ; median |gap| = 20 m; max |gap| = 150 m; 49 matched pairs,"administrative pairing by expID/date, not distance-matched"
+call/control pairs have equal group size,"2/139 pairs differ: expID 42 (5 vs 3), expID 66 (6 vs 10)",2 minor mismatches documented
+call fidelity support,min call F = 0.2114; max call F = 0.8554; 23 distinct F values,no call observation below F=0.2114; controls are the only F=0 rows
+tv fidelity support,52/58 tv call rows at the upper asymptote F=0.7672; 3 distinct tv F values,"discrete dose-response, not a continuous covariate"
+response rates (call vs control),Vocal response: 76/139 vs 5/139; Heads-up: 55/139 vs 13/139; Approach: 23/139 vs 0/139,approach has zero control responses (structural separation)

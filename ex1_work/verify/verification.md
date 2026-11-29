@@ -1,5 +1,10 @@
 # EX1 independent verification — 2026 APMCM Problem C, Problem 1
 
+> **ROUND 1 (superseded).** This is the round-1 report on the original package.
+> The package was revised in response to it; the final status matrix, issue
+> closure table and Q2-pending items are in **`verification_round2.md`**. The
+> numerical layer verified here is unchanged and still valid.
+
 **Verifier:** sub-agent V (did not write the analysis or the report).
 **Date:** 2026-11-29.
 **Authority:** `ex1_work/QUALITY_GATES.md` (G1–G7, A1–A12), `ex1_work/EX1_PLAN.md`,

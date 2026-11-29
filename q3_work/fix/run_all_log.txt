@@ -1,0 +1,98 @@
+Q3-F fix pipeline
+data: C:\Users\admin\Desktop\ÑÇÌ«±­\math\2026APMCM_C_Q1Q3\data\raw\Data02_AfricanPenguins_playbacks_data.csv
+out : C:\Users\admin\Desktop\ÑÇÌ«±­\math\q3_work\fix
+[C01 v2] q3_rate_v2.csv  rows=4
+          reproduction max|diff| diff       = 8.327e-17
+          reproduction max|diff| ci_low     = 5.551e-17
+          reproduction max|diff| ci_high    = 0.000e+00
+          reproduction max|diff| p_mcnemar  = 2.585e-26
+[C02 v2] q3_logit_v2.csv rows=73
+          reproduction max|diff| odds_ratio = 2.132e-14
+          reproduction max|diff| ci_low     = 4.263e-14
+          reproduction max|diff| ci_high    = 4.832e-13
+          reproduction max|diff| p_value    = 3.442e-15
+          logit fallbacks by model tag: {'main': Counter({'newton_ok': 10})}
+[C02 v2] presp bootstrap elapsed 17.8s
+[C02 v2] q3_presp_v2.csv rows=156 (support 5-200 m)
+          committed-old-grid reproduction max|diff| p_resp  = 7.753e-07
+          committed-old-grid reproduction max|diff| ci_low  = 2.107e-05
+          committed-old-grid reproduction max|diff| ci_high = 1.406e-06
+          singular full/all = 8/0 ; nonconverged full/all = 23/0 ; reps with fallback = 31 ; final failures = 0
+          presp_v2 at 50/100/150 m (context=all):
+call_type context  distance_m   p_resp   ci_low  ci_high  n_boot  in_support  key_distance
+     flat     all          50 0.671860 0.518636 0.818115     200        True          True
+     flat     all         100 0.639967 0.497058 0.794983     200        True          True
+     flat     all         150 0.604560 0.355793 0.801573     200        True          True
+      mod     all          50 0.732495 0.577314 0.873373     200        True          True
+      mod     all         100 0.704370 0.559458 0.849444     200        True          True
+      mod     all         150 0.670380 0.441439 0.862043     200        True          True
+       tv     all          50 0.781935 0.651275 0.895554     200        True          True
+       tv     all         100 0.758232 0.619455 0.884649     200        True          True
+       tv     all         150 0.728025 0.531355 0.876178     200        True          True
+[C03 v2] reproduction max|diff| call_prob    = 6.939e-17
+[C03 v2] reproduction max|diff| control_prob = 3.469e-17
+[C03 v2] reproduction max|diff| diff         = 5.551e-17
+[C03 v2] q3_combo_v2.csv rows=8 (exact McNemar + BH)
+combination  call_prob  control_prob      diff  b  c      p_exact         p_bh  p_perm_committed
+HU0_VO0_AP0   0.352518      0.870504 -0.517986  2 74 7.747704e-20 6.198164e-19          0.000100
+HU0_VO0_AP1   0.007194      0.000000  0.007194  1  0 1.000000e+00 1.000000e+00          1.000000
+HU0_VO1_AP0   0.208633      0.035971  0.172662 27  3 8.430332e-06 2.248089e-05          0.000100
+HU0_VO1_AP1   0.035971      0.000000  0.035971  5  0 6.250000e-02 1.000000e-01          0.064294
+HU1_VO0_AP0   0.071942      0.093525 -0.021583  8 11 6.476059e-01 7.401210e-01          0.670333
+HU1_VO0_AP1   0.021583      0.000000  0.021583  3  0 2.500000e-01 3.333333e-01          0.246375
+HU1_VO1_AP0   0.201439      0.000000  0.201439 28  0 7.450581e-09 2.980232e-08          0.000100
+HU1_VO1_AP1   0.100719      0.000000  0.100719 14  0 1.220703e-04 2.441406e-04          0.000100
+[C05 v2] q3_latency_v2.csv rows=27
+          responder totals (YesNo==1): {'headsup': 55, 'vocal': 76, 'approach': 23}
+          changed cells vs committed:
+behavior call_type   context  n_events_c  n_events_v2  median_latency_c  median_latency_v2  delta_med
+   vocal        tv     after           6            5              7.15                8.9       1.75
+   vocal        tv searching          16           15              2.40                2.7       0.30
+approach      flat     after           3            2              9.00                8.0      -1.00
+approach        tv     after           3            2              5.00               19.5      14.50
+approach        tv commuting           8            5              8.50                9.0       0.50
+[C06 v2] full-fit AFT converged=True sigma=0.704788
+[C06 v2] AFT bootstrap elapsed 10.4s ; statuses={'lbfgsb_ok': 194, 'lbfgsb_abnormal': 6, 'powell_recovered': 6}
+[C06 v2] q3_pred_v2.csv rows=9
+          reproduction max|diff| bootstrap_median   = 0.0061 s
+          reproduction max|diff| ci_low             = 0.0383 s
+          reproduction max|diff| ci_high            = 0.0000 s
+call_type  distance_m  latency_median  median_fullfit   ci_low  ci_high  n_trials  n_events  zero_event  nonresponse_frac responder_definition
+     flat          50        1.850817        1.870501 1.229427 2.575369         4         3       False          0.250000      HeadsUpYesNo==1
+     flat         100        2.145728        2.107426 1.393583 2.963705        14         5       False          0.642857      HeadsUpYesNo==1
+     flat         150        2.433627        2.374360 1.281517 4.515376         3         0        True          1.000000      HeadsUpYesNo==1
+      mod          50        1.751898        1.713052 1.152430 2.371636         8         6       False          0.250000      HeadsUpYesNo==1
+      mod         100        1.946845        1.930033 1.198642 3.376854         5         0        True          1.000000      HeadsUpYesNo==1
+      mod         150        2.246428        2.174498 1.118828 5.222132         3         0        True          1.000000      HeadsUpYesNo==1
+       tv          50        2.349792        2.378870 1.362818 3.934358         9         3       False          0.666667      HeadsUpYesNo==1
+       tv         100        2.826460        2.680186 1.634363 4.277112        11         4       False          0.636364      HeadsUpYesNo==1
+       tv         150        3.070668        3.019667 1.884045 6.589445         2         1       False          0.500000      HeadsUpYesNo==1
+[M1] distance_matched      any      b=27 c= 2 RD=+0.5102 p=1.62e-06
+[M1] distance_matched      headsup  b=11 c= 1 RD=+0.2041 p=0.00635
+[M1] distance_matched      vocal    b=28 c= 1 RD=+0.5510 p=1.12e-07
+[M1] distance_matched      approach b= 9 c= 0 RD=+0.1837 p=0.00391
+[M1] distance_mismatched   any      b=47 c= 0 RD=+0.5222 p=1.42e-14
+[M1] distance_mismatched   headsup  b=34 c= 2 RD=+0.3556 p=1.94e-08
+[M1] distance_mismatched   vocal    b=45 c= 1 RD=+0.4889 p=1.34e-12
+[M1] distance_mismatched   approach b=14 c= 0 RD=+0.1556 p=0.000122
+[M1] conditional logit (Type + Distance, groups=expID):
+          any      Type OR=35.6753 [8.7455,145.5292] p=6.25e-07 ; Distance OR/m=0.993244 | unadjusted OR=36.9967
+          headsup  Type OR=18.5172 [4.4307,77.3887] p=6.33e-05 ; Distance OR/m=0.973195 | unadjusted OR=14.9957
+          vocal    Type OR=35.5034 [8.6192,146.2425] p=7.72e-07 ; Distance OR/m=0.996569 | unadjusted OR=36.4970
+          approach: not estimable (0 control responders)
+[M8] zero-latency sensitivity (call heads-up responders, zeros=8):
+          clip_0.5       n=55 sigma=0.7048 medians=[1.871, 2.107, 2.374, 1.713, 1.93, 2.174, 2.379, 2.68, 3.02]
+          clip_0.5       max|diff vs clip0.5|=0.0000 s ; tv 50->150 +26.9%
+          clip_0.1       n=55 sigma=0.8724 medians=[1.614, 1.875, 2.179, 1.525, 1.772, 2.059, 1.977, 2.297, 2.668]
+          clip_0.1       max|diff vs clip0.5|=0.4021 s ; tv 50->150 +35.0%
+          clip_1.0       n=55 sigma=0.6339 medians=[2.019, 2.234, 2.473, 1.819, 2.013, 2.228, 2.615, 2.894, 3.203]
+          clip_1.0       max|diff vs clip0.5|=0.2364 s ; tv 50->150 +22.5%
+          exclude_zeros  n=47 sigma=0.5824 medians=[2.315, 2.363, 2.412, 1.991, 2.032, 2.074, 3.22, 3.286, 3.354]
+          exclude_zeros  max|diff vs clip0.5|=0.8408 s ; tv 50->150 +4.2%
+[M9] duration ceiling:
+          headsup  4/55 responders at exactly 60 s (median=22.0 s)
+          approach 7/23 responders at exactly 60 s (median=32.0 s)
+[fig] wrote F6_v2.pdf
+[fig] wrote F7_v2.pdf
+[sens] q3_fix_sensitivity.csv rows=127
+DONE in 34.6s

@@ -1,0 +1,22 @@
+model,outcome,term,term_group,scale,or,ci_low,ci_high,p_value,p_bh,n_obs,n_clusters,method,note
+binary_heads_up,heads_up,flat_vs_control,Type (call vs control),vs control,8.037941545728353,3.662907611744399,17.638584190709953,2.0183885783216481e-07,1.4128720048251538e-06,278,139,"logit, cluster by expID",
+binary_heads_up,heads_up,mod_vs_control,Type (call vs control),vs control,8.301305938868587,3.4291837245707137,20.09565127611285,2.706370755712956e-06,9.472297644995346e-06,278,139,"logit, cluster by expID",
+binary_heads_up,heads_up,tv_vs_control,Type (call vs control),vs control,5.030172733142004,2.321136149208594,10.900970946436038,4.241297209759541e-05,9.896360156105595e-05,278,139,"logit, cluster by expID",
+binary_heads_up,heads_up,commuting_vs_after,Context,vs after,1.1140207098395036,0.4487123555566689,2.7657855340570796,0.8159746915365187,0.9079308490942912,278,139,"logit, cluster by expID",
+binary_heads_up,heads_up,searching_vs_after,Context,vs after,1.0659903650453637,0.36091367500543037,3.1484965438132826,0.9079308490942912,0.9079308490942912,278,139,"logit, cluster by expID",
+binary_heads_up,heads_up,Distance,Distance,per 10 m,0.8978130968040008,0.8006523222828253,1.0067645273225743,0.06509620583635645,0.09113468817089902,278,139,"logit, cluster by expID",
+binary_heads_up,heads_up,Npenguins,Npenguins,per penguin,0.9415393220617253,0.903608173798906,0.9810627224203696,0.004088524650052353,0.0071549181375916175,278,139,"logit, cluster by expID",
+binary_vocal,vocal,flat_vs_control,Type (call vs control),vs control,52.127925541984816,14.934478132735055,181.94948609249266,5.676940712972271e-10,1.986929249540295e-09,278,139,"logit, cluster by expID",
+binary_vocal,vocal,mod_vs_control,Type (call vs control),vs control,41.06602774351301,11.048949625291508,152.6315796363753,2.9154373224112203e-08,6.80268708562618e-08,278,139,"logit, cluster by expID",
+binary_vocal,vocal,tv_vs_control,Type (call vs control),vs control,61.07998194646475,18.232932321205894,204.61679607297052,2.616276170043566e-11,1.8313933190304963e-10,278,139,"logit, cluster by expID",
+binary_vocal,vocal,commuting_vs_after,Context,vs after,0.8173594366824936,0.3500984095030332,1.9082533099258054,0.6410691024205745,0.6410691024205745,278,139,"logit, cluster by expID",
+binary_vocal,vocal,searching_vs_after,Context,vs after,2.5799435730952247,0.85740840467243,7.763055276905411,0.0917471378141759,0.12844599293984627,278,139,"logit, cluster by expID",
+binary_vocal,vocal,Distance,Distance,per 10 m,1.0506489724069943,0.9702144388538941,1.1377518402260196,0.22404136380954676,0.2613815911111379,278,139,"logit, cluster by expID",
+binary_vocal,vocal,Npenguins,Npenguins,per penguin,0.9453995837573146,0.8975762830727696,0.9957709331498033,0.03400767785079524,0.05951343623889167,278,139,"logit, cluster by expID",
+binary_approach,approach,flat_vs_control,Type (call vs control),vs control,28.348065504153798,11.395110042533856,70.52260266273831,6.34754175346047e-13,1.481093075807443e-12,278,139,"Firth logit, cluster by expID",0/139 control events; Firth-penalised lower bound
+binary_approach,approach,mod_vs_control,Type (call vs control),vs control,82.59737954799445,37.56757155154198,181.6014936934464,4.7060348635319065e-28,1.6471122022361673e-27,278,139,"Firth logit, cluster by expID",0/139 control events; Firth-penalised lower bound
+binary_approach,approach,tv_vs_control,Type (call vs control),vs control,66.0235427874659,34.17059668919796,127.56898107039338,1.1069032213001054e-35,7.748322549100738e-35,278,139,"Firth logit, cluster by expID",0/139 control events; Firth-penalised lower bound
+binary_approach,approach,commuting_vs_after,Context,vs after,0.8760921396130728,0.29528963757698246,2.599269799610606,0.8115614623347585,0.8115614623347585,278,139,"Firth logit, cluster by expID",
+binary_approach,approach,searching_vs_after,Context,vs after,1.575646979790933,0.3823279472783099,6.493544148675773,0.5291680079143195,0.6173626759000395,278,139,"Firth logit, cluster by expID",
+binary_approach,approach,Distance,Distance,per 10 m,0.9001773589863574,0.7723465777319125,1.0491653630566373,0.1783674645081771,0.31214306288930993,278,139,"Firth logit, cluster by expID",
+binary_approach,approach,Npenguins,Npenguins,per penguin,0.9750460946318713,0.9093154992412084,1.045528078483433,0.4779042756581946,0.6173626759000395,278,139,"Firth logit, cluster by expID",

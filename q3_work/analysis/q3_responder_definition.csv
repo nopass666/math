@@ -1,0 +1,4 @@
+behavior,corrected_definition,legacy_definition,yesno_n,latency_n,extra_by_latency_n,extra_zero_outcome_n,extra_positive_outcome_n,missed_by_latency_n,extra_ids,note
+vocal,VocalYesNo==1,VocalLatency not missing,81,85,4,0,4,0,"34,80,136,160",legacy latency set equals the plus-inconsistent sensitivity (n=85); all 4 extra rows have VocalNcalls>=1
+heads_up,HeadsUpYesNo==1,HeadsUpLatency not missing,68,68,0,0,0,0,,legacy and corrected sets are identical (n=68)
+approach,ApproachYesNo==1,ApproachLatency not missing,23,28,5,5,0,0,"25,53,80,129,130",legacy latency set adds 5 non-responders with ApproachDuration=0; not usable for a duration model

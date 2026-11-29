@@ -1,0 +1,128 @@
+analysis,subset,behavior,call_type,context,distance_m,variant,metric,value,ci_low,ci_high,p_value,q_value,n,n_events,b,c,note
+reproduction_check,,,,,,q3_rate_v2_vs_committed,max_abs_diff_diff,8.326672684688674e-17,,,,,4.0,,,,
+reproduction_check,,,,,,q3_rate_v2_vs_committed,max_abs_diff_ci_low,5.551115123125783e-17,,,,,4.0,,,,
+reproduction_check,,,,,,q3_rate_v2_vs_committed,max_abs_diff_ci_high,0.0,,,,,4.0,,,,
+reproduction_check,,,,,,q3_rate_v2_vs_committed,max_abs_diff_p_mcnemar,2.5849394142282115e-26,,,,,4.0,,,,
+reproduction_check,,,,,,q3_logit_v2_vs_committed,max_abs_diff_odds_ratio,2.1316282072803006e-14,,,,,73.0,,,,
+reproduction_check,,,,,,q3_logit_v2_vs_committed,max_abs_diff_ci_low,4.263256414560601e-14,,,,,73.0,,,,
+reproduction_check,,,,,,q3_logit_v2_vs_committed,max_abs_diff_ci_high,4.831690603168681e-13,,,,,73.0,,,,
+reproduction_check,,,,,,q3_logit_v2_vs_committed,max_abs_diff_p_value,3.4416913763379853e-15,,,,,73.0,,,,
+reproduction_check,,,,,,q3_presp_old_grid_vs_committed,max_abs_diff_p_resp,7.752535228222612e-07,,,,,84.0,,,,
+reproduction_check,,,,,,q3_presp_old_grid_vs_committed,max_abs_diff_ci_low,2.1071111829418232e-05,,,,,84.0,,,,
+reproduction_check,,,,,,q3_presp_old_grid_vs_committed,max_abs_diff_ci_high,1.406460506503393e-06,,,,,84.0,,,,
+bootstrap_failures,,,,,,q3_presp,newton_singular_full_model,8.0,,,,,200.0,,,,
+bootstrap_failures,,,,,,q3_presp,newton_singular_context_free_model,0.0,,,,,200.0,,,,
+bootstrap_failures,,,,,,q3_presp,newton_nonconverged_full_model,23.0,,,,,200.0,,,,
+bootstrap_failures,,,,,,q3_presp,newton_nonconverged_context_free_model,0.0,,,,,200.0,,,,
+bootstrap_failures,,,,,,q3_presp,bfgs_fallbacks_total,31.0,,,,,400.0,,,,
+bootstrap_failures,,,,,,q3_presp,fallback_fit_failures,0.0,,,,,400.0,,,,
+bootstrap_failures,,,,,,q3_presp,replicates_with_any_fallback,31.0,,,,,200.0,,,,
+prediction_grid,,,,,,q3_presp_v2,min_distance_m,5.0,,,,,,,,,playback support
+prediction_grid,,,,,,q3_presp_v2,max_distance_m,200.0,,,,,,,,,playback support
+prediction_grid,,,,,,q3_presp_v2,n_distance_levels,13.0,,,,,,,,,
+prediction_grid,,,,,,q3_presp_v2,key_distances_present,1.0,,,,,,,,,50/100/150 m all present
+reproduction_check,,,,,,q3_combo_v2_vs_committed,max_abs_diff_call_prob,6.938893903907228e-17,,,,,8.0,,,,
+reproduction_check,,,,,,q3_combo_v2_vs_committed,max_abs_diff_control_prob,3.469446951953614e-17,,,,,8.0,,,,
+reproduction_check,,,,,,q3_combo_v2_vs_committed,max_abs_diff_diff,5.551115123125783e-17,,,,,8.0,,,,
+combo_exact_mcnemar,,,,,,HU0_VO0_AP0,p_exact,7.747704489416678e-20,,,7.747704489416678e-20,6.198163591533343e-19,139.0,,2.0,74.0,committed permutation p=9.999e-05
+combo_exact_mcnemar,,,,,,HU0_VO0_AP1,p_exact,1.0,,,1.0,1.0,139.0,,1.0,0.0,committed permutation p=1
+combo_exact_mcnemar,,,,,,HU0_VO1_AP0,p_exact,8.430331945419312e-06,,,8.430331945419312e-06,2.2480885187784832e-05,139.0,,27.0,3.0,committed permutation p=9.999e-05
+combo_exact_mcnemar,,,,,,HU0_VO1_AP1,p_exact,0.0625,,,0.0625,0.1,139.0,,5.0,0.0,committed permutation p=0.0642936
+combo_exact_mcnemar,,,,,,HU1_VO0_AP0,p_exact,0.6476058959960938,,,0.6476058959960938,0.7401210239955357,139.0,,8.0,11.0,committed permutation p=0.670333
+combo_exact_mcnemar,,,,,,HU1_VO0_AP1,p_exact,0.25,,,0.25,0.3333333333333333,139.0,,3.0,0.0,committed permutation p=0.246375
+combo_exact_mcnemar,,,,,,HU1_VO1_AP0,p_exact,7.450580596923828e-09,,,7.450580596923828e-09,2.9802322387695312e-08,139.0,,28.0,0.0,committed permutation p=9.999e-05
+combo_exact_mcnemar,,,,,,HU1_VO1_AP1,p_exact,0.0001220703125,,,0.0001220703125,0.000244140625,139.0,,14.0,0.0,committed permutation p=9.999e-05
+latency_responder_definition,,headsup,,,,,n_events_total,55.0,,,,,55.0,,,,committed latency-non-missing total=55
+latency_responder_definition,,vocal,,,,,n_events_total,76.0,,,,,76.0,,,,committed latency-non-missing total=78
+latency_responder_definition,,approach,,,,,n_events_total,23.0,,,,,23.0,,,,committed latency-non-missing total=28
+latency_responder_definition,,vocal,tv,after,,,median_latency,8.9,,,,,15.0,5.0,,,committed=7.15 s; delta=+1.75 s; n_events committed=6
+latency_responder_definition,,vocal,tv,searching,,,median_latency,2.7,,,,,18.0,15.0,,,committed=2.4 s; delta=+0.3 s; n_events committed=16
+latency_responder_definition,,approach,flat,after,,,median_latency,8.0,,,,,12.0,2.0,,,committed=9 s; delta=-1 s; n_events committed=3
+latency_responder_definition,,approach,tv,after,,,median_latency,19.5,,,,,15.0,2.0,,,committed=5 s; delta=+14.5 s; n_events committed=3
+latency_responder_definition,,approach,tv,commuting,,,median_latency,9.0,,,,,25.0,5.0,,,committed=8.5 s; delta=+0.5 s; n_events committed=8
+reproduction_check,,,,,,q3_pred_v2_vs_committed,max_abs_diff_bootstrap_median,0.006140535543693204,,,,,9.0,,,,
+reproduction_check,,,,,,q3_pred_v2_vs_committed,max_abs_diff_ci_low,0.03825707751161733,,,,,9.0,,,,
+reproduction_check,,,,,,q3_pred_v2_vs_committed,max_abs_diff_ci_high,3.9700367707951045e-05,,,,,9.0,,,,
+bootstrap_failures,,,,,,q3_pred_aft,lbfgsb_abnormal,6.0,,,,,200.0,,,,
+bootstrap_failures,,,,,,q3_pred_aft,powell_recovered,6.0,,,,,200.0,,,,
+bootstrap_failures,,,,,,q3_pred_aft,unrecovered,0.0,,,,,200.0,,,,
+distance_mismatch,all_pairs,,,,,,n_pairs,139.0,,,,,139.0,,,,
+distance_mismatch,all_pairs,,,,,,n_distance_mismatch,90.0,,,,,139.0,,,,
+distance_mismatch,all_pairs,,,,,,median_abs_distance_gap_m,20.0,,,,,139.0,,,,
+distance_mismatch,all_pairs,,,,,,max_abs_distance_gap_m,150.0,,,,,139.0,,,,
+distance_mismatch,all_pairs,,,,,,n_call_closer,52.0,,,,,139.0,,,,
+distance_mismatch,all_pairs,,,,,,n_call_farther,38.0,,,,,139.0,,,,
+distance_mismatch,all_pairs,,,,,,n_distance_equal,49.0,,,,,139.0,,,,
+distance_mismatch,all_pairs,,,,,,n_npenguins_mismatch,2.0,,,,,139.0,,,,expID 42 (5 vs 3) and 66 (6 vs 10)
+mcnemar_distance_subset,distance_matched,any,,,,,risk_diff,0.5102040816326531,,,1.6242265701293945e-06,,49.0,,27.0,2.0,
+mcnemar_distance_subset,distance_matched,headsup,,,,,risk_diff,0.2040816326530612,,,0.00634765625,,49.0,,11.0,1.0,
+mcnemar_distance_subset,distance_matched,vocal,,,,,risk_diff,0.5510204081632653,,,1.1175870895385742e-07,,49.0,,28.0,1.0,
+mcnemar_distance_subset,distance_matched,approach,,,,,risk_diff,0.1836734693877551,,,0.00390625,,49.0,,9.0,0.0,
+mcnemar_distance_subset,distance_mismatched,any,,,,,risk_diff,0.5222222222222221,,,1.4210854715202004e-14,,90.0,,47.0,0.0,
+mcnemar_distance_subset,distance_mismatched,headsup,,,,,risk_diff,0.35555555555555557,,,1.941225491464138e-08,,90.0,,34.0,2.0,
+mcnemar_distance_subset,distance_mismatched,vocal,,,,,risk_diff,0.48888888888888893,,,1.3358203432289883e-12,,90.0,,45.0,1.0,
+mcnemar_distance_subset,distance_mismatched,approach,,,,,risk_diff,0.15555555555555556,,,0.0001220703125,,90.0,,14.0,0.0,
+conditional_logit,,any,,,,,OR_type_call,35.67529446521534,8.745506250529003,145.52921222860468,6.254910790829836e-07,,278.0,,,,
+conditional_logit,,any,,,,,OR_distance_per_m,0.9932442398249888,0.9585083389207567,1.0292389537855444,0.7089803200644282,,278.0,,,,
+conditional_logit,,any,,,,,OR_type_call_unadjusted,36.996666036269666,9.08254555328837,150.70150650702845,,,278.0,,,,
+conditional_logit,,headsup,,,,,OR_type_call,18.5172477972679,4.430729583487688,77.3887143244511,6.332307428470429e-05,,278.0,,,,
+conditional_logit,,headsup,,,,,OR_distance_per_m,0.973194701131662,0.9450340488852805,1.0021945002171198,0.0697274419434085,,278.0,,,,
+conditional_logit,,headsup,,,,,OR_type_call_unadjusted,14.995653587034614,4.660815119189081,48.24684540189792,,,278.0,,,,
+conditional_logit,,vocal,,,,,OR_type_call,35.50335573845682,8.619163037832362,146.24253690975732,7.721872741666694e-07,,278.0,,,,
+conditional_logit,,vocal,,,,,OR_distance_per_m,0.9965692134310361,0.9640041818886402,1.0302343245159082,0.8393316719919748,,278.0,,,,
+conditional_logit,,vocal,,,,,OR_type_call_unadjusted,36.496966653584636,8.957561990691225,148.7043657969796,,,278.0,,,,
+conditional_logit,,approach,,,,,OR_type_call,,,,,,278.0,,,,not estimable: 0/139 control approach responders (complete separation)
+aft_zero_clip,,,flat,,50.0,clip_0.5,median_latency_fullfit,1.870501479767683,,,,,55.0,,,,zeros=8; clip=0.5
+aft_zero_clip,,,flat,,100.0,clip_0.5,median_latency_fullfit,2.107425823633735,,,,,55.0,,,,zeros=8; clip=0.5
+aft_zero_clip,,,flat,,150.0,clip_0.5,median_latency_fullfit,2.374359844222059,,,,,55.0,,,,zeros=8; clip=0.5
+aft_zero_clip,,,mod,,50.0,clip_0.5,median_latency_fullfit,1.7130521252475213,,,,,55.0,,,,zeros=8; clip=0.5
+aft_zero_clip,,,mod,,100.0,clip_0.5,median_latency_fullfit,1.9300333760899548,,,,,55.0,,,,zeros=8; clip=0.5
+aft_zero_clip,,,mod,,150.0,clip_0.5,median_latency_fullfit,2.1744982408418863,,,,,55.0,,,,zeros=8; clip=0.5
+aft_zero_clip,,,tv,,50.0,clip_0.5,median_latency_fullfit,2.3788695277396616,,,,,55.0,,,,zeros=8; clip=0.5
+aft_zero_clip,,,tv,,100.0,clip_0.5,median_latency_fullfit,2.6801855695065275,,,,,55.0,,,,zeros=8; clip=0.5
+aft_zero_clip,,,tv,,150.0,clip_0.5,median_latency_fullfit,3.0196673685658166,,,,,55.0,,,,zeros=8; clip=0.5
+aft_zero_clip,,,,,,clip_0.5,max_abs_diff_vs_clip0.5,0.0,,,,,55.0,,,,
+aft_zero_clip,,,tv,,,clip_0.5,tv_increase_50_to_150_pct,26.937073822414458,,,,,,,,,"tv full-fit medians: 50 m=2.3789, 150 m=3.0197"
+aft_zero_clip,,,flat,,50.0,clip_0.1,median_latency_fullfit,1.61414481194961,,,,,55.0,,,,zeros=8; clip=0.1
+aft_zero_clip,,,flat,,100.0,clip_0.1,median_latency_fullfit,1.8753469853614608,,,,,55.0,,,,zeros=8; clip=0.1
+aft_zero_clip,,,flat,,150.0,clip_0.1,median_latency_fullfit,2.1788170983596427,,,,,55.0,,,,zeros=8; clip=0.1
+aft_zero_clip,,,mod,,50.0,clip_0.1,median_latency_fullfit,1.5251522919447575,,,,,55.0,,,,zeros=8; clip=0.1
+aft_zero_clip,,,mod,,100.0,clip_0.1,median_latency_fullfit,1.7719536263051303,,,,,55.0,,,,zeros=8; clip=0.1
+aft_zero_clip,,,mod,,150.0,clip_0.1,median_latency_fullfit,2.058692545235757,,,,,55.0,,,,zeros=8; clip=0.1
+aft_zero_clip,,,tv,,50.0,clip_0.1,median_latency_fullfit,1.976769454373742,,,,,55.0,,,,zeros=8; clip=0.1
+aft_zero_clip,,,tv,,100.0,clip_0.1,median_latency_fullfit,2.2966518304741457,,,,,55.0,,,,zeros=8; clip=0.1
+aft_zero_clip,,,tv,,150.0,clip_0.1,median_latency_fullfit,2.6682978223635527,,,,,55.0,,,,zeros=8; clip=0.1
+aft_zero_clip,,,,,,clip_0.1,max_abs_diff_vs_clip0.5,0.4021000733659197,,,,,55.0,,,,
+aft_zero_clip,,,tv,,,clip_0.1,tv_increase_50_to_150_pct,34.982752614866406,,,,,,,,,"tv full-fit medians: 50 m=1.9768, 150 m=2.6683"
+aft_zero_clip,,,flat,,50.0,clip_1.0,median_latency_fullfit,2.0188492992596205,,,,,55.0,,,,zeros=8; clip=1.0
+aft_zero_clip,,,flat,,100.0,clip_1.0,median_latency_fullfit,2.2343042085970732,,,,,55.0,,,,zeros=8; clip=1.0
+aft_zero_clip,,,flat,,150.0,clip_1.0,median_latency_fullfit,2.472752819333948,,,,,55.0,,,,zeros=8; clip=1.0
+aft_zero_clip,,,mod,,50.0,clip_1.0,median_latency_fullfit,1.8193084630427863,,,,,55.0,,,,zeros=8; clip=1.0
+aft_zero_clip,,,mod,,100.0,clip_1.0,median_latency_fullfit,2.0134680469728474,,,,,55.0,,,,zeros=8; clip=1.0
+aft_zero_clip,,,mod,,150.0,clip_1.0,median_latency_fullfit,2.228348660237783,,,,,55.0,,,,zeros=8; clip=1.0
+aft_zero_clip,,,tv,,50.0,clip_1.0,median_latency_fullfit,2.615308063122813,,,,,55.0,,,,zeros=8; clip=1.0
+aft_zero_clip,,,tv,,100.0,clip_1.0,median_latency_fullfit,2.8944180302889015,,,,,55.0,,,,zeros=8; clip=1.0
+aft_zero_clip,,,tv,,150.0,clip_1.0,median_latency_fullfit,3.203315071058257,,,,,55.0,,,,zeros=8; clip=1.0
+aft_zero_clip,,,,,,clip_1.0,max_abs_diff_vs_clip0.5,0.2364385353831513,,,,,55.0,,,,
+aft_zero_clip,,,tv,,,clip_1.0,tv_increase_50_to_150_pct,22.48327897683049,,,,,,,,,"tv full-fit medians: 50 m=2.6153, 150 m=3.2033"
+aft_zero_clip,,,flat,,50.0,exclude_zeros,median_latency_fullfit,2.3151311181522,,,,,47.0,,,,zeros=8; clip=None
+aft_zero_clip,,,flat,,100.0,exclude_zeros,median_latency_fullfit,2.3630878624151967,,,,,47.0,,,,zeros=8; clip=None
+aft_zero_clip,,,flat,,150.0,exclude_zeros,median_latency_fullfit,2.4120380058434834,,,,,47.0,,,,zeros=8; clip=None
+aft_zero_clip,,,mod,,50.0,exclude_zeros,median_latency_fullfit,1.990716742961726,,,,,47.0,,,,zeros=8; clip=None
+aft_zero_clip,,,mod,,100.0,exclude_zeros,median_latency_fullfit,2.0319534111546185,,,,,47.0,,,,zeros=8; clip=None
+aft_zero_clip,,,mod,,150.0,exclude_zeros,median_latency_fullfit,2.074044275611074,,,,,47.0,,,,zeros=8; clip=None
+aft_zero_clip,,,tv,,50.0,exclude_zeros,median_latency_fullfit,3.219695412305433,,,,,47.0,,,,zeros=8; clip=None
+aft_zero_clip,,,tv,,100.0,exclude_zeros,median_latency_fullfit,3.286389738290699,,,,,47.0,,,,zeros=8; clip=None
+aft_zero_clip,,,tv,,150.0,exclude_zeros,median_latency_fullfit,3.354465602759894,,,,,47.0,,,,zeros=8; clip=None
+aft_zero_clip,,,,,,exclude_zeros,max_abs_diff_vs_clip0.5,0.8408258845657715,,,,,47.0,,,,
+aft_zero_clip,,,tv,,,exclude_zeros,tv_increase_50_to_150_pct,4.185805587055813,,,,,,,,,"tv full-fit medians: 50 m=3.2197, 150 m=3.3545"
+duration_ceiling,,headsup,,,,,n_responders,55.0,,,,,55.0,,,,
+duration_ceiling,,headsup,,,,,n_at_60s,4.0,,,,,55.0,,,,exact 60 s time-out / observation cap
+duration_ceiling,,headsup,,,,,fraction_at_60s,0.07272727272727272,,,,,55.0,,,,
+duration_ceiling,,headsup,,,,,median_duration_s,22.0,,,,,55.0,,,,median censored/uncensored as recorded
+duration_ceiling,,approach,,,,,n_responders,23.0,,,,,23.0,,,,
+duration_ceiling,,approach,,,,,n_at_60s,7.0,,,,,23.0,,,,exact 60 s time-out / observation cap
+duration_ceiling,,approach,,,,,fraction_at_60s,0.30434782608695654,,,,,23.0,,,,
+duration_ceiling,,approach,,,,,median_duration_s,32.0,,,,,23.0,,,,median censored/uncensored as recorded
+duration_ceiling,,vocal,,,,,n_responders,76.0,,,,,76.0,,,,no duration-ceiling variable for this behaviour
+f7_definition,,,,,,conditional_on_response,n_censoring_times_assumed,0.0,,,,,,,,,KM restricted to HeadsUpYesNo==1; non-responders excluded; no observation window imputed

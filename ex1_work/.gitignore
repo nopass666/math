@@ -49,3 +49,8 @@ research/openalex_test.json
 
 # 验证包装副本
 verify/round2/wrapper/
+
+# 复审副本
+verify/round2/figures_final/
+verify/round2/notes_check/
+verify/round2/tex_final/

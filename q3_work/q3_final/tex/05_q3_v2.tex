@@ -1,0 +1,448 @@
+% Q3 paper section -- 2026 APMCM Problem C
+% Every number is traceable to q3_work/*.csv (see the Chinese report, Appendix A).
+
+\section{Behavioural Responses to Playback: A Conspecific-Detection Gate with Weak Distance Modulation}
+\label{sec:q3}
+
+Playback is the cleanest behavioural test of acoustic communication: a
+bird either treats a sound as a conspecific signal or it does not. Data02
+contains 139 paired experiments, each playing one natural call and one
+control sound to the same group on the same day and recording heads-up,
+vocalisation and approach. A \emph{conspecific-detection gate} predicts a
+large call--control contrast, no difference among call types, and little
+distance dependence; \emph{distance or fidelity} dominance predicts a
+steep decline with range; \emph{call-type} dominance predicts stable type
+differences in specific profiles, as the contact-versus-recruitment
+hypothesis suggests \cite{thiebault2026,mcinnes2020}. This section tests
+these predictions across P3.1--P3.6 and adds two design checks:
+playback-track clustering and response-call types.
+
+\subsection{Data and Design}
+\label{sec:q3data}
+
+Data02 \cite{zenodo} has 278 rows, exactly one call and one control row for
+each of 139 \texttt{expID}s. Natural calls are 48 flat, 33 modulated and 58
+two-voice; control rows carry the literal label \texttt{control} in
+\texttt{CallType}, so \texttt{Type} and \texttt{CallType} are collinear on
+controls. Context is \emph{after} for 36 pairs, \emph{commuting} for 65 and
+\emph{searching} for 38; distance takes 13 observed levels, 5--200~m; colony
+size is 1--40 (median 8). There are \textbf{28 genuine natural-call
+tracks} (11 flat, 7 modulated, 10 two-voice), each with one call type and
+1--10 trials. A trial can produce any of $2^3=8$ profiles.
+
+A \emph{responder} is a row whose behaviour-specific Yes/No flag equals 1,
+not a row with a non-missing latency. The legacy latency table included
+five approach and two vocal non-responders and changed five cell medians
+(the largest, approach after a two-voice call, moved from 5.0 to 19.5~s).
+No non-responder is coded as a zero in any intensity or latency model.
+
+Four features constrain the analysis. Call and control distances differ
+in \textbf{90 of 139 pairs} (49 exact matches, 60 within 10~m, 84 within
+20~m; median gap 20~m, maximum 150~m; 52 calls closer, 38 farther), and
+colony size differs in two pairs; we add a 49-pair matched McNemar, a
+distance-adjusted conditional logit and distance-matched Firth models.
+Four rows have \texttt{VocalYesNo}$=0$ but \texttt{VocalNcalls}$\geq1$
+(expIDs 34, 80, 136, 160) and enter only an $n=85$ sensitivity. Four of 55
+heads-up and seven of 23 approach durations equal 60~s, so duration models
+are also fitted without those rows. Five of the seven non-reference
+profiles have 0/139 control observations---sample zeros, not logical
+impossibilities. C001, C101, C011 and C111 contain approach (controls
+0/139); C110 (heads-up + vocal) has no approach component and its zero
+reflects no control trial combining heads-up with vocalisation. The exact
+95\% upper bound for 0/139 is 2.62\%, so finite ratios are compatible but
+Firth-penalised, not identified. Data02 is not Data01 (278 trial rows
+versus 108 calls, no row-level link), so these rates do not transfer to
+the 108 calls.
+
+\subsection{P3.1 Overall Response Rates}
+\label{sec:q3p1}
+
+Natural calls elicited any response in \textbf{64.7\%} of trials against
+\textbf{12.9\%} for controls, a paired risk difference of $+51.8$
+percentage points (95\% CI [43.2, 60.4]; exact McNemar
+$p=\ten{7.75}{-20}$; discordant pairs 74 versus 2). Heads-up was 39.6\%
+versus 9.4\% ($+30.2$~pp, $p=\ten{1.31}{-10}$), vocalisation 54.7\%
+versus 3.6\% ($+51.1$~pp, $p=\ten{1.51}{-19}$) and approach 16.5\%
+versus 0\% ($+16.5$~pp, $p=\ten{2.38}{-7}$). Approach is \emph{complete
+separation} in the sample (0/139 controls; exact 95\% upper bound
+2.62\%): 23 of 139 natural-call trials elicited approach and none of the
+139 controls did, so its logistic coefficient is not estimable and only
+the exact test and Firth-penalised estimates are reported. Fisher's
+unpaired test agrees in all four rows (all $p<\ten{1}{-7}$) but discards
+pairing and is not the primary inference. Context-specific rates are shown
+in Figure~S1 (\texttt{F6\_v2.pdf}).
+
+\begin{table}[!htbp]
+  \centering
+  \footnotesize
+  \setlength{\tabcolsep}{4pt}
+  \caption{Response rates (\%) and paired tests, $n=139$ pairs. RD is the
+  call-minus-control risk difference (percentage points) with a paired
+  bootstrap CI over \texttt{expID}s (1000 resamples); $b/c$ are the
+  discordant pairs (call-only/control-only).}
+  \label{tab:q3rate}
+  \begin{tabular}{@{}lcccccc@{}}
+    \toprule
+    Behaviour & Call & Control & RD (pp) & 95\% CI & $b/c$ & McNemar $p$ \\
+    \midrule
+    Any response & 64.7 & 12.9 & $+51.8$ & [43.2, 60.4] & 74/2 & $\ten{7.75}{-20}$ \\
+    Heads-up     & 39.6 & 9.4  & $+30.2$ & [22.3, 38.1] & 45/3 & $\ten{1.31}{-10}$ \\
+    Vocalisation & 54.7 & 3.6  & $+51.1$ & [41.7, 59.7] & 73/2 & $\ten{1.51}{-19}$ \\
+    Approach     & 16.5 & 0.0  & $+16.5$ & [10.1, 23.0] & 23/0 & $\ten{2.38}{-7}$ \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\subsection{P3.2 What Predicts a Response}
+\label{sec:q3p2}
+
+A cluster-robust logistic regression (139 \texttt{expID} clusters) gives a
+pooled Type odds ratio of \textbf{16.05 [8.37, 30.78]}
+($p=\ten{6.46}{-17}$). Flat, modulated and two-voice calls are each strong
+relative to control (13.07 [6.16, 27.71], 15.30 [6.15, 38.05], 19.88
+[8.51, 46.45]) but do not differ among themselves (within-call 2-df Wald
+$\chi^2=0.937$, $p=0.626$). Context is not significant (hurdle stage-1
+cluster-robust 2-df Wald $p=0.187$), nor is distance (0.997 per metre
+[0.989, 1.005], $p=0.459$), while colony
+size is mildly negative (0.944 per bird [0.905, 0.984], $p=0.0065$).
+Nested comparison confirms Type dominance (best AIC 275.28,
+cross-validated log-loss 0.502, AUC 0.846; \texttt{CallType} $p=0.625$). The
+fitted response probability (colony size 8, context averaged) falls only
+5.4--6.7~pp from 50 to 150~m (flat 0.672/0.640/0.605, modulated
+0.732/0.704/0.670, two-voice 0.782/0.758/0.728), with wide intervals (flat
+at 150~m [0.356, 0.802]). Distance matters, but far less than Type, and is
+not resolved at this sample size.
+
+\subsection{P3.3 The Three Response Behaviours}
+\label{sec:q3p3}
+
+Separate models preserve the picture. Heads-up odds ratios are 8.04
+[3.66, 17.64], 8.30 [3.43, 20.10] and 5.03 [2.32, 10.90] for flat,
+modulated and two-voice (within-call $p=0.454$); vocalisation odds ratios
+are larger and less precise (52.13 [14.93, 181.9] for flat; within-call
+$p=0.709$) because only five controls vocalised; approach is Firth-fitted because control is 0/139, with
+penalised odds ratios 28.35 [11.40, 70.52], 82.60 [37.57, 181.6] and 66.02
+[34.17, 127.6] (within-call $p=0.194$), whose values are compatible with
+a sample zero (exact 95\% upper bound 2.62\%) but are not identified.
+Colony size is negative for heads-up (0.9415 [0.9036, 0.9811],
+$p=0.0041$) and vocalisation (0.9454 [0.8976, 0.9958], $p=0.0340$) and
+null for approach (0.975 [0.909, 1.046]).
+
+\subsection{P3.4 The Eight Response Profiles}
+\label{sec:q3p4}
+
+Controls sit almost entirely in the no-response cell (87.1\%); natural
+calls move mass into vocal-only (20.9\%), heads-up-plus-vocal (20.1\%)
+and all-three (10.1\%), each absent in controls. Heads-up-only is slightly
+\emph{less} frequent after natural calls (7.2\% versus 9.4\%). The old
+package used a global label permutation floored at $\ten{1.0}{-4}$ and
+ignored pairing; we replace it with an exact two-sided paired McNemar per
+profile and Benjamini--Hochberg over the eight tests. No-response,
+vocal-only, heads-up-plus-vocal and all-three are significant at
+$p=\ten{7.75}{-20}$, $\ten{8.43}{-6}$, $\ten{7.45}{-9}$ and
+$\ten{1.22}{-4}$ (BH $q=\ten{6.20}{-19}$, $\ten{2.25}{-5}$,
+$\ten{2.98}{-8}$ and $\ten{2.44}{-4}$); the remaining four are not
+(smallest $p=0.0625$). The old floor understated the dominant cells by
+many orders of magnitude and was mildly anti-conservative for all-three.
+
+\begin{table}[!htbp]
+  \centering
+  \scriptsize
+  \setlength{\tabcolsep}{3pt}
+  \caption{Eight response profiles, $n=139$ pairs. Entries are percentages
+  of the 139 trials in each arm. Exact $p$ is the two-sided paired McNemar;
+  BH $q$ is over the eight profiles. The last column is the Firth
+  eight-category multinomial-logit RRR versus no response (average over
+  call types). $\cmark$: 0/139 control observations (sample zero; exact
+  95\% upper bound 2.62\%); the finite RRR is penalised, not identified.}
+  \label{tab:q3combo}
+  \begin{tabular}{@{}lcccccc@{}}
+    \toprule
+    Profile & Call & Control & Diff (pp) & Exact $p$ & BH $q$ & Firth RRR \\
+    \midrule
+    No response         & 35.25 & 87.05 & $-51.80$ & $\ten{7.75}{-20}$ & $\ten{6.20}{-19}$ & --- \\
+    Heads-up only       & 7.19  & 9.35  & $-2.16$  & 0.648 & 0.740 & 2.20 [0.87, 5.53] \\
+    Vocal only          & 20.86 & 3.60  & $+17.27$ & $\ten{8.43}{-6}$ & $\ten{2.25}{-5}$ & 17.3 [5.11, 58.8] \\
+    Approach only       & 0.72  & 0     & $+0.72$  & 1.00 & 1.00 & 15.9 [7.01, 35.9]$\cmark$ \\
+    Heads-up + vocal    & 20.14 & 0     & $+20.14$ & $\ten{7.45}{-9}$ & $\ten{2.98}{-8}$ & 183.6 [98.9, 340.9]$\cmark$ \\
+    Heads-up + approach & 2.16  & 0     & $+2.16$  & 0.250 & 0.333 & 18.0 [6.59, 49.1]$\cmark$ \\
+    Vocal + approach    & 3.60  & 0     & $+3.60$  & 0.0625 & 0.100 & 31.4 [10.9, 90.7]$\cmark$ \\
+    All three           & 10.07 & 0     & $+10.07$ & $\ten{1.22}{-4}$ & $\ten{2.44}{-4}$ & 108.5 [51.8, 227.6]$\cmark$ \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\begin{figure}[!htbp]
+  \centering
+  \includegraphics[width=0.62\textwidth]{F_combo_model.pdf}
+  \caption{Response profiles ($n=139$ pairs; control 139, flat 48,
+  modulated 33, two-voice 58). (A) Observed distribution. (B) Firth
+  eight-category prediction; small predicted mass on never-observed
+  control approach profiles is the Jeffreys penalty, not evidence that
+  controls approach. (C) Call-versus-control RRRs; filled symbols are
+  identified, open symbols have 0/139 control observations (sample zeros;
+  penalised estimates, not identified).
+  (D) Within-call contrasts; the annotated vocal-plus-approach
+  mod-versus-flat contrast (9.82 [2.87, 33.67], BH $q=0.0058$) rests on
+  five trials and is exploratory.}
+  \label{fig:q3combo}
+\end{figure}
+
+\subsection{P3.5 A Unified Model and Call-Type Effects}
+\label{sec:q3p5}
+
+The unpenalised eight-category multinomial logit fails because five of
+seven non-reference profiles have no control observation. The primary
+model is a \textbf{Firth (Jeffreys-prior) penalised multinomial logit}
+with the same eight categories (no response as reference),
+\texttt{CallType4} + context + distance + colony size, 56 parameters and a
+cluster-robust sandwich by \texttt{expID} at the penalised estimate
+(converged; maximum gradient $1.15\times10^{-7}$). Average
+call-versus-control RRRs relative to no response are 2.196 [0.871, 5.532]
+for heads-up-only ($p=0.095$), 17.34 [5.11, 58.82] for vocal-only
+($p=\ten{4.70}{-6}$), and 15.9--183.6 for the combined profiles; the
+global 21-coefficient test is $\chi^2=565.26$ (df 21,
+$p<\ten{1}{-100}$). For the five profiles with 0/139 control observations
+(sample zeros; exact 95\% upper bound 2.62\%), the finite RRRs are
+compatible with the data but not identified; their valid marginal
+inference is the exact McNemar test in Table~\ref{tab:q3combo}. The heads-up-only RRR exceeds one only relative
+to \emph{no response}: its absolute probability is \emph{lower} after
+natural calls (0.049 for flat, 0.100 for control) because the no-response
+probability collapses much more (0.363 versus 0.837). RRRs in a
+multinomial logit are not risk differences.
+
+Call type does not produce a stable profile effect. The global within-call
+test is $\chi^2=31.20$ (df 14, $p=0.0052$), with about half of it
+(50.8\%) coming from vocal-plus-approach ($\chi^2=15.84$). That profile's mod-versus-flat RRR is
+9.82 [2.87, 33.67] ($p=\ten{2.78}{-4}$, BH $q=0.0058$), but it has only
+five trials (0 flat, 3 modulated, 2 two-voice) and no control; in the 49
+exactly matched, 60 within-10~m and 84 within-20~m pairs the
+mod-versus-flat $p$ is 0.242, 0.075 and 0.178. The hurdle decomposition
+agrees: stage~1 gives 13.07/15.30/19.88 with within-call $p=0.626$;
+stage~2 (profile among the 90 call responders) has no mod/two-voice
+coefficient surviving BH (global $p=0.156$); the three separate binary
+models show $p=0.454$, 0.709 and 0.194. The stage-2 predictions reproduce
+the observed profile proportions because the four-profile model is
+saturated in CallType; they are not independent evidence. We therefore
+report the vocal-plus-approach signal as \textbf{exploratory}.
+
+Distance matching preserves direction but not magnitude. In the 49 exactly
+matched pairs the McNemar risk differences are $+0.510$
+($p=\ten{1.62}{-6}$) for any response, $+0.204$ ($p=0.0063$) for
+heads-up, $+0.551$ ($p=\ten{1.12}{-7}$) for vocalisation and $+0.184$
+($p=0.0039$) for approach. A distance-adjusted conditional logit gives
+Type odds ratios of 35.68 [8.75, 145.53] (any), 18.52 [4.43, 77.39]
+(heads-up) and 35.50 [8.62, 146.24] (vocal); approach is not estimable
+because all 23 discordant pairs favour the call (exact $p=\ten{2.38}{-7}$).
+These are within-pair estimands, not the marginal pooled odds ratio of
+16.05. Distance-matched Firth RRRs are 12.5--28.6 (vocal-only), 54.9--82.1
+(heads-up-plus-vocal) and 57.7--70.4 (all-three); heads-up-only falls to
+about 1.0 and heads-up-plus-vocal from 183.6 to 55--82. The heads-up
+marginal effect falls from $+0.356$ in the 90 mismatched pairs to
+$+0.204$ in the 49 matched pairs, so its magnitude should be read from
+the matched estimate.
+
+\subsection{P3.6 Response Intensity and Conditional Latency}
+\label{sec:q3p6}
+
+All intensity models condition on the behaviour flag. Vocal-call counts
+are strongly overdispersed among the 81 vocal responders (NB2
+$\alpha=0.291$; Poisson dispersion 2.757; LR versus Poisson 37.08,
+$p=\ten{5.68}{-10}$), and no covariate is significant: flat, modulated and
+two-voice versus control IRRs are 0.971 [0.286, 3.302], 1.562 [0.446,
+5.466] and 1.089 [0.378, 3.139]; distance 1.005 per 10~m [0.977, 1.035];
+colony size 0.985 [0.961, 1.009]; all BH $q\geq0.96$. Heads-up durations
+(68 responders, Gamma $\phi=0.339$) are longer after modulated (1.72
+[1.12, 2.65], $p=0.0142$, $q=0.0236$) and two-voice calls (1.81 [1.17,
+2.80], $p=0.0080$, $q=0.0199$) than after controls, and shorter in larger
+colonies (0.965 [0.946, 0.984], $q=0.0021$); flat (1.24 [0.80, 1.93]) and
+distance (1.016 [0.980, 1.054]) are not significant, and removing the
+four 60~s observations preserves the effects. Approach durations (23
+responders, Gamma $\phi=0.171$) give two-voice-versus-flat 1.87 [1.33,
+2.63] ($p=\ten{3.1}{-4}$, $q=0.0012$), but 7 of 23 are exactly 60~s;
+removing them attenuates two-voice to 1.36 [0.92, 2.01] ($p=0.121$). The
+approach result is suggestive only. The full intensity figure is
+Figure~S2 (\texttt{F\_intensity.pdf}).
+
+Latency is observed only when a response occurs, and Data02 does not
+record the observation window of a non-responder; a population survival
+model would require an invented censoring time, so we do not fit one. We
+report empirical conditional medians (full 27-cell table in
+\texttt{q3\_latency\_v2.csv}) and a two-stage Weibull AFT fitted to
+responders only. The corrected responder definition changes five of the
+27 cells (e.g.\ approach/two-voice/after 5.0$\to$19.5~s;
+vocal/two-voice/after 7.15$\to$8.9~s). The AFT (55 responders,
+$\sigma=0.7048$, eight zero latencies clipped to 0.5~s) predicts medians
+of 1.85--3.07~s at 50/100/150~m with broadly overlapping intervals
+(Table~\ref{tab:q3pred}); the three zero-event cells (flat at 150~m,
+modulated at 100 and 150~m; 3, 5 and 3 trials) are model extrapolations.
+The gradient is fragile: with the 0.5~s clip the two-voice median rises
+from 2.379 to 3.020~s ($+26.9\%$), but excluding the eight zeros gives
+3.220$\to$3.354~s, only $+4.2\%$. The AFT answers ``how quickly do
+responders react?,'' not ``what fraction of trials respond by time
+$t$?''; the latter is not identifiable without the missing observation
+window. The AFT covers heads-up latency only; vocal and approach
+latencies are descriptive. Conditional survival curves are Figure~S3
+(\texttt{F7\_v2.pdf}).
+
+\begin{table}[!htbp]
+  \centering
+  \footnotesize
+  \setlength{\tabcolsep}{4pt}
+  \caption{Weibull AFT predicted heads-up latency (s), conditional on
+  responding, at colony size 8. Entries are the median of 200 bootstrap
+  predictions with 95\% percentile intervals; full-fit medians are 1.87,
+  2.11, 2.37 (flat), 1.71, 1.93, 2.17 (modulated) and 2.38, 2.68, 3.02
+  (two-voice) at 50, 100 and 150~m; the previously quoted 2.36 at
+  two-voice/50~m is the superseded lifelines value 2.3559. $\cmark$:
+  zero-event cells (0 responders among 3, 5 and 3 trials), model
+  extrapolation only.}
+  \label{tab:q3pred}
+  \begin{tabular}{@{}lccc@{}}
+    \toprule
+    Call type & 50~m & 100~m & 150~m \\
+    \midrule
+    flat      & 1.85 [1.23, 2.58] & 2.15 [1.39, 2.96] & 2.43 [1.28, 4.52]$\cmark$ \\
+    modulated & 1.75 [1.15, 2.37] & 1.95 [1.20, 3.38]$\cmark$ & 2.25 [1.12, 5.22]$\cmark$ \\
+    two-voice & 2.35 [1.36, 3.93] & 2.83 [1.63, 4.28] & 3.07 [1.88, 6.59] \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\subsection{Playback-Track Clustering}
+\label{sec:q3track}
+
+The 139 call trials come from 28 playback tracks (1--10 trials each). A
+2000-replicate track bootstrap, resampling tracks and carrying each drawn
+track's trials with their matched controls, gives intervals
+indistinguishable from the \texttt{expID} bootstrap: any-response
+difference 0.518 (expID [0.424, 0.604], track [0.446, 0.586]), heads-up
+0.302 ([0.216, 0.388] versus [0.220, 0.391]), vocalisation 0.511
+([0.424, 0.597] versus [0.426, 0.597]), approach 0.165 ([0.108, 0.230]
+versus [0.116, 0.225]), and pooled Type odds ratio 16.05 (expID [9.17,
+35.56], track [11.15, 31.08]). Design effects are 0.64, 1.04, 1.01, 0.79,
+0.54, 1.13 and 0.82. Paired contrasts have design effects at most 1.04
+because the contrast is identified within pairs; the one visible design
+effect is the call-arm marginal no-response probability (1.13, about 25
+effective tracks). Design effects below one are imprecise with 28 tracks
+and do not imply that clustering reduces uncertainty; the control arm has
+no track identifier, so the track interval inherits the paired call
+trial's track. The full figure is Figure~S4
+(\texttt{F\_cluster\_sensitivity.pdf}).
+
+\subsection{Response-Call Types (VR1--VR19)}
+\label{sec:q3vr}
+
+Among the 77 call trials that responded and recorded a response call, the
+strict trial-level matching rate (at least one response call type equals
+the stimulus type; \texttt{modflat} counts as a non-match) is
+\textbf{46/77 = 59.7\%} (95\% CI [49.4, 70.1]); the call-weighted rate is
+97/291 = 33.3\% [25.9, 41.3]. The sharp null that fixes response sets and
+call counts while shuffling stimulus labels has mean 50.4\%; the observed
+59.7\% is 9.3~pp above it (nominal one-sided $p=0.031$). That test was not
+in the pre-specified BH family, and a post-hoc BH over five permutation
+tests gives $q=0.153$. The stimulus-by-first-response $3\times3$
+association is null (Cram\'er's $V=0.118$, $p=0.733$), as is the strict
+$3\times2$ match test ($V=0.183$, $p=0.280$, $q=0.560$); adjusting for the
+number of response calls leaves it null ($p=0.512$). Group-specific chance
+baselines (flat 0.545, modulated 0.714, two-voice 0.377) show that much of
+the raw difference reflects how common each response type is. The honest
+conclusion is a weak, non-robust nominal excess in overall matching, no
+differential matching by stimulus type, and no evidence of same-type
+reply. The full figure is Figure~S5 (\texttt{F\_vr.pdf}).
+
+\subsection{Discussion}
+\label{sec:q3disc}
+
+A strong version of the contact--recruitment hypothesis predicts stable
+call-type differences in specific profiles. Our data do not support it:
+the three types do not differ in whether a bird responds ($p=0.626$), in
+any of the three behaviours ($p=0.454$, 0.709, 0.194), or in the
+post-response profile ($p=0.156$). The single nominal exception,
+vocal-plus-approach after modulated calls, rests on five trials and
+disappears in distance-matched subsamples. Acoustically distinct types can
+share one contact threshold; clear classification does not imply
+functional differentiation.
+
+Distance has a weak effect on response probability (0.997 per metre,
+$p=0.459$; a 5--7~pp decline from 50 to 150~m) and a modest, fragile
+effect on latency. Relative to the steep fidelity decay of Q2, distance
+mainly degrades \emph{recognisability}, not \emph{willingness to respond}:
+the behavioural factor in $E=F\cdot P$ is nearly flat over 5--200~m, so the
+index's distance decay is driven mainly by $F$. Because distance differs
+in 90/139 pairs, the heads-up marginal effect falls from $+0.356$ to
+$+0.204$ after matching; the Type effect survives, but its magnitude
+should be quoted from the matched estimate.
+
+Q1 found a structural code in 108 Data01 calls; Q3 tests its behavioural
+end on a different sample and finds no stable type differentiation. Q2
+supplies $F(d)$; Q3 supplies $P(d,c)$ on the observed 5--200~m support.
+Q4 should use the 13 observed distances and four context levels of
+\texttt{q3\_presp\_v2.csv} and flag predictions beyond 200~m as
+extrapolation. For conservation, the 64.7\% versus 12.9\% contrast makes
+playback a sensitive, low-cost monitoring tool; because distance barely
+changes whether a bird responds, noise management should target
+recognition rather than motivation.
+
+\subsection{Limitations}
+\label{sec:q3lim}
+
+\begin{enumerate}[leftmargin=*,itemsep=1pt]
+\item \textbf{Sample zeros and separation.} Approach is 0/139 in controls
+and five profiles have 0/139 control observations. These are sample zeros;
+the exact 95\% upper bound is 2.62\%, so finite odds ratios and RRRs are
+compatible with the data but are Firth-penalised, not identified, and the
+model $p$-values are not valid marginal tests.
+\item \textbf{Zero-event cells.} Heads-up AFT cells flat 150~m,
+modulated 100~m and modulated 150~m have 0 responders in 3, 5 and 3
+trials; their predictions are extrapolations.
+\item \textbf{60~s ceiling.} Four of 55 heads-up and seven of 23 approach
+durations equal 60~s; removing them attenuates the approach two-voice
+effect from 1.87 ($p=\ten{3.1}{-4}$) to 1.36 ($p=0.121$), which is
+suggestive only. Heads-up effects are robust.
+\item \textbf{Sparse profiles.} Approach-only has $n=1$,
+heads-up-plus-approach $n=3$ and vocal-plus-approach $n=5$; the
+vocal-plus-approach call-type signal is not robust to distance matching
+($p=0.242$, 0.075, 0.178).
+\item \textbf{Weak VR evidence.} The nominal matching excess ($p=0.031$)
+is not robust to multiplicity ($q=0.153$), and the stimulus-by-response
+association is null ($p=0.733$). No same-type reply claim is warranted.
+\item \textbf{Conditional latency.} The AFT describes responders only; the
+observation window of non-responders is not recorded. Zero-latency
+handling moves the 50--150~m gradient from $+26.9\%$ to $+4.2\%$.
+\item \textbf{Different samples.} Q1 uses 108 Data01 calls; Q3 uses 278
+Data02 trial rows, with no row-level link.
+\item \textbf{Distance mismatch.} Distance differs in 90/139 pairs (median
+20~m, maximum 150~m) and colony size in two pairs; matched analyses
+support the direction, but the heads-up effect halves after matching and
+the heads-up-plus-vocal RRR falls from 183.6 to 55--82.
+\item \textbf{Other.} Distance, context and colony size are observational;
+no causal distance effect is identified. Tracks and dates are partially
+crossed (7 of 28 tracks on a single date, 20 trials), and the control arm
+has no track identifier. The P3.2 model is additive and does not test
+Type-by-context, Type-by-distance or Type-by-colony-size interactions, and
+the AFT is fitted to heads-up latency only, with vocal and approach
+latencies summarised descriptively. The 200-replicate bootstrap carries
+Monte Carlo error; multiplicity is controlled within the profile,
+intensity and VR families, but the vocal-plus-approach cell remains
+exploratory.
+\end{enumerate}
+
+\subsection{Conclusion}
+\label{sec:q3concl}
+
+Response to playback is governed by a \emph{conspecific detection gate}:
+natural calls elicit any response in 64.7\% of trials against 12.9\% for
+controls (risk difference 51.8~pp, exact $p=\ten{7.75}{-20}$; pooled odds
+ratio 16.05 [8.37, 30.78]). The three call types are individually strong
+but statistically indistinguishable (within-call $p=0.626$), and the one
+nominal type effect is sparse and non-robust. Distance matters weakly for
+whether a bird responds (0.997 per metre, $p=0.459$; matched risk
+difference $+0.510$ [0.347, 0.673]) and modestly, but fragilely, for how
+quickly it does so. Response intensity is largely type-invariant, and the
+approach-duration effect is confounded with a 60~s ceiling. Track
+clustering (design effects 0.54--1.13) and distance matching leave the
+paired conclusions intact, and response-call types provide no reliable
+evidence of same-type matching. Distance and noise act primarily on
+recognition, not motivation, and the behavioural factor in the
+communication index is nearly flat over the observed range.

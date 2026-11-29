@@ -1,0 +1,102 @@
+% !Mode:: "TeX:UTF-8"
+%% Main file for the Q3 paper section, 2026 APMCM Problem C.
+%% Compile inside this directory:  pdflatex main_q3.tex  (twice)
+\documentclass{apmcmthesis}
+
+\usepackage{url}
+\graphicspath{{../figures/}{figures/}}
+
+\newcommand{\cmark}{\ensuremath{\dagger}}
+\newcommand{\ten}[2]{\ensuremath{#1\times10^{#2}}}
+
+%%%%%%%%%%%% Fill in the competition information %%%%%%%%%%%%
+\tihao{C}
+\baominghao{apmcm263XXXXX}
+
+\begin{document}
+
+\linespread{1.05}\selectfont
+\pagestyle{frontmatterstyle}
+
+\begin{abstract}
+In 139 paired playback experiments on African penguins
+(\emph{Spheniscus demersus}), each experiment plays one natural call
+(48 flat, 33 modulated, 58 two-voice) and one control sound at 5--200~m.
+We ask whether the response is driven by conspecific status---a detection
+gate---or by distance, transmission fidelity, or call type. Using exact
+paired McNemar tests, cluster-robust logistic regression, a Firth
+eight-category multinomial logit, a hurdle decomposition, conditional
+logit, negative-binomial and Gamma intensity models, a two-stage Weibull
+accelerated-failure-time model conditional on responding, a 28-track
+bootstrap and permutation tests on response-call types, we find that
+natural calls elicit any response in 64.7\% of trials against 12.9\% for
+controls (risk difference 51.8 percentage points, exact
+$p=\ten{7.75}{-20}$). The pooled Type odds ratio is 16.05 [8.37, 30.78];
+flat, modulated and two-voice calls are individually strong
+(odds ratios 13.07, 15.30, 19.88) but do not differ from one another
+(within-call $p=0.626$). In the eight response profiles, the no-response,
+vocal-only, heads-up-plus-vocal and all-three cells differ under exact
+paired testing ($p=\ten{7.75}{-20}$, \ten{8.43}{-6}, \ten{7.45}{-9} and
+\ten{1.22}{-4}); Firth relative-risk ratios are 17.34 [5.11, 58.82] for
+vocal-only and 183.6 [98.9, 340.9] for heads-up-plus-vocal, the latter and
+four other profiles having 0/139 control observations (sample zeros; exact
+95\% upper bound 2.62\%), with finite ratios penalised and not identified. Distance has only a weak effect on whether a
+bird responds (odds ratio 0.997 per metre, $p=0.459$); the predicted
+response probability falls by 5--7 percentage points from 50 to 150~m.
+In the 49 distance-matched pairs the any-response risk difference remains
+$+0.510$ [0.347, 0.673] and the distance-adjusted conditional Type odds
+ratio is 35.68 [8.75, 145.53]. Among responders, vocal-call counts show no
+significant effect of call type, distance or colony size (NB2
+$\alpha=0.291$); heads-up bouts last 1.72 and 1.81 times longer after
+modulated and two-voice calls than after controls (BH $q=0.024$ and
+0.020) and shorten with colony size (0.965 per bird, $q=0.002$). The
+approach-duration two-voice effect (1.87, $q=0.0012$) attenuates to 1.36
+($p=0.121$) when the 7 of 23 observations at the 60~s ceiling are removed,
+and is only suggestive. Conditional heads-up latency is 1.85--3.07~s at
+50/100/150~m, but the 50-to-150~m gradient changes from $+26.9\%$ to
+$+4.2\%$ when the eight zero-latency responders are excluded. Track-level
+design effects are 0.54--1.13 and leave the paired conclusions unchanged.
+Strict response-call matching is 46/77 $=59.7\%$ [49.4, 70.1] against a
+chance baseline of 50.4\% (nominal one-sided $p=0.031$, BH $q=0.153$), with
+no differential matching by stimulus type (VR1 $3\times3$ $p=0.733$); this
+is not evidence that penguins reply with the same call type. The response
+is a conspecific-detection gate with weak distance modulation, not a
+call-type effect; the caveats on sample zeros, sparse profiles, the
+60~s ceiling and conditional latency are stated in full.
+
+\keywords{African penguin\quad playback experiment\quad paired McNemar\quad
+Firth multinomial logit\quad response profiles\quad negative binomial\quad
+Weibull AFT\quad track clustering}
+\end{abstract}
+
+\newpage
+\tableofcontents
+
+\newpage
+\pagestyle{mainmatterstyle}
+\setcounter{page}{1}
+
+\input{05_q3_v2.tex}
+
+% References
+\begin{thebibliography}{99}
+\bibitem{thiebault2026} Thiebault A, Huetz C, Aubin T, Pichegru L,
+Carpenter-Kling T, McInnes A, Charrier I. Contact and recruit --- the
+importance of acoustic communication in the foraging strategy of a
+flightless seabird. \emph{Open Research Europe} 6:343, 2026. Version 1;
+peer review: awaiting peer review.
+\url{https://doi.org/10.12688/openreseurope.24618.1}
+
+\bibitem{mcinnes2020} McInnes AM, Thiebault A, Cloete T, Pichegru L,
+Aubin T, McGeorge C, Pistorius PA. Social context and prey composition
+are associated with calling behaviour in a diving seabird.
+\emph{Ibis} 162(3):1047--1059, 2020.
+\url{https://doi.org/10.1111/ibi.12806}
+
+\bibitem{zenodo} Thiebault A. African penguins sea-surface vocalisations
+and playback experiment at sea. Zenodo data set, 2026.
+\url{https://doi.org/10.5281/zenodo.21376649}
+
+\end{thebibliography}
+
+\end{document}

@@ -1,0 +1,5 @@
+expID,Date,Type,StimulusCallType,PlaybackTrack,ResponseYesNo,VocalYesNo,VocalNcalls,VocalLatency,vr_sequence,used_in_primary
+34,09/06/2022,control,control,control,0,0,2,26.8,mod;flat,0
+80,16/06/2022,control,control,control,0,0,4,7.1,mod;mod;mod;flat,0
+136,27/06/2022,call,tv,tv09_N1,0,0,1,5.4,flat,0
+160,28/06/2022,call,tv,tv25,1,0,2,0.8,mod;mod,1

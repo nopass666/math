@@ -1,0 +1,10 @@
+# Q4 工作目录发布规则
+audit/code_copy/
+audit/package_layout_test/
+audit/pdf_png/
+audit/logs/
+**/__pycache__/
+*.pyc
+*.log
+*.out
+analysis/figures/*.png

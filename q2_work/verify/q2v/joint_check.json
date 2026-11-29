@@ -1,0 +1,174 @@
+{
+  "rows": 81000,
+  "columns": [
+    "bootstrap_unit",
+    "draw_id",
+    "behavior",
+    "model",
+    "call_type",
+    "group_size",
+    "relative_response_criterion",
+    "near_probability",
+    "fidelity_threshold",
+    "distance_raw_m",
+    "distance_m",
+    "status",
+    "acoustic_fit_ok",
+    "acoustic_256_support",
+    "acoustic_k",
+    "acoustic_d50",
+    "acoustic_L",
+    "acoustic_U"
+  ],
+  "units": {
+    "expID": 54000,
+    "PlaybackTrack": 27000
+  },
+  "draw_id_nunique": {
+    "PlaybackTrack": 500,
+    "expID": 1000
+  },
+  "draw_id_minmax": {
+    "min": {
+      "PlaybackTrack": 0,
+      "expID": 0
+    },
+    "max": {
+      "PlaybackTrack": 499,
+      "expID": 999
+    }
+  },
+  "n_groups": 108,
+  "group_size_min": 500,
+  "group_size_max": 1000,
+  "expected_rows": 81000,
+  "groups_with_missing_or_dup_draws": [],
+  "status_counts": {
+    "estimated": 56166,
+    "not_estimable_nonpositive_fidelity_slope": 12267,
+    "below_acoustic_floor": 10601,
+    "distance_above_200m": 1966
+  },
+  "summary_group_mismatch": [],
+  "state_count_mismatches": [],
+  "quantile_mismatches": [],
+  "state_total_vs_rows": {
+    "state_total": 81000,
+    "csv_rows": 81000
+  },
+  "acoustic_unique_rows": 4500,
+  "acoustic_256_support_counts": {
+    "PlaybackTrack|flat|observed_at_256": 500,
+    "PlaybackTrack|mod|observed_at_256": 500,
+    "PlaybackTrack|tv|observed_at_256": 500,
+    "expID|flat|observed_at_256": 1000,
+    "expID|mod|observed_at_256": 1000,
+    "expID|tv|observed_at_256": 1000
+  },
+  "acoustic_k_summary": {
+    "PlaybackTrack|flat": {
+      "min": 0.0215003705200152,
+      "q025": 0.021781032511713146,
+      "median": 0.0224680554728052,
+      "q975": 0.023280814084210115,
+      "max": 0.0242349622920632,
+      "n": 500
+    },
+    "PlaybackTrack|mod": {
+      "min": 0.0210554994150698,
+      "q025": 0.023866722614713187,
+      "median": 0.0277944226713631,
+      "q975": 0.03220644212572726,
+      "max": 0.034465874147026,
+      "n": 500
+    },
+    "PlaybackTrack|tv": {
+      "min": 0.4171157241770738,
+      "q025": 0.4245369756260482,
+      "median": 0.4401710597543774,
+      "q975": 0.4554014632833782,
+      "max": 0.4681880545836744,
+      "n": 500
+    },
+    "expID|flat": {
+      "min": 0.021389869847229,
+      "q025": 0.021793742668508198,
+      "median": 0.0224562508474239,
+      "q975": 0.023234567730650517,
+      "max": 0.0239517674932599,
+      "n": 1000
+    },
+    "expID|mod": {
+      "min": 0.0216679277139598,
+      "q025": 0.023484017781571356,
+      "median": 0.028022997165242397,
+      "q975": 0.03234123900622312,
+      "max": 0.0359799671128894,
+      "n": 1000
+    },
+    "expID|tv": {
+      "min": 0.4115015321267604,
+      "q025": 0.4271321474440198,
+      "median": 0.44066001395599746,
+      "q975": 0.4555974522637315,
+      "max": 0.4625414022646731,
+      "n": 1000
+    }
+  },
+  "point_distance_mismatch": [],
+  "state_columns_present": {
+    "n_above_acoustic_ceiling": true,
+    "n_distance_below_5m": true,
+    "n_distance_above_200m": true,
+    "n_nonpositive_fidelity_slope": true,
+    "n_no_fidelity_term": true,
+    "n_fit_failed": true,
+    "valid_fraction": true
+  },
+  "zero_state_columns": {
+    "n_above_acoustic_ceiling": 0,
+    "n_distance_below_5m": 0,
+    "n_fit_failed": 0
+  },
+  "note_examples": {
+    "PlaybackTrack|head_up|shipped_F_group|mod": {
+      "n_draws": 500,
+      "valid_fraction": 1.0,
+      "n_estimated": 487,
+      "n_nonpositive": 0,
+      "n_below_floor": 0,
+      "n_above_200": 13,
+      "ci_low": 137.8075873461083,
+      "ci_high": 200.0,
+      "ci_high_censored": true,
+      "ci_high_inrange": 188.6331583211968,
+      "ci_rule": "All draws retained in the audit CSV. Quantiles: left-censored draws placed at 5 m, right-censored draws at 200 m; non-estimable states (nonpositive slope, no fidelity term, fit failures) are counted but excluded from the quantile."
+    },
+    "expID|head_up|shipped_F_group|mod": {
+      "n_draws": 1000,
+      "valid_fraction": 1.0,
+      "n_estimated": 945,
+      "n_nonpositive": 0,
+      "n_below_floor": 6,
+      "n_above_200": 49,
+      "ci_low": 136.0274095367219,
+      "ci_high": 200.0,
+      "ci_high_censored": true,
+      "ci_high_inrange": 191.96732248684583,
+      "ci_rule": "All draws retained in the audit CSV. Quantiles: left-censored draws placed at 5 m, right-censored draws at 200 m; non-estimable states (nonpositive slope, no fidelity term, fit failures) are counted but excluded from the quantile."
+    },
+    "expID|vocal|call_indicator_F_group|flat": {
+      "n_draws": 1000,
+      "valid_fraction": 0.108,
+      "n_estimated": 1,
+      "n_nonpositive": 892,
+      "n_below_floor": 107,
+      "n_above_200": 0,
+      "ci_low": 200.0,
+      "ci_high": 200.0,
+      "ci_high_censored": true,
+      "ci_high_inrange": 147.69514574677342,
+      "ci_rule": "All draws retained in the audit CSV. Quantiles: left-censored draws placed at 5 m, right-censored draws at 200 m; non-estimable states (nonpositive slope, no fidelity term, fit failures) are counted but excluded from the quantile."
+    }
+  }
+}

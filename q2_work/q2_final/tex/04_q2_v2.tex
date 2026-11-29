@@ -1,0 +1,481 @@
+% Q2 paper section -- 2026 APMCM Problem C
+% Compile from main_q2.tex; all numbers traceable to q2_work/model_v2/*.csv.
+
+\section{Sound-Signal Propagation Degradation and Effective Communication Range}
+\label{sec:q2}
+
+Sea-surface calls are the acoustic channel by which African penguins maintain
+contact, recognise companions and gather into foraging groups
+\cite{mcinnes2020,thiebault2026}. The benchmark provides acoustic measurements
+(Data01), 278 playback rows (Data02) and propagation correlations at seven
+distances from 4 to 256~m (Data03--11). This section builds a fidelity measure,
+fits degradation models for flat, modulated (mod) and two-voice (tv) calls,
+designs a tiered recognition scheme, estimates effective ranges with
+uncertainty, compares long-range robustness and tests what the playback layer
+can identify. Fidelity is a similarity to the 1~m reference, not a recognition
+probability.
+
+\subsection{Problem Decomposition and Evidence Rules}
+\label{sec:q2-problem}
+
+P2.1 constructs $F(d)$; P2.2 fits and interprets the curves; P2.3 defines the
+tiers, emphasising 0.50 (minimum similarity) and 0.70 (reliable recognition);
+P2.4 inverts them with uncertainty and sensitivity; P2.5 compares robustness;
+P2.6 requires consistency with Q1, Q3 and Q4. The question is whether the types
+differ in how fast and where they degrade, or only in near-field level. Six
+rules are fixed before the numbers: point and interval share one estimator; the
+$k$-profile, model-form and replicate spread are never merged into one CI; a
+256~m claim must point to observed 256~m values, and a refit without that
+observation is a missing-data extrapolation, not right-censoring; $\beta_F$
+without a call indicator is not a fidelity effect (controls have $F=0$, calls
+have $F\ge0.2114$); behavioural distances are reconciled with Q3; and the
+comparison has 16 distinct models, not 17.
+
+\subsection{Data and Design}
+\label{sec:q2-data}
+
+Data03--11 contain nine files (three types $\times$ three representations), each
+with 300 rows and seven distance columns (4--256~m): 18,900 long rows and a
+6,300-row composite, of which 5,850 have at least one representation.
+Missingness is whole-replicate: 450 rows (7.1\%) lack all three representations
+(flat 140, mod 70, tv 240), concentrated at 32--256~m (128~m: 250/900; tv
+256~m: 90/300). Complete-case and equal-weight composites are identical to 0.0,
+so complete-case is not a separate sensitivity. The 300 rows per file are
+replicate-layer observations without a recording identifier; they are not 300
+independent experiments, and the same-estimator bootstrap treats them as
+exchangeable replicates.
+
+Data02 has 278 rows and 139 experiment IDs (one call and one control row each):
+flat 48, mod 33, tv 58; 13 distances from 5 to 200~m; 28 playback tracks;
+group-size quartiles 3/8/15. Responses are vocal 76/139 vs 5/139, heads-up
+55/139 vs 13/139 and approach 23/139 vs 0/139; approach is structurally
+separated. In 90/139 pairs the call and control distances differ (median gap
+20~m, maximum 150~m) and only 49 are matched. Controls receive the placeholder
+$F=0$ while every call has $F\ge0.2114$, leaving a 0.211-wide gap; $F=0$ means
+``no playback'', not zero fidelity.
+
+\subsection{Models and Uncertainty}
+\label{sec:q2-methods}
+
+With $z=\operatorname{arctanh}r$,
+$F_i(d)=\tanh(\sum_j w_jz_{ij}/\sum_j w_j)$ and $w_j=1/3$; no value is imputed
+and valid counts weight the distance means. For each type,
+\begin{equation}
+F_j(d)=L_j+\frac{U_j-L_j}{1+\exp[k_j(d-d_{50,j})]},
+\qquad
+d(\tau)=d_{50}+\frac{1}{k}\ln\!\left(\frac{U-\tau}{\tau-L}\right),
+\label{eq:q2}
+\end{equation}
+where $L$ is the far-field floor, $U$ the near-field plateau, $d_{50}$ the
+midpoint and $k$ the steepness. The point estimate is a weighted least squares
+fit to the seven means; the weighted SSE is 0.002568 (flat), 0.005429 (mod) and
+0.007186 (tv). The four-parameter logistic is retained for consistency with the
+upstream selection and Q4; the reference-anchored three-parameter logistic
+enters the model-form band only.
+
+Four uncertainty statements are kept separate. The \emph{same-estimator
+bootstrap} resamples the 300 replicate rows, recomputes the seven means, refits
+the weighted curve and re-inverts the threshold (2,000 draws, 2.5/97.5
+percentiles). The old package used a weighted point but unweighted
+per-replicate intervals; its tv 0.5 point sat in the lower tail of its own
+interval distribution. The \emph{replicate-refit spread} fits each replicate
+separately; it is not a CI. The \emph{$k$-profile} fixes $k$ on a 0.002--50
+grid (180 points), re-optimises $L,U,d_{50}$ and keeps fits inside the 95\%
+profile criterion $F(1,3)=10.128$. The \emph{model-form band} takes the min--max
+over logistic4, hill4, weibull4, logistic3\_anchor and its duplicate
+logistic3\_upper1 (counted once). Every threshold distance is reported with
+point, same-estimator CI, $k$-profile range and model-form range, plus the
+replicate spread as a fifth diagnostic.
+
+The tiers are operational criteria, not measured perception: 0.50 potential
+recognition, 0.60 recognition, 0.70 reliable recognition, with 0.50 and 0.70
+emphasised. For $L<\tau<U$ the distance follows \eqref{eq:q2}; $\tau\le L$ and
+$\tau\ge U$ are outside the acoustic floor/ceiling, and behavioural solutions
+outside 5--200~m receive distinct status words.
+
+The behavioural model is
+$\operatorname{logit}P_b=\beta_0+\beta_C C+\beta_F F+\beta_G z$, with $C$ the
+call indicator, $F$ the acoustic fidelity and $z$ standardised log group size.
+For vocal and heads-up $C$ and $F$ can be separated; for approach all 139
+controls are zero, so $C$ sits on a separation ridge and no finite odds ratio is
+reported. We fit the upstream F + group model, the indicator model and a
+call-only model; only the call-only/indicator $\beta_F$ is a within-call
+gradient. Standard errors are CR1 by experiment ID, with playback track as a
+second level; BIC on 278 rows and a cluster-penalised BIC are reported, and
+grouped CV holds out one experiment ID (139 folds). The joint bootstrap
+resamples experiment IDs (1,000 draws) or tracks (500), refits the acoustic
+curve inside each draw, remaps $F$, refits the behaviour model and solves the
+relative-response threshold; all draws are retained, and quantiles use interval
+censoring at 5/200~m with valid fractions. The main table uses $N=8$ and
+$c=0.50$; $c=0.30/0.70$ and $N=3/15$ are sensitivities. Q3 fits a
+linear-distance cluster logit to the same Data02; its per-metre odds ratio is
+the direct evidence, while Q2 is a nonlinear projection through $F(d)$. The
+upstream acoustic comparison has 17 rows but logistic3\_anchor and
+logistic3\_upper1 are one curve family, so there are 16 distinct models.
+
+\section{Results}
+
+\subsection{P2.1: Composite Fidelity and Its Observed Shape}
+\label{sec:q2-p21}
+
+Figure~\ref{fig:f5} shows the distance means, the fitted curve and the
+$k$-profile band. Flat falls from 0.864 at 4~m to 0.625 at 64~m, 0.364 at
+128~m and 0.176 at 256~m (early and gradual). Mod holds 0.77--0.88 from 4 to
+64~m, is 0.568 at 128~m and 0.251 at 256~m (late, then fast). tv holds
+0.72--0.82 to 64~m, is 0.676 at 128~m and 0.279 at 256~m (longest plateau,
+most step-like). The near field is not strictly monotone: flat at 8~m (0.820)
+is below 4~m (0.864) and 16~m (0.861); mod at 8~m (0.879) is above 4~m (0.827);
+tv at 16~m (0.719) is below 4~m (0.773) and 8~m (0.823). The logistic is a
+trend summary of the seven means, not a per-distance law.
+
+\begin{figure}[!ht]
+  \centering
+  \includegraphics[width=0.56\textwidth]{F5_v2.pdf}
+  \caption{Composite fidelity with observed means $\pm$ SD, the logistic fit
+  and the $k$-profile 95\% range. The diamond is the observed 256~m mean; its
+  maximum and $n$ are annotated. No observed 256~m value exceeds 0.5.}
+  \label{fig:f5}
+\end{figure}
+
+\subsection{P2.2: Degradation Models and Identifiable Content}
+\label{sec:q2-p22}
+
+The parameters are: flat $L=0.1639$, $U=1.0000$, $d_{50}=74.76$~m, $k=0.022$
+(weighted SSE 0.002568); mod $L=0.2300$, $U=0.8450$, $d_{50}=135.84$~m,
+$k=0.028$ (0.005429); tv $L=0.2792$, $U=0.7672$, $d_{50}=131.34$~m, $k=0.44$
+(0.007186). Flat is early and gradual; mod is latest and gradual; tv is
+concentrated between 128 and 256~m, close to a step. The far-field floors
+0.164/0.230/0.279 follow the observed 256~m means 0.176/0.251/0.279.
+
+Flat's $k$-profile is bounded and narrow (0.016--0.045); mod reaches 4.1; tv touches the grid
+upper bound of 50 without closing. For tv, fixing $k$ between 0.25 and 2.0 and
+re-optimising $L,U,d_{50}$ changes the weighted SSE by less than
+$4\times10^{-10}$: the data cannot distinguish curves over that steepness
+range. The statement ``tv turns at 131.3~m'' therefore means only ``tv crosses
+0.5 between the observed 128~m mean of 0.676 and the observed 256~m mean of
+0.279''. The four-parameter forms have very similar summed AICc ($-69.68$ to
+$-67.24$) and the anchored three-parameter logistic is clearly better; the
+anchored form places the tv 0.50 crossing at 173.05~m, 41.3~m beyond the
+primary fit. We retain logistic4 for consistency with Q4, but the model-form
+band must include the anchored form or the tv/mod form uncertainty is
+understated. All three fitted curves decline monotonically; the types differ in
+when and how abruptly. Flat degrades earliest and most gradually, mod has the
+latest midpoint and highest mid-range fidelity, and tv has the longest plateau
+and highest far-field floor, but its transition location is not identified.
+
+\subsection{P2.3: The Tiered Threshold Scheme}
+\label{sec:q2-p23}
+
+The point estimates are 92.46, 144.65 and 131.77~m at 0.50; 70.90, 121.03 and
+129.86~m at 0.60; and 48.88, 93.59 and 127.17~m at 0.70 for flat, mod and tv
+(Table~\ref{tab:distance}). Mod is furthest at 0.50; tv is furthest at 0.60 and
+0.70; flat is closest at all tiers. Raising the criterion from 0.50 to 0.70
+shortens flat by 47.1\%, mod by 35.3\% and tv by only 3.5\% (131.77 to
+127.17~m). The tv curve is almost vertical between 128 and 256~m, so its 0.5
+and 0.7 crossings nearly coincide; its strict-criterion advantage is a steeper
+far-field decline, not a longer 0.5 crossing.
+
+\subsection{P2.4: Effective Distances, Uncertainty and Sensitivity}
+\label{sec:q2-p24}
+
+Table~\ref{tab:distance} reports the four quantities side by side. At
+$F=0.50$, flat has a point of 92.46~m, a same-estimator 95\% CI of
+90.52--94.50 (width 3.98~m), a $k$-profile range of 84.68--106.81 (22.13~m) and
+a model-form range of 89.41--92.46 (3.05~m). Mod has 144.65~m,
+140.39--149.17 (8.78~m), 128.12--180.08 (51.96~m) and 144.65--158.34
+(13.69~m). tv has 131.77~m, 131.68--131.86 (0.18~m), 128.22--204.09
+(75.86~m) and 131.76--173.05 (41.29~m). The tv interval is 0.18~m wide while
+its $k$-profile spans 75.86~m: the narrow interval says the mean curve crosses
+0.5 precisely, not that the tv distance is known to 0.2~m. Treating 0.18~m as
+the full uncertainty is the most dangerous misreading of the old package.
+
+\begin{table}[!ht]
+\centering
+\scriptsize
+\caption{Effective distances at the three tiers with four separate uncertainty
+statements (m). The CI uses 2,000 replicate bootstrap draws per call type; the
+last two columns are ranges, not CIs.}
+\label{tab:distance}
+\begin{tabular}{llrrrr}
+\toprule
+Call & $\tau$ & Point & Same-estimator 95\% CI & $k$-profile 95\% range & Model-form range \\
+\midrule
+flat & 0.50 & 92.46 & 90.52--94.50 & 84.68--106.81 & 89.41--92.46 \\
+flat & 0.60 & 70.90 & 69.12--72.79 & 70.63--79.50 & 67.27--70.90 \\
+flat & 0.70 & 48.88 & 47.12--50.70 & 48.87--54.80 & 47.36--48.88 \\
+mod  & 0.50 & 144.65 & 140.39--149.17 & 128.12--180.08 & 144.65--158.34 \\
+mod  & 0.60 & 121.03 & 118.02--124.17 & 121.03--130.80 & 120.31--121.79 \\
+mod  & 0.70 & 93.59 & 89.69--97.52 & 77.10--127.73 & 81.96--93.59 \\
+tv   & 0.50 & 131.77 & 131.68--131.86 & 128.22--204.09 & 131.76--173.05 \\
+tv   & 0.60 & 129.86 & 129.73--129.99 & 127.97--164.29 & 124.73--133.15 \\
+tv   & 0.70 & 127.17 & 126.99--127.34 & 67.43--127.95 & 72.07--127.17 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Sensitivity has five layers: (i) the $k$-profile, at 0.50 tv moves between
+128.22 and 204.09~m and mod between 128.12 and 180.08~m; (ii) model form, the
+anchored form moves the tv 0.50 upper bound to 173.05~m and the 0.70 lower bound
+to 72.07~m; (iii) replicates, spreads of 33.5--141.4, 106.2--242.4 and
+130.3--244.4~m at 0.50, which measure heterogeneity, not CI; (iv) missingness,
+complete-case equal to equal-weight to 0.0, so not an independent sensitivity;
+(v) the behavioural layer (Section~\ref{sec:q2-p26}) with group sizes 3/8/15,
+criteria 30/50/70\%, experiment-ID and track clustering, the distance-gap
+covariate and the 49 matched pairs.
+
+The observed 256~m fidelity has $n=290/300/210$, means 0.176/0.251/0.279,
+minima 0.084/0.165/0.191 and maxima 0.317/0.386/0.419 for flat/mod/tv; no
+observed value exceeds 0.5. All 2,000 same-estimator draws contain a 256~m
+observation, so none of the 0.50/0.70 intervals touches 256~m. The old 256~m
+upper bound came from tv's 50/50/43 boundary refits at 0.50/0.60/0.70, all
+lacking the 256~m observation, where the curve extrapolates above 0.5. Those
+refits belong to the replicate spread, not to the same-estimator interval. The
+correct description is ``extrapolation when the 256~m observation is missing'',
+not ``right-censoring'' and not ``tv reaches at least 256~m''.
+
+\begin{figure}[!ht]
+  \centering
+  \includegraphics[width=0.54\textwidth]{F6_v2.pdf}
+  \caption{Effective distances at the three tiers. Thick bars are the point and
+  same-estimator 95\% CI; thin lines the $k$-profile 95\% range; pale bars the
+  model-form range. The tv same-estimator intervals are narrower than 0.2~m
+  and do not represent replicate-level spread.}
+  \label{fig:f6}
+\end{figure}
+
+\subsection{P2.5: Long-Range Robustness and Ranking}
+\label{sec:q2-p25}
+
+Three layers emerge. The robust layer: flat is closest at all tiers and has the
+lowest far-field floor ($L=0.164$, 256~m mean 0.176, maximum 0.317), so it is
+unsuitable for long-range transfer regardless of the uncertainty range. The
+criterion-dependent layer: mod is furthest at 0.50 (144.65~m) and tv at 0.60
+and 0.70 (129.86 and 127.17~m). The indistinguishable layer: at 0.50 the mod
+and tv $k$-profile ranges overlap substantially (128.12--180.08 versus
+128.22--204.09) and the model-form ranges overlap (144.65--158.34 versus
+131.76--173.05); the 12.9~m point gap is not a robust ranking. If one answer is
+required: by the reliable criterion or the far-field residual, tv is best
+suited to long-range transfer; by the potential-recognition criterion, mod
+reaches furthest; flat is unsuitable under every criterion. tv's advantage is
+its highest far-field floor ($L=0.279$, 256~m maximum 0.419), not its 0.5
+midpoint; mod's is its mid-range plateau. The mod--tv ordering is a tendency,
+not a determined ranking.
+
+\subsection{P2.6: Behavioural Identifiability and Cross-Question Consistency}
+\label{sec:q2-p26}
+
+Table~\ref{tab:behaviour} separates three layers. The call-versus-control
+contrast is identifiable: the no-fidelity call-indicator model gives vocal
+odds ratio 48.14 (95\% CI 17.13--135.30) and heads-up 6.59 (3.55--12.22);
+approach is structurally separated because all 139 controls are zero. The
+within-call fidelity gradient is weak: on the 139 call trials, vocal has
+$\beta_F=-1.61$ (experiment-ID $p=0.189$; track $p=0.263$), heads-up 2.33
+($p=0.068$; track $p=0.039$) and approach 4.98 ($p=0.065$; track $p=0.084$).
+Only heads-up and approach show a weak positive tendency; vocal is negative and
+non-significant. The upstream $\beta_F$ values (4.14, 2.71, 6.33) mix the
+call-versus-control contrast with the within-call gradient and are not fidelity
+effects.
+
+\begin{table}[!ht]
+\centering
+\scriptsize
+\caption{What the behavioural design identifies. The first column is the
+no-fidelity indicator model; the middle columns use the 139 call trials only;
+the last column is the upstream model on all 278 rows.}
+\label{tab:behaviour}
+\begin{tabular}{lrrrr}
+\toprule
+Behaviour & Call vs control OR & Within-call $\beta_F$ (p, expID) & Within-call $\beta_F$ (p, track) & Shipped $\beta_F$ \\
+\midrule
+vocal    & 48.14 (17.13--135.30) & $-1.61$ (0.189) & 0.263 & 4.14 \\
+heads-up & 6.59 (3.55--12.22)    & 2.33 (0.068)   & 0.039 & 2.71 \\
+approach & structurally separated & 4.98 (0.065)  & 0.084 & 6.33 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+For vocal, the call-indicator + group model without $F$ has BIC $=224.68$
+versus 252.05 for the shipped model, $\Delta$BIC $=27.37$; its CV log-loss is
+0.385 (shipped 0.433) and its within-call CV AUC is 0.702 (shipped 0.620).
+Removing the fidelity term is better. Heads-up and approach still favour the
+shipped model on BIC (281.42 vs 284.43; 131.74 vs 137.81), but that does not
+turn $\beta_F$ into a fidelity effect: $\beta_F$ is still identified by the
+$F=0$ control anchor. A cluster-penalised BIC preserves the ordering (vocal
+249.97 vs 222.60; heads-up 279.34 vs 282.35; approach 129.66 vs 135.73).
+
+The linked distances at $N=8$ and $c=0.50$ follow. The vocal shipped distances
+(88.3/143.3/132.3~m) are withdrawn: they are the control-anchored $\beta_F$
+divided through the acoustic curve while the within-call slope is negative. The
+vocal call-indicator distances are non-estimable; the joint bootstrap has a
+valid fraction of 0.108 (experiment ID) or 0.176 (track), with 892/1,000 and
+412/500 draws in the non-positive state. ``Not estimable'' is not ``a wide
+interval'': the equation has no solution in the positive-slope region.
+Heads-up and approach call-indicator distances can be computed but are
+model-dependent tendencies (130.1/193.4/140.2~m and 53.1/105.7/129.8~m, versus
+103.8/161.4/134.1~m and 45.4/95.8/129.0~m for the shipped model), differing by
+0.8--32.0~m. The joint bootstrap reports above-200~m draws explicitly:
+heads-up/mod has 49/1,000 above 200~m under experiment-ID resampling (in-range
+97.5th percentile 191.97~m) and 13/500 under track resampling (188.63~m);
+approach/mod's indicator model has 14/500 under track resampling. The intervals
+are not truncated, but they are not measured behavioural ranges either.
+
+The distance-gap sensitivity confirms the fragility: adding the pair-level
+absolute gap per 10~m leaves all three coefficients non-significant (vocal
+0.013, $p=0.826$; heads-up 0.036, $p=0.517$; approach $-0.049$, $p=0.559$). On
+the 49 matched pairs the vocal within-call slope becomes $-5.08$ ($p=0.021$),
+the heads-up slope changes sign to $-0.47$ ($p=0.801$) and approach is 3.94
+($p=0.384$).
+
+The Q3 reconciliation is as follows. Q3's direct distance model finds no
+significant decline: per-metre odds ratios are 0.9969 (any, $p=0.458$), 1.0050
+(vocal, $p=0.224$), 0.9893 (heads-up, $p=0.065$) and 0.9881 (approach,
+$p=0.165$), and call types do not differ (mod vs flat 1.17, $p=0.73$; tv vs
+flat 1.52, $p=0.33$). Q3's 50\% crossings are 131.0/132.4/112.4~m for heads-up
+and 72.7/89.8/85.2~m for approach; vocal has no crossing because its
+probability rises with distance. The Q2 projections differ from Q3 by
+$-0.9$/$+61.0$/$+27.8$~m for heads-up and $-19.6$/$+15.9$/$+44.6$~m for
+approach. The two models use the same data but different functional forms and
+estimands. Q2's behavioural distances are therefore not validated by Q3; the
+null Q3 result also does not prove ``no distance effect'', only that the direct
+effect is not significant at 5\%. The behavioural layer is exploratory.
+
+\begin{figure}[!ht]
+  \centering
+  \includegraphics[width=0.58\textwidth]{F_behavior_effects.pdf}
+  \caption{Behavioural layer after separating call-versus-control from
+  fidelity. Panel A: call-versus-control odds ratios (filled: no-fidelity
+  indicator model; open: indicator + F model; thick: experiment-ID cluster CI;
+  dashed: track cluster CI). Panel B: within-call fidelity slopes. Approach has
+  no finite call odds ratio because all 139 controls are zero.}
+  \label{fig:behaviour}
+\end{figure}
+
+The Q1 and Q4 links are consistency checks, not causal claims. Q1 distinguishes
+flat (no second fundamental, no pulse rate), mod (amplitude modulation) and tv
+(second fundamental); Q2's far-field floors and 256~m means order as
+flat $<$ mod $<$ tv, the same direction as tv's second fundamental. We report
+the correspondence without claiming causation: the Data03--11 recordings and
+the 108 Data01 calls are different samples, and the 28 playback tracks are not
+linked to the Data03--11 recordings. For Q4, $E=F\cdot P$ uses this $F(d)$. The
+v2 acoustic point estimates differ from the committed values by at most
+0.0048~m, so Q4's point-estimate layer does not need recomputation. If Q4
+quotes Q2 intervals, it must use the four-way decomposition of
+Table~\ref{tab:distance}; if it repeats ``tv $\ge256$~m'', that must be
+withdrawn. Q2's behavioural layer does not enter Q4's $E$: the behavioural
+distances are exploratory and the vocal ones are not estimable, so Q4's $P$
+should continue to come from Q3.
+
+\section{Discussion}
+\label{sec:q2-discussion}
+
+\emph{Fidelity is not recognition probability.} $F(d)$ measures how much
+signal structure survives relative to the 1~m reference, not whether a penguin
+recognises the call; the tiers operationalise the criteria acoustically, not
+perceptually. The behavioural layer shows why: the call-versus-control contrast
+is large (vocal OR 48.1) while the within-call gradient is weak (vocal
+$\beta_F=-1.61$, $p=0.189$). Between ``audible'' and ``responds'' sits a
+mechanism the data do not identify.
+
+\emph{Contact and recruitment.} The responses suggest vocal for contact,
+heads-up for attention and approach for recruitment. Calls elicit more contact
+and attention than controls (vocal OR 48.14, heads-up 6.59, same direction under
+both clusterings). Approach has zero control responses, so a call is necessary
+but its effect size is not identifiable. Fidelity is only a weak positive
+tendency for heads-up and approach ($p\approx0.07/0.065$) and negative for
+vocal. The call is the main switch; fidelity may modulate strength after the
+switch, and evidence on that strength is weak.
+
+\emph{Two models, two questions; consistency with Q1 and Q4.} Q3's linear
+distance logit asks how the log-odds change per metre; Q2 asks where on the
+fitted acoustic curve the response falls to half its near-call value. They
+differ by $-20$ to $+61$~m for heads-up and approach; for vocal Q3 rises while
+Q2 is not estimable. Q3's null result prevents Q2's projection from being
+presented as validated. Q1's structural markers are candidate explanations for
+why the types degrade differently, but Q2 cannot identify a causal effect. Q2
+supplies $F(d)$ to Q4 and Q3 supplies $P(d)$; the v2 correction leaves point
+estimates almost unchanged ($\le0.0048$~m), changes the uncertainty layer, and
+withdraws ``tv $\ge256$~m''. Q4's numbers can be retained, but its sensitivity
+notes must align with Table~\ref{tab:distance}, and cross-question consistency
+means the same estimator and uncertainty convention within a layer, not
+identical numbers across layers.
+
+\section{Limitations}
+\label{sec:q2-limitations}
+
+(i) \emph{The mod and tv steepness is not identified.} Mod's $k$-profile
+reaches 4.1 and tv's exceeds 50; for tv, fixing $k$ between 0.25 and 2.0 changes
+the SSE by less than $4\times10^{-10}$. The steepness is reported to two
+significant figures, and $d_{50}$ and the threshold distances are not precise
+physical quantities; the tv 0.5 and 0.6 distances (131.8 and 129.9~m) lie
+between the 128 and 256~m observations and are interpolations.
+
+(ii) \emph{The 256~m statement is a missing-data extrapolation, not
+right-censoring.} All three types have 256~m observations
+($n=290/300/210$; means 0.176/0.251/0.279; maxima 0.317/0.386/0.419) and none
+exceeds 0.5. The old ``$\ge256$~m'' bound came from 50/50/43 boundary refits
+that lack the 256~m observation; they belong to the replicate spread. All
+``$\ge256$~m, right-censored'' statements are withdrawn.
+
+(iii) \emph{The behavioural layer has weak evidence.} The within-call $\beta_F$
+is $-1.61$ ($p=0.189$) for vocal, 2.33 ($p=0.068$) for heads-up and 4.98
+($p=0.065$) for approach; with track clustering the heads-up and approach
+$p$-values are 0.039 and 0.084, so the conclusion depends on the clustering
+level. For vocal a no-fidelity model is better by $\Delta$BIC 27.37. The layer
+is observational, group size is not randomised, and no causal interpretation is
+warranted.
+
+(iv) \emph{The vocal linked distances are not estimable.} The call-indicator
+within-call slope is negative, all three distances are in the non-positive
+state, and the joint-bootstrap valid fraction is 0.108/0.176. The heads-up and
+approach projections are model-dependent weak tendencies
+(130.1/193.4/140.2~m and 53.1/105.7/129.8~m), differ from the shipped model by
+0.8--32.0~m, and are unstable in the 49 matched pairs.
+
+(v) \emph{The 300 rows are not independent.} They have no recording or batch
+identifier and are not 300 independent field experiments; the same-estimator
+bootstrap treats them as exchangeable replicates, an approximation. The
+replicate spreads at 0.50 (33.5--141.4, 106.2--242.4 and 130.3--244.4~m) show
+that between-replicate heterogeneity is much larger than the sampling error of
+the mean curve; the same-estimator CI is not an individual prediction interval.
+
+(vi) \emph{Q3's distance effects are null.} The distance odds ratios are
+0.9969--1.005 and call types do not differ, so Q2's behavioural projections are
+not validated by Q3; Q3's 50\% crossings are themselves linear extrapolations.
+
+(vii) \emph{One within-call slope is shared by all call types.} The ordering of
+the behavioural distances is therefore a modelling assumption (three acoustic
+curves times one behavioural slope), not a tested call-type effect; Q3's null
+call-type contrast is consistent with this. (viii) \emph{$F$ is a generated
+regressor.} The behavioural point estimates are conditional on the point
+acoustic curve; the joint bootstrap refits the curve inside each draw, but the
+BIC/CV and point estimates are not acoustic-uncertainty adjusted, so the
+behavioural standard errors are optimistic.
+
+\section{Conclusion}
+\label{sec:q2-conclusion}
+
+The three fitted curves decline monotonically but with different shapes: flat
+degrades earliest and most gradually ($d_{50}=74.76$~m, $k=0.022$), mod has the
+latest midpoint ($d_{50}=135.84$~m), and tv has the longest plateau with a
+near-step decline between 128 and 256~m ($k=0.44$, not identified). At the
+minimum-similarity criterion 0.50 the effective distances are 92.46~m (flat),
+144.65~m (mod) and 131.77~m (tv); at the reliable criterion 0.70 they are
+48.88, 93.59 and 127.17~m; point estimates differ from the committed values by
+at most 0.0048~m. Uncertainty must be reported in four parts: the
+same-estimator 95\% CIs at 0.50 are 90.52--94.50, 140.39--149.17 and
+131.68--131.86~m; the $k$-profile ranges are 84.68--106.81, 128.12--180.08 and
+128.22--204.09~m; the model-form ranges are 89.41--92.46, 144.65--158.34 and
+131.76--173.05~m. The tv 0.18~m interval is not the full uncertainty; its
+$k$-profile spans 75.86~m. No observed 256~m fidelity exceeds 0.5 (maxima
+0.317/0.386/0.419), so the old ``$\ge256$~m right-censored'' claim is
+withdrawn. Flat is worst at long range under every criterion; mod is furthest
+at 0.50; tv is furthest at 0.60/0.70 and has the highest far-field floor
+($L=0.279$). The mod--tv ordering is a tendency, not an established ranking.
+Behaviourally, the identifiable effect is call versus control (vocal OR 48.14,
+95\% CI 17.13--135.30; heads-up 6.59, 3.55--12.22; approach structurally
+separated), while the within-call slopes are $-1.61$ ($p=0.189$), 2.33
+($p=0.068$) and 4.98 ($p=0.065$). The vocal linked distances are not
+estimable; the heads-up and approach ones are model-dependent projections, not
+measured ranges. Q3's direct distance odds ratios are null (0.9969--1.005) and
+call types do not differ, so Q2's behavioural projections are not validated by
+Q3. The main Q2 conclusions rest on the acoustic layer.

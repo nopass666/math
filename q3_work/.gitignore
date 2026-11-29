@@ -1,0 +1,14 @@
+# Q3 工作目录发布规则
+audit/code_copy/
+audit/logs/
+audit/render/
+fix/scratch/
+verify/render/
+verify/texcheck/
+q3_final/tmp_fig/
+**/__pycache__/
+*.pyc
+*.log
+*.out
+analysis/q3_vr_perm_null.csv
+verify/render*/
