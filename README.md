@@ -18,6 +18,7 @@
 | [`2026APMCM_C_Q1Q3/README.md`](2026APMCM_C_Q1Q3/README.md) | Q1/Q3/Q4 统一说明文档（**接手写论文先读这个**） | 队长机（P1） |
 | [`2026APMCM_C_Q1Q3/manifest.csv`](2026APMCM_C_Q1Q3/manifest.csv) | 该包 53 个文件的清单与 SHA256 校验 | 队长机（P1） |
 | [`2026APMCM_C_Q1Q3/figures_ai/`](2026APMCM_C_Q1Q3/figures_ai/) | **AI 生成插画两张**（摘要页场景图、方法页实验布置图）+ 插入位置与图注 | 队长机（P1） |
+| [`2026APMCM_C_Q1Q3/插图插入方案.md`](2026APMCM_C_Q1Q3/插图插入方案.md) | **九张图的插入位置、LaTeX 代码、英文图注、页数账、砍图顺序** | 队长机（P1） |
 | [`ex1_work/`](ex1_work/) | Q1 精修与验收记录 | 队友 |
 | [`q2_work/`](q2_work/) | Q2 审计与复现核对 | 队友 |
 | [`q3_work/`](q3_work/) | Q3 计划 | 队友 |
