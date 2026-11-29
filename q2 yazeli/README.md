@@ -8,7 +8,7 @@
 - `q2_analysis/q2_analysis_notes.md`：机器可读结果摘要
 - `q2_analysis/figures/F4–F12*.pdf`：论文用矢量图
 - `q2_analysis/docx_figures/F4–F12*.png`：Word 排版用图
-- `Q2_声学保真度与有效通讯距离完整说明.docx`：基础声学主模型说明；新增行为连接以本 README 和 F10–F12 为最终口径
+- `Q2_声学传播与行为一致性完整报告.docx`：当前唯一完整 Word 报告，12 页
 
 ## 1. Q2 要回答什么
 
@@ -362,8 +362,6 @@ D_{bj}=F_j^{-1}(\tau_{bj})
 | F11 | 三种叫声的声学与行为联合距离剖面 | 新增联合解释 |
 | F12 | 行为潜力保留 50% 的联合有效距离 | 新增论文主图 |
 
-F9 是上一版行为阈值示意图，结论已由 F10–F12 替代，不应作为最终主结果。
-
 ## 10. 模型边界
 
 - `F(d)` 是相似性指标，不是企鹅识别概率；
@@ -384,8 +382,11 @@ F9 是上一版行为阈值示意图，结论已由 F10–F12 替代，不应作
 python q2_model_compare.py
 python q2_complete_analysis.py
 python q2_behavior_link_analysis.py
-python generate_q2_full_report.py
+python generate_q2_equations.py
+python generate_q2_report.py
 ```
+
+主要依赖为 `numpy`、`pandas`、`reportlab`、`Pillow`、`python-docx` 和 `matplotlib`。
 
 官方数据目录在脚本中由 `DATA_DIR` 指定。输出路径自动定位到当前 `q2 yazeli/q2_analysis`，不依赖固定的工作目录。
 
