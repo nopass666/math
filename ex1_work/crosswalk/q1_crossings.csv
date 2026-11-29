@@ -1,0 +1,7 @@
+pair,curve,n_roots_in_4_256m,crossings_m,note
+flat_vs_mod,F,1,15.8348,
+flat_vs_mod,E,0,,no crossing on the 4-256 m grid
+flat_vs_tv,F,3,32.3052; 136.1071; 156.4282,
+flat_vs_tv,E,0,,no crossing on the 4-256 m grid
+mod_vs_tv,F,3,66.4194; 130.6523; 223.5906,
+mod_vs_tv,E,1,27.7571,

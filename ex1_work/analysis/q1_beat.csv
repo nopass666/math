@@ -1,0 +1,38 @@
+section,analysis,group_a,group_b,n,statistic_name,value,ci_low,ci_high,p_value,p_bh,note
+ratio,F02/F01_min,,,24,,1.0679611650485437,,,,,tv only (F02 defined only in two-voice)
+ratio,F02/F01_median,,,24,,1.1101093086402563,,,,,
+ratio,F02/F01_mean,,,24,,1.1229548596333667,,,,,
+ratio,F02/F01_max,,,24,,1.2469135802469136,,,,,
+ratio,F02/F01_iqr_low,,,24,,1.0923978478440814,,,,,
+ratio,F02/F01_iqr_high,,,24,,1.138934671860953,,,,,
+ratio,calls_with_ratio_ge_1.5,,,24,,0.0,,,,,a true second harmonic would sit at 2.0
+delta,F02-F01_min,,,20,,17.0,,,,,
+delta,F02-F01_median,,,20,,29.5,,,,,
+delta,F02-F01_mean,,,20,,31.85,,,,,
+delta,F02-F01_q1,,,20,,26.5,,,,,
+delta,F02-F01_q3,,,20,,35.25,,,,,
+delta,F02-F01_max,,,20,,60.0,,,,,
+pulse,PulseRate_median,,,20,,31.072000000000003,,,,,
+pulse,PulseRate_q1,,,20,,27.45525,,,,,
+pulse,PulseRate_q3,,,20,,35.26725,,,,,
+pulse,PulseRate_mean,,,20,,32.54695,,,,,
+agreement,mean_absolute_difference,,,20,,7.66315,,,,,|Delta - PulseRate| in Hz
+agreement,median_absolute_difference,,,20,,3.876999999999999,,,,,
+agreement,max_absolute_difference,,,20,,30.0,,,,,
+agreement,calls_within_5Hz,,,20,,12.0,,,,,agreement within 5 Hz
+association,spearman_rho,,,20,spearman,0.47196115895080504,,,0.03563980416998532,,
+association,pearson_r,,,20,pearson,0.26968282413397776,,,0.2501999285171975,,
+regression,slope_Hz_per_Hz,,,20,ols Delta ~ PulseRate,0.2798100203733341,-0.21494138881275154,0.7745614295594196,0.2501999285171974,,intercept 22.7430 Hz
+regression,r_squared,,,20,ols,0.07272882563287798,,,,,"Pearson r^2, not adjusted"
+regression,r_squared_boot_ci_low,,,20,,0.0006689326836211318,,,,,2000-call percentile bootstrap
+regression,r_squared_boot_ci_high,,,20,,0.49019399974214745,,,,,
+agreement,mad_boot_ci_low,,,20,,4.113472499999999,,,,,
+agreement,mad_boot_ci_high,,,20,,11.492167499999992,,,,,
+permutation,spearman_rho,,,20,observed,0.47196115895080504,,,0.0193980601939806,,10000 permutations of PulseRate within tv; 193 null rho >= observed
+permutation,mean_absolute_difference,,,20,observed,7.66315,,,0.04839516048395161,,483 null MAD <= observed (one-sided better-than-chance)
+permutation,r_squared,,,20,observed,0.07272882563287798,,,0.23557644235576441,,2355 null R2 >= observed
+permutation,null_spearman_95th,,,10000,null quantile,0.37866038438628735,,,,,
+permutation,null_mad_5th,,,10000,null quantile,7.686235000000001,,,,,
+comparison,delta_tv_vs_pulse_mod,delta_tv,pulse_mod,20,mannwhitney_u,29.5,,,0.3378759660153541,,mod PulseRate median 28.3580 Hz; Cliff delta +0.1588
+comparison,delta_tv_vs_pulse_tv,delta_tv,pulse_tv,20,wilcoxon_signed_rank,29.5,,,0.8123550415039062,,paired within the same 20 tv calls; median difference 0.8725 Hz
+comparison,delta_tv_vs_pulse_mod_ks,delta_tv,pulse_mod,20,ks_2samp,0.2529411764705882,,,0.33111881731112913,,

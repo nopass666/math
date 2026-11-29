@@ -1,0 +1,7 @@
+measure,group_a,group_b,n_a,n_b,present_a,present_b,pct_a,pct_b,odds_ratio_raw,odds_ratio_ha,ci_low,ci_high,p_raw,p_bh,ci_method,note
+F02,flat,mod,44,40,0,0,0.0,0.0,,0.910112,0.01764757,46.935889,1,1,Woolf + Haldane 0.5,both groups structurally all-absent; OR not interpretable; Haldane-Anscombe 0.5 correction applied for the CI only
+F02,flat,tv,44,24,0,24,0.0,100.0,0,0.000229,4.41e-06,0.01191878,6.65039e-19,3.99023e-18,Woolf + Haldane 0.5,one group structurally all-absent; Haldane-Anscombe 0.5 correction applied to all cells
+F02,mod,tv,40,24,0,24,0.0,100.0,0,0.000252,4.84e-06,0.01311008,3.98964e-18,1.19689e-17,Woolf + Haldane 0.5,one group structurally all-absent; Haldane-Anscombe 0.5 correction applied to all cells
+PulseRate,flat,mod,44,40,0,34,0.0,85.0,0,0.002117,0.00011525,0.03888312,1.03993e-17,2.07986e-17,Woolf + Haldane 0.5,one group structurally all-absent; Haldane-Anscombe 0.5 correction applied to all cells
+PulseRate,flat,tv,44,24,0,20,0.0,83.3333,0,0.002466,0.00012676,0.0479896,1.29403e-13,1.94105e-13,Woolf + Haldane 0.5,one group structurally all-absent; Haldane-Anscombe 0.5 correction applied to all cells
+PulseRate,mod,tv,40,24,34,20,85.0,83.3333,1.1333333,1.133333,0.28499174,4.5069532,1,1,Woolf,

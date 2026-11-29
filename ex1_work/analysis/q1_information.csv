@@ -1,0 +1,9 @@
+feature,feature_group,n,n_bins,binning,H_C_nats,MI_nats,H_C_given_X_nats,NMI,note
+has_F02,structure,108,2,0/1 flag,1.067939,0.529706,0.538232,0.496008,
+has_pulse,structure,108,2,0/1 flag,1.067939,0.436464,0.631475,0.408697,
+F01,source,108,4,"quartiles (qcut, 4 bins, duplicate edges dropped)",1.067939,0.090849,0.97709,0.085069,
+Fpeak,source,108,4,"quartiles (qcut, 4 bins, duplicate edges dropped)",1.067939,0.078681,0.989257,0.073676,
+Q50,filter,108,4,"quartiles (qcut, 4 bins, duplicate edges dropped)",1.067939,0.059314,1.008625,0.055541,
+Q75,filter,108,4,"quartiles (qcut, 4 bins, duplicate edges dropped)",1.067939,0.047109,1.02083,0.044112,
+Q25,filter,108,4,"quartiles (qcut, 4 bins, duplicate edges dropped)",1.067939,0.042373,1.025565,0.039678,
+Duration,temporal,108,4,"quartiles (qcut, 4 bins, duplicate edges dropped)",1.067939,0.013927,1.054012,0.013041,

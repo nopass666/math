@@ -1,0 +1,13 @@
+body lines 17-362; appendix lines 382-554
+543 unique numeric tokens in body; 10 not found in appendix/CSV
+
+         '+19.4'  lines [47]  NEITHER
+         '+41.7'  lines [292, 351]  NEITHER
+         '+59.2'  lines [248]  NEITHER
+        '1118.8'  lines [119]  NEITHER
+         '131.8'  lines [280]  NEITHER
+          '23.4'  lines [132]  NEITHER
+          '28.4'  lines [198]  NEITHER
+          '31.1'  lines [198]  NEITHER
+           '5.1'  lines [311]  NEITHER
+          '92.5'  lines [280]  NEITHER

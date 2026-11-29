@@ -1,0 +1,38 @@
+scheme,held_out,n_dates,n_calls,n_correct,accuracy,balanced_accuracy,recall_flat,recall_mod,recall_tv,note
+leave_one_date_out,2021-07-11,,1,1,1.0,1.0,,,1.0,composition flat/mod/tv = 0/0/1; 0.9% of calls
+leave_one_date_out,2021-07-15,,5,5,1.0,1.0,1.0,1.0,,composition flat/mod/tv = 2/3/0; 4.6% of calls
+leave_one_date_out,2021-07-16,,10,9,0.9,0.875,1.0,0.75,,composition flat/mod/tv = 6/4/0; 9.3% of calls
+leave_one_date_out,2021-07-18,,2,2,1.0,1.0,1.0,,,composition flat/mod/tv = 2/0/0; 1.9% of calls
+leave_one_date_out,2021-07-24,,3,3,1.0,1.0,,,1.0,composition flat/mod/tv = 0/0/3; 2.8% of calls
+leave_one_date_out,2021-11-30,,6,6,1.0,1.0,1.0,1.0,1.0,composition flat/mod/tv = 3/2/1; 5.6% of calls
+leave_one_date_out,2022-06-06,,7,7,1.0,1.0,,1.0,1.0,composition flat/mod/tv = 0/3/4; 6.5% of calls
+leave_one_date_out,2022-06-08,,9,9,1.0,1.0,1.0,,1.0,composition flat/mod/tv = 6/0/3; 8.3% of calls
+leave_one_date_out,2022-06-09,,17,14,0.8235294117647058,0.8690476190476191,0.75,0.8571428571428571,1.0,composition flat/mod/tv = 8/7/2; 15.7% of calls
+leave_one_date_out,2022-06-10,,4,4,1.0,1.0,1.0,1.0,,composition flat/mod/tv = 3/1/0; 3.7% of calls
+leave_one_date_out,2022-06-15,,1,1,1.0,1.0,,1.0,,composition flat/mod/tv = 0/1/0; 0.9% of calls
+leave_one_date_out,2022-06-16,,3,3,1.0,1.0,1.0,,,composition flat/mod/tv = 3/0/0; 2.8% of calls
+leave_one_date_out,2022-06-22,,9,9,1.0,1.0,1.0,1.0,1.0,composition flat/mod/tv = 3/2/4; 8.3% of calls
+leave_one_date_out,2022-06-25,,3,2,0.6666666666666666,0.75,1.0,0.5,,composition flat/mod/tv = 1/2/0; 2.8% of calls
+leave_one_date_out,2022-06-27,,3,3,1.0,1.0,,1.0,1.0,composition flat/mod/tv = 0/2/1; 2.8% of calls
+leave_one_date_out,2022-06-28,,25,21,0.84,0.8974358974358975,1.0,0.6923076923076923,1.0,composition flat/mod/tv = 7/13/5; 23.1% of calls
+pooled_leave_one_date_out,ALL,16,108,99,0.9166666666666666,0.9265151515151514,0.9545454545454546,0.825,1.0,16 recording dates; largest date has 23.1% of calls
+pooled_loocv,ALL,16,108,102,0.9444444444444444,0.9500000000000001,1.0,0.85,1.0,"108-fold LOOCV, same model and features"
+comparison,ALL,16,108,99,-0.02777777777777779,,,,,accuracy difference (LOGO - LOOCV) in proportion units
+date_inventory,2021-07-11,,1,,,,,,,flat/mod/tv = 0/0/1
+date_inventory,2021-07-15,,5,,,,,,,flat/mod/tv = 2/3/0
+date_inventory,2021-07-16,,10,,,,,,,flat/mod/tv = 6/4/0
+date_inventory,2021-07-18,,2,,,,,,,flat/mod/tv = 2/0/0
+date_inventory,2021-07-24,,3,,,,,,,flat/mod/tv = 0/0/3
+date_inventory,2021-11-30,,6,,,,,,,flat/mod/tv = 3/2/1
+date_inventory,2022-06-06,,7,,,,,,,flat/mod/tv = 0/3/4
+date_inventory,2022-06-08,,9,,,,,,,flat/mod/tv = 6/0/3
+date_inventory,2022-06-09,,17,,,,,,,flat/mod/tv = 8/7/2
+date_inventory,2022-06-10,,4,,,,,,,flat/mod/tv = 3/1/0
+date_inventory,2022-06-15,,1,,,,,,,flat/mod/tv = 0/1/0
+date_inventory,2022-06-16,,3,,,,,,,flat/mod/tv = 3/0/0
+date_inventory,2022-06-22,,9,,,,,,,flat/mod/tv = 3/2/4
+date_inventory,2022-06-25,,3,,,,,,,flat/mod/tv = 1/2/0
+date_inventory,2022-06-27,,3,,,,,,,flat/mod/tv = 0/2/1
+date_inventory,2022-06-28,,25,,,,,,,flat/mod/tv = 7/13/5
+location_inventory,FalseBay,,105,,,,,,,flat/mod/tv = 44/40/21
+location_inventory,Seapoint,,3,,,,,,,flat/mod/tv = 0/0/3

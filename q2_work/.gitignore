@@ -1,0 +1,8 @@
+# Q2 工作目录发布规则
+# 隔离复现代码副本与日志（结论在 audit/*.md）
+audit/code_copy/
+audit/logs/
+model/
+**/__pycache__/
+*.pyc
+audit/stub/

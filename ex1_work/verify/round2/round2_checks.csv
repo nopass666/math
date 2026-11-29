@@ -1,0 +1,132 @@
+item,independent,reported,abs_diff,tolerance,status,source,note
+pairwise.n_rows,22.0,22.0,0.0,0.0,PASS,q1_pairwise_effects.csv,
+pairwise.required_columns,1.0,1.0,0.0,0.0,PASS,coordinator spec (+subset/family),
+Duration.all.flat-mod.n_a,44.0,44.0,0.0,0.0,PASS,q1_pairwise_effects,
+Duration.all.flat-mod.n_b,40.0,40.0,0.0,0.0,PASS,q1_pairwise_effects,
+Duration.all.flat-mod.U,721.0,721.0,0.0,1e-09,PASS,q1_pairwise_effects,
+Duration.all.flat-mod.p_raw,0.15573340091640495,0.155733,4.009164049356695e-07,0.00015573300000000002,PASS,q1_pairwise_effects,
+Duration.all.flat-mod.cliff_delta,-0.18068181818181817,-0.180682,1.81818181843596e-07,1e-06,PASS,q1_pairwise_effects,
+Duration.all.flat-mod.q1tests_U,721.0,721.0,0.0,1e-09,PASS,q1_tests.csv,
+Duration.all.flat-mod.q1tests_p_raw,0.15573340091640495,0.155733,4.009164049356695e-07,0.00015573300000000002,PASS,q1_tests.csv,
+Duration.all.flat-mod.q1tests_delta,-0.18068181818181817,-0.180682,1.81818181843596e-07,1e-06,PASS,q1_tests.csv,
+F01.all.flat-tv.n_a,44.0,44.0,0.0,0.0,PASS,q1_pairwise_effects,
+F01.all.flat-tv.n_b,24.0,24.0,0.0,0.0,PASS,q1_pairwise_effects,
+F01.all.flat-tv.U,737.5,737.5,0.0,1e-09,PASS,q1_pairwise_effects,
+F01.all.flat-tv.p_raw,0.007294729072173775,0.00729473,9.278262247044977e-10,7.29473e-06,PASS,q1_pairwise_effects,
+F01.all.flat-tv.cliff_delta,0.396780303030303,0.39678,3.030303029616377e-07,1e-06,PASS,q1_pairwise_effects,
+F01.all.flat-tv.q1tests_U,737.5,737.5,0.0,1e-09,PASS,q1_tests.csv,
+F01.all.flat-tv.q1tests_p_raw,0.007294729072173775,0.00729473,9.278262247044977e-10,7.29473e-06,PASS,q1_tests.csv,
+F01.all.flat-tv.q1tests_delta,0.396780303030303,0.39678,3.030303029616377e-07,1e-06,PASS,q1_tests.csv,
+Fpeak.all.flat-mod.n_a,44.0,44.0,0.0,0.0,PASS,q1_pairwise_effects,
+Fpeak.all.flat-mod.n_b,40.0,40.0,0.0,0.0,PASS,q1_pairwise_effects,
+Fpeak.all.flat-mod.U,1240.0,1240.0,0.0,1e-09,PASS,q1_pairwise_effects,
+Fpeak.all.flat-mod.p_raw,0.0012819513676709112,0.00128195,1.3676709112019764e-09,1.28195e-06,PASS,q1_pairwise_effects,
+Fpeak.all.flat-mod.cliff_delta,0.40909090909090917,0.409091,9.09090908107757e-08,1e-06,PASS,q1_pairwise_effects,
+Fpeak.all.flat-mod.q1tests_U,1240.0,1240.0,0.0,1e-09,PASS,q1_tests.csv,
+Fpeak.all.flat-mod.q1tests_p_raw,0.0012819513676709112,0.00128195,1.3676709112019764e-09,1.28195e-06,PASS,q1_tests.csv,
+Fpeak.all.flat-mod.q1tests_delta,0.40909090909090917,0.409091,9.09090908107757e-08,1e-06,PASS,q1_tests.csv,
+Q50.all.flat-tv.n_a,44.0,44.0,0.0,0.0,PASS,q1_pairwise_effects,
+Q50.all.flat-tv.n_b,24.0,24.0,0.0,0.0,PASS,q1_pairwise_effects,
+Q50.all.flat-tv.U,701.5,701.5,0.0,1e-09,PASS,q1_pairwise_effects,
+Q50.all.flat-tv.p_raw,0.02639350044669555,0.0263935,4.466955486059909e-10,2.63935e-05,PASS,q1_pairwise_effects,
+Q50.all.flat-tv.cliff_delta,0.32859848484848486,0.328598,4.848484848607448e-07,1e-06,PASS,q1_pairwise_effects,
+Q50.all.flat-tv.q1tests_U,701.5,701.5,0.0,1e-09,PASS,q1_tests.csv,
+Q50.all.flat-tv.q1tests_p_raw,0.02639350044669555,0.0263935,4.466955486059909e-10,2.63935e-05,PASS,q1_tests.csv,
+Q50.all.flat-tv.q1tests_delta,0.32859848484848486,0.328598,4.848484848607448e-07,1e-06,PASS,q1_tests.csv,
+PulseRate.measurable_mod_tv.mod-tv.n_a,34.0,34.0,0.0,0.0,PASS,q1_pairwise_effects,
+PulseRate.measurable_mod_tv.mod-tv.n_b,20.0,20.0,0.0,0.0,PASS,q1_pairwise_effects,
+PulseRate.measurable_mod_tv.mod-tv.U,279.0,279.0,0.0,1e-09,PASS,q1_pairwise_effects,
+PulseRate.measurable_mod_tv.mod-tv.p_raw,0.2784965925308338,0.278497,4.0746916618594753e-07,0.000278497,PASS,q1_pairwise_effects,
+PulseRate.measurable_mod_tv.mod-tv.cliff_delta,-0.17941176470588238,-0.179412,2.3529411760647712e-07,1e-06,PASS,q1_pairwise_effects,
+PulseRate.measurable_mod_tv.mod-tv.q1tests_U,279.0,279.0,0.0,1e-09,PASS,q1_tests.csv,
+PulseRate.measurable_mod_tv.mod-tv.q1tests_p_raw,0.2784965925308338,0.278497,4.0746916618594753e-07,0.000278497,PASS,q1_tests.csv,
+PulseRate.measurable_mod_tv.mod-tv.q1tests_delta,-0.17941176470588238,-0.179412,2.3529411760647712e-07,1e-06,PASS,q1_tests.csv,
+Fpeak.high_mode_ge500Hz.flat-mod.n_a,40.0,40.0,0.0,0.0,PASS,q1_pairwise_effects,
+Fpeak.high_mode_ge500Hz.flat-mod.n_b,25.0,25.0,0.0,0.0,PASS,q1_pairwise_effects,
+Fpeak.high_mode_ge500Hz.flat-mod.U,610.0,610.0,0.0,1e-09,PASS,q1_pairwise_effects,
+Fpeak.high_mode_ge500Hz.flat-mod.p_raw,0.13976705273770634,0.139767,5.273770634084407e-08,0.000139767,PASS,q1_pairwise_effects,
+Fpeak.high_mode_ge500Hz.flat-mod.cliff_delta,0.21999999999999997,0.22,2.7755575615628914e-17,1e-06,PASS,q1_pairwise_effects,
+BH.continuous_19.Duration.flat-mod,0.4227049453445277,0.422705,5.46554723146464e-08,5e-07,PASS,recomputed BH,6-sig-fig storage
+BH.continuous_19.Duration.flat-tv,0.4754879565587464,0.475488,4.344125359434514e-08,5e-07,PASS,recomputed BH,6-sig-fig storage
+BH.continuous_19.Duration.mod-tv,0.9821348782039545,0.982135,1.2179604547135625e-07,5e-07,PASS,recomputed BH,6-sig-fig storage
+BH.continuous_19.F01.flat-mod,0.4778301374118053,0.47783,1.3741180532322872e-07,5e-07,PASS,recomputed BH,6-sig-fig storage
+BH.continuous_19.F01.flat-tv,0.06181540109651882,0.0618154,1.0965188201872422e-09,5e-08,PASS,recomputed BH,6-sig-fig storage
+BH.continuous_19.F01.mod-tv,0.06181540109651882,0.0618154,1.0965188201872422e-09,5e-08,PASS,recomputed BH,6-sig-fig storage
+BH.continuous_19.Fpeak.flat-mod,0.024357075985747313,0.0243571,2.401425268708235e-08,5e-08,PASS,recomputed BH,6-sig-fig storage
+BH.continuous_19.Fpeak.flat-tv,0.06181540109651882,0.0618154,1.0965188201872422e-09,5e-08,PASS,recomputed BH,6-sig-fig storage
+BH.continuous_19.Fpeak.mod-tv,0.9821348782039545,0.982135,1.2179604547135625e-07,5e-07,PASS,recomputed BH,6-sig-fig storage
+BH.continuous_19.Q25.flat-mod,0.48305791978222556,0.483058,8.021777442301925e-08,5e-07,PASS,recomputed BH,6-sig-fig storage
+BH.continuous_19.Q25.flat-tv,0.468113085393619,0.468113,8.539361900927744e-08,5e-07,PASS,recomputed BH,6-sig-fig storage
+BH.continuous_19.Q25.mod-tv,0.6236251546960359,0.623625,1.5469603587003888e-07,5e-07,PASS,recomputed BH,6-sig-fig storage
+BH.continuous_19.Q50.flat-mod,0.16274758883007667,0.162748,4.111699233311228e-07,5e-07,PASS,recomputed BH,6-sig-fig storage
+BH.continuous_19.Q50.flat-tv,0.10029530169744309,0.100295,3.016974430974928e-07,5e-07,PASS,recomputed BH,6-sig-fig storage
+BH.continuous_19.Q50.mod-tv,0.6236251546960359,0.623625,1.5469603587003888e-07,5e-07,PASS,recomputed BH,6-sig-fig storage
+BH.continuous_19.Q75.flat-mod,0.9821348782039545,0.982135,1.2179604547135625e-07,5e-07,PASS,recomputed BH,6-sig-fig storage
+BH.continuous_19.Q75.flat-tv,0.6744030694431261,0.674403,6.944312613832437e-08,5e-07,PASS,recomputed BH,6-sig-fig storage
+BH.continuous_19.Q75.mod-tv,0.6236251546960359,0.623625,1.5469603587003888e-07,5e-07,PASS,recomputed BH,6-sig-fig storage
+BH.continuous_19.PulseRate.mod-tv,0.48103956891689476,0.48104,4.3108310526784877e-07,5e-07,PASS,recomputed BH,6-sig-fig storage
+BH.fpeak_high_3.Fpeak.flat-mod,0.41930115821311903,0.419301,1.582131190502878e-07,5e-07,PASS,recomputed BH,6-sig-fig storage
+BH.fpeak_high_3.Fpeak.flat-tv,0.5390178517953882,0.539018,1.482046118050917e-07,5e-07,PASS,recomputed BH,6-sig-fig storage
+BH.fpeak_high_3.Fpeak.mod-tv,0.8558829655532171,0.855883,3.444678287056746e-08,5e-07,PASS,recomputed BH,6-sig-fig storage
+pairwise.direction_consistent,0.0,0.0,0.0,0.0,PASS,q1_pairwise_effects,
+structural_or.n_rows,6.0,6.0,0.0,0.0,PASS,q1_structural_or.csv,
+OR.F02.flat-mod.or_ha,0.9101123595505618,0.910112,3.595505617681738e-07,5e-07,PASS,q1_structural_or,6-dp + 8g storage
+OR.F02.flat-mod.ci_low,0.01764757252000902,0.01764757,2.520009017431546e-09,5e-09,PASS,q1_structural_or,8-dp + 8g storage
+OR.F02.flat-mod.ci_high,46.935889118322095,46.935889,1.1832209168005647e-07,5e-07,PASS,q1_structural_or,8-dp + 8g storage
+OR.F02.flat-mod.p_raw,1.0,1.0,0.0,1e-06,PASS,q1_structural_or,6-sig-fig storage
+OR.F02.flat-tv.or_ha,0.00022930520522815867,0.000229,3.0520522815866364e-07,5e-07,PASS,q1_structural_or,6-dp + 8g storage
+OR.F02.flat-tv.ci_low,4.411597890033126e-06,4.41e-06,1.5978900331256422e-09,5e-09,PASS,q1_structural_or,8-dp + 8g storage
+OR.F02.flat-tv.ci_high,0.011918782820964036,0.01191878,2.820964035282758e-09,5e-09,PASS,q1_structural_or,8-dp + 8g storage
+OR.F02.flat-tv.p_raw,6.650389971144556e-19,6.6503900000000005e-19,2.8855444725531005e-27,6.65039e-25,PASS,q1_structural_or,6-sig-fig storage
+OR.F02.mod-tv.or_ha,0.0002519526329050139,0.000252,4.736709498611748e-08,5e-07,PASS,q1_structural_or,6-dp + 8g storage
+OR.F02.mod-tv.ci_low,4.842084513404558e-06,4.84e-06,2.0845134045577475e-09,5e-09,PASS,q1_structural_or,8-dp + 8g storage
+OR.F02.mod-tv.ci_high,0.01311008286865581,0.01311008,2.8686558111584715e-09,5e-09,PASS,q1_structural_or,8-dp + 8g storage
+OR.F02.mod-tv.p_raw,3.989641208278803e-18,3.9896400000000004e-18,1.2082788027975613e-24,3.98964e-24,PASS,q1_structural_or,6-sig-fig storage
+OR.PulseRate.flat-mod.or_ha,0.0021169190685556096,0.002117,8.093144439032599e-08,5e-07,PASS,q1_structural_or,6-dp + 8g storage
+OR.PulseRate.flat-mod.ci_low,0.00011525172782805173,0.00011525,1.7278280517359903e-09,5e-09,PASS,q1_structural_or,8-dp + 8g storage
+OR.PulseRate.flat-mod.ci_high,0.038883116351194645,0.03888312,3.6488053550831623e-09,5e-09,PASS,q1_structural_or,8-dp + 8g storage
+OR.PulseRate.flat-mod.p_raw,1.0399284795746644e-17,1.03993e-17,1.5204253355860098e-23,1.0399299999999999e-23,PASS,q1_structural_or,6-sig-fig storage
+OR.PulseRate.flat-tv.or_ha,0.002466429158673609,0.002466,4.2915867360911533e-07,5e-07,PASS,q1_structural_or,6-dp + 8g storage
+OR.PulseRate.flat-tv.ci_low,0.00012676230471118057,0.00012676,2.304711180554182e-09,5e-09,PASS,q1_structural_or,8-dp + 8g storage
+OR.PulseRate.flat-tv.ci_high,0.047989603917471625,0.0479896,3.917471624870217e-09,5e-09,PASS,q1_structural_or,8-dp + 8g storage
+OR.PulseRate.flat-tv.p_raw,1.2940328805853075e-13,1.29403e-13,2.8805853075149933e-19,1.29403e-19,PASS,q1_structural_or,6-sig-fig storage
+OR.PulseRate.mod-tv.or_ha,1.1333333333333333,1.133333,3.33333333379926e-07,5e-07,PASS,q1_structural_or,6-dp + 8g storage
+OR.PulseRate.mod-tv.ci_low,0.2849917445168557,0.28499174,4.516855722780377e-09,5e-09,PASS,q1_structural_or,8-dp + 8g storage
+OR.PulseRate.mod-tv.ci_high,4.506953163229176,4.5069532,3.6770823719223245e-08,5e-08,PASS,q1_structural_or,8-dp + 8g storage
+OR.PulseRate.mod-tv.p_raw,1.0,1.0,0.0,1e-06,PASS,q1_structural_or,6-sig-fig storage
+information.H_C,1.0679385050380008,1.067939,4.949619991645449e-07,1e-06,PASS,q1_information,
+info.has_F02.n_bins,2.0,2.0,0.0,0.0,PASS,q1_information,
+info.has_F02.MI,0.5297061990576548,0.529706,1.9905765480388027e-07,1e-06,PASS,q1_information,
+info.has_F02.H_C_given_X,0.538232305980346,0.538232,3.0598034594930823e-07,1e-06,PASS,q1_information,
+info.has_F02.NMI,0.4960081470597468,0.496008,1.4705974676898492e-07,1e-06,PASS,q1_information,
+info.has_pulse.n_bins,2.0,2.0,0.0,0.0,PASS,q1_information,
+info.has_pulse.MI,0.43646354606891813,0.436464,4.539310818896247e-07,1e-06,PASS,q1_information,
+info.has_pulse.H_C_given_X,0.6314749589690827,0.631475,4.1030917330431294e-08,1e-06,PASS,q1_information,
+info.has_pulse.NMI,0.4086972648798606,0.408697,2.64879860600864e-07,1e-06,PASS,q1_information,
+info.F01.n_bins,4.0,4.0,0.0,0.0,PASS,q1_information,
+info.F01.MI,0.09084861589145161,0.090849,3.8410854838466513e-07,1e-06,PASS,q1_information,
+info.F01.H_C_given_X,0.9770898891465492,0.97709,1.1085345086314646e-07,1e-06,PASS,q1_information,
+info.F01.NMI,0.08506914533268835,0.085069,1.4533268834215907e-07,1e-06,PASS,q1_information,
+info.Fpeak.n_bins,4.0,4.0,0.0,0.0,PASS,q1_information,
+info.Fpeak.MI,0.07868131349857069,0.078681,3.134985706865212e-07,1e-06,PASS,q1_information,
+info.Fpeak.H_C_given_X,0.9892571915394301,0.989257,1.9153943009442287e-07,1e-06,PASS,q1_information,
+info.Fpeak.NMI,0.07367588407702459,0.073676,1.1592297541329621e-07,1e-06,PASS,q1_information,
+info.Q50.n_bins,4.0,4.0,0.0,0.0,PASS,q1_information,
+info.Q50.MI,0.059313963881560586,0.059314,3.6118439412924364e-08,1e-06,PASS,q1_information,
+info.Q50.H_C_given_X,1.0086245411564403,1.008625,4.5884355981407055e-07,1e-06,PASS,q1_information,
+info.Q50.NMI,0.05554061736864708,0.055541,3.82631352921492e-07,1e-06,PASS,q1_information,
+info.Q75.n_bins,4.0,4.0,0.0,0.0,PASS,q1_information,
+info.Q75.MI,0.04710857426836293,0.047109,4.2573163706871586e-07,1e-06,PASS,q1_information,
+info.Q75.H_C_given_X,1.0208299307696378,1.02083,6.923036210970679e-08,1e-06,PASS,q1_information,
+info.Q75.NMI,0.04411169186814427,0.044112,3.081318557252022e-07,1e-06,PASS,q1_information,
+info.Q25.n_bins,4.0,4.0,0.0,0.0,PASS,q1_information,
+info.Q25.MI,0.042373139505944346,0.042373,1.3950594434514185e-07,1e-06,PASS,q1_information,
+info.Q25.H_C_given_X,1.0255653655320565,1.025565,3.6553205640110775e-07,1e-06,PASS,q1_information,
+info.Q25.NMI,0.0396775088697046,0.039678,4.911302953977681e-07,1e-06,PASS,q1_information,
+info.Duration.n_bins,4.0,4.0,0.0,0.0,PASS,q1_information,
+info.Duration.MI,0.013926660769916749,0.013927,3.3923008325130455e-07,1e-06,PASS,q1_information,
+info.Duration.H_C_given_X,1.0540118442680841,1.054012,1.5573191580742218e-07,1e-06,PASS,q1_information,
+info.Duration.NMI,0.013040695418526174,0.013041,3.045814738270036e-07,1e-06,PASS,q1_information,
+cluster.point,0.9444444444444444,0.944444,4.4444444446956055e-07,1e-06,PASS,q1_rule_cluster_ci,6-dp storage
+cluster.ci_low,0.9101108733131205,0.910111,1.2668687954242586e-07,1e-06,PASS,q1_rule_cluster_ci,
+cluster.ci_high,0.9873457278481013,0.987346,2.721518986836813e-07,1e-06,PASS,q1_rule_cluster_ci,

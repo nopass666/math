@@ -1,0 +1,4 @@
+scheme,accuracy,ci_low,ci_high,n_boot,n_dates,n_calls,seed,note
+point_estimate,0.944444,,,,16,108,20261129,"rule: has_F02 -> tv, else has_pulse -> mod, else flat"
+date_cluster_bootstrap,0.944444,0.910111,0.987346,10000,16,108,20261129,"percentile CI; dates resampled with replacement, all calls of a sampled date pooled and duplicated"
+call_level_bootstrap_reference,0.944444,0.898148,0.981481,2000,16,108,0,from q1_rule.csv; treats calls as independent

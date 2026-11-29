@@ -1,0 +1,117 @@
+item,independent,reported,abs_diff,tolerance,status,reported_source,note
+N.n_rows,108.0,108.0,0.0,0.0,PASS,EX1_REPORT §2.1 / Table 1,
+N.n_flat,44.0,44.0,0.0,0.0,PASS,Table 1,
+N.n_mod,40.0,40.0,0.0,0.0,PASS,Table 1,
+N.n_tv,24.0,24.0,0.0,0.0,PASS,Table 1,
+F02.n_missing_total,84.0,84.0,0.0,0.0,PASS,EX1_REPORT §2.2,
+F02.n_present_tv,24.0,24.0,0.0,0.0,PASS,Table 1 (24/24),
+PulseRate.n_missing_total,54.0,54.0,0.0,0.0,PASS,EX1_REPORT §2.2,
+PulseRate.n_present_mod,34.0,34.0,0.0,0.0,PASS,Table 1 (34/40),
+PulseRate.n_present_tv,20.0,20.0,0.0,0.0,PASS,Table 1 (20/24),
+PulseRate.n_present_flat,0.0,0.0,0.0,0.0,PASS,Table 1 (0/44),
+dates.n_unique_dates,16.0,16.0,0.0,0.0,PASS,EX1_REPORT §2.1,
+dates.max_share_date_pct,23.14814814814815,23.1,0.048148148148147385,0.05,PASS,EX1_REPORT §2.3,
+rule.acc_pct,94.44444444444444,94.4444,4.4444444441182895e-05,0.1,PASS,Table 4 / q1_rule,accuracy 0.1 pp
+rule.n_correct,102.0,102.0,0.0,0.0,PASS,Table 4,
+rule_confusion.pred_flat_true_flat,44.0,44.0,0.0,0.0,PASS,EX1_REPORT §4.4,
+rule_confusion.pred_flat_true_mod,6.0,6.0,0.0,0.0,PASS,EX1_REPORT §4.4,
+rule_confusion.pred_flat_true_tv,0.0,0.0,0.0,0.0,PASS,EX1_REPORT §4.4,
+rule_confusion.pred_mod_true_flat,0.0,0.0,0.0,0.0,PASS,EX1_REPORT §4.4,
+rule_confusion.pred_mod_true_mod,34.0,34.0,0.0,0.0,PASS,EX1_REPORT §4.4,
+rule_confusion.pred_mod_true_tv,0.0,0.0,0.0,0.0,PASS,EX1_REPORT §4.4,
+rule_confusion.pred_tv_true_flat,0.0,0.0,0.0,0.0,PASS,EX1_REPORT §4.4,
+rule_confusion.pred_tv_true_mod,0.0,0.0,0.0,0.0,PASS,EX1_REPORT §4.4,
+rule_confusion.pred_tv_true_tv,24.0,24.0,0.0,0.0,PASS,EX1_REPORT §4.4,
+rule.recall_flat,1.0,1.0,0.0,1e-06,PASS,EX1_REPORT §4.4,
+rule.recall_mod,0.85,0.85,0.0,1e-06,PASS,EX1_REPORT §4.4,
+rule.recall_tv,1.0,1.0,0.0,1e-06,PASS,EX1_REPORT §4.4,
+rule.balanced_acc,0.95,0.95,0.0,1e-06,PASS,Table 4,
+rule.ci_low,0.8981481481481481,0.8981481481,4.814815213194379e-11,1e-06,PASS,"Table 4 [89.81, 98.15]",
+rule.ci_high,0.9814814814814816,0.9814814815,1.851840902844515e-11,1e-06,PASS,"Table 4 [89.81, 98.15]",
+rule.agreement_with_logreg_S2,108.0,108.0,0.0,0.0,PASS,EX1_REPORT §4.4,
+logreg_S2.acc_pct,94.44444444444444,94.4444,4.4444444441182895e-05,0.1,PASS,Table 4,accuracy 0.1 pp
+logreg_S2.n_correct,102.0,102.0,0.0,0.0,PASS,Table 4,
+logreg_S1.acc_pct,38.88888888888889,38.8889,1.111111110674301e-05,0.1,PASS,Table 4,accuracy 0.1 pp
+baseline.majority_acc,0.4074074074074074,0.4074074074,7.407408020299044e-12,1e-06,PASS,EX1_REPORT §2.3,
+baseline.prior_expected_acc,0.3525377229080932,0.3525377229,8.093192782610004e-12,1e-06,PASS,EX1_REPORT §2.3,
+dfa_S1.acc_pct,38.88888888888889,38.8889,1.111111110674301e-05,0.1,PASS,Table 4 / q1_dfa,accuracy 0.1 pp
+dfa_S1.n_correct,42.0,42.0,0.0,0.0,PASS,EX1_REPORT §4.4,
+dfa_S2.acc_pct,90.74074074074076,90.7407,4.074074075788303e-05,0.1,PASS,Table 4 / q1_dfa,accuracy 0.1 pp
+dfa_S2.n_correct,98.0,98.0,0.0,0.0,PASS,Table 4,
+dfa_S2.recall_flat,1.0,1.0,0.0,1e-06,PASS,EX1_REPORT §4.4,
+dfa_S2.recall_mod,0.75,0.75,0.0,1e-06,PASS,EX1_REPORT §4.4,
+dfa_S2.recall_tv,1.0,1.0,0.0,1e-06,PASS,EX1_REPORT §4.4,
+wilks.lambda_S1,0.8021799015690843,0.8021799,1.5690843069293692e-09,1e-06,PASS,EX1_REPORT §4.4,
+wilks.chi2_S1,22.593293960230024,22.593294,3.9769975757053544e-08,0.001,PASS,q1_dfa.wilks_chi2,relative 1e-3
+wilks.p_S1,0.031384013985775,0.031384,1.398577499645004e-08,0.001,PASS,q1_dfa.wilks_p,relative 1e-3
+fpeak_low.n_low_flat,4.0,4.0,0.0,0.0,PASS,Table 1 / q1_fpeak_mixture,
+fpeak_low.n_low_mod,15.0,15.0,0.0,0.0,PASS,Table 1,
+fpeak_low.n_low_tv,9.0,9.0,0.0,0.0,PASS,Table 1,
+fpeak_low.pct_low_flat,9.090909090909092,9.0909,9.0909090921798e-06,0.0001,PASS,q1_fpeak_mixture,1e-6 on fraction scale (=1e-4 pp)
+fpeak_low.fisher_flat_mod_p,0.0033532862905291,0.0033532862905291164,1.6479873021779667e-17,3.4e-06,PASS,q1_fpeak_mixture,relative 1e-3
+fpeak_low.fisher_flat_tv_p,0.0082205509274355,0.008220550927435554,5.377642775528102e-17,8.2e-06,PASS,q1_fpeak_mixture,relative 1e-3
+fpeak_high.median_high_flat,929.5,929.5,0.0,1e-06,PASS,q1_fpeak_mixture,
+fpeak_high.median_high_mod,895.0,895.0,0.0,1e-06,PASS,q1_fpeak_mixture,
+fpeak_high.median_high_tv,895.0,895.0,0.0,1e-06,PASS,q1_fpeak_mixture,
+fund_peak.n_total,21.0,21.0,0.0,0.0,PASS,EX1_REPORT §4.2,
+fund_peak.n_flat,2.0,2.0,0.0,0.0,PASS,EX1_REPORT §4.2,
+fund_peak.n_mod,14.0,14.0,0.0,0.0,PASS,EX1_REPORT §4.2,
+fund_peak.n_tv,5.0,5.0,0.0,0.0,PASS,EX1_REPORT §4.2,
+beat.ratio_min,1.0679611650485437,1.067961,1.6504854372101363e-07,1e-06,PASS,EX1_REPORT §4.2,
+beat.ratio_max,1.2469135802469136,1.246914,4.197530865113208e-07,1e-06,PASS,EX1_REPORT §4.2,
+beat.ratio_median,1.1101093086402565,1.110109,3.0864025646337723e-07,1e-06,PASS,EX1_REPORT §4.2,
+beat.ratio_mean,1.1229548596333667,1.122955,1.4036663320560194e-07,1e-06,PASS,EX1_REPORT §4.2,
+beat.spearman_rho,0.471961158950805,0.471961,1.5895080496264313e-07,1e-06,PASS,EX1_REPORT §4.2,
+beat.spearman_p_asymptotic,0.0356398041699853,0.03564,1.9583001469730688e-07,3.6e-05,PASS,EX1_REPORT §4.2,relative 1e-3
+beat.spearman_perm_p_ownseed,0.0173982601739826,0.0194,0.0020017398260173992,0.005,PASS,EX1_REPORT §4.2,seed-dependent permutation p; consistency band 0.005
+beat.delta_median,29.5,29.5,0.0,1e-06,PASS,EX1_REPORT §4.2,
+beat.pulse_median,31.072000000000003,31.072,3.552713678800501e-15,1e-06,PASS,EX1_REPORT §4.2,
+beat.mean_abs_diff,7.66315,7.66315,0.0,1e-06,PASS,EX1_REPORT §4.2,
+beat.n_within_5Hz,12.0,12.0,0.0,0.0,PASS,EX1_REPORT §4.2,
+beat.ols_slope,0.2798100203733341,0.27981,2.037333407534092e-08,1e-06,PASS,EX1_REPORT §4.2,
+beat.ols_r2,0.0727288256328779,0.072729,1.7436712210217031e-07,1e-06,PASS,EX1_REPORT §4.2,
+calibration.brier_multiclass,0.1200950269329688,0.1200950269329688,0.0,1e-06,PASS,EX1_REPORT §4.4,
+calibration.brier_prior,0.6474622770919064,0.6474622770919064,0.0,1e-06,PASS,q1_calibration,
+calibration.brier_skill,0.8145142486564951,0.8145142486564951,0.0,1e-06,PASS,EX1_REPORT §4.4,
+grouped_cv.logo_acc_pct,91.66666666666666,91.6667,3.333333334865074e-05,0.1,PASS,EX1_REPORT §4.5,accuracy 0.1 pp
+grouped_cv.logo_n_correct,99.0,99.0,0.0,0.0,PASS,EX1_REPORT §4.5,
+grouped_cv.logo_recall_flat,0.9545454545454546,0.954545,4.5454545460899e-07,1e-06,PASS,q1_grouped_cv,
+grouped_cv.logo_recall_mod,0.825,0.825,0.0,1e-06,PASS,q1_grouped_cv,
+grouped_cv.logo_recall_tv,1.0,1.0,0.0,1e-06,PASS,q1_grouped_cv,
+crosswalk_F.F64_flat,0.6321339789078291,0.6321,3.397890782907975e-05,5e-05,PASS,Table 5 (q4_index 4 dp),4-dp storage limit
+crosswalk_F.F64_mod,0.7716673936111288,0.7717,3.2606388871259107e-05,5e-05,PASS,Table 5,4-dp
+crosswalk_F.F64_tv,0.7672041678075086,0.7672,4.167807508559385e-06,5e-05,PASS,Table 5,4-dp
+crosswalk_F.F128_flat,0.3582460020745822,0.3582,4.600207458216321e-05,5e-05,PASS,Table 5,4-dp
+crosswalk_F.F128_mod,0.5709227222318091,0.5709,2.272223180910249e-05,5e-05,PASS,Table 5,4-dp
+crosswalk_F.F128_tv,0.6758896589470588,0.6759,1.0341052941176265e-05,5e-05,PASS,Table 5,4-dp
+crosswalk_F.F256_flat,0.1779510235756837,0.178,4.8976424316282685e-05,5e-05,PASS,Table 5,4-dp
+crosswalk_F.F256_mod,0.2509858987807173,0.251,1.4101219282691702e-05,5e-05,PASS,Table 5,4-dp
+crosswalk_F.F256_tv,0.2792297188113486,0.2792,2.9718811348611318e-05,5e-05,PASS,Table 5,4-dp
+crosswalk_P.P64_flat,0.6634686245479192,0.6635,3.137545208076187e-05,5e-05,PASS,Table 5,4-dp
+crosswalk_P.P64_mod,0.7253036178358702,0.7253,3.6178358702176894e-06,5e-05,PASS,Table 5,4-dp
+crosswalk_P.P64_tv,0.7760163101507939,0.776,1.6310150793841238e-05,5e-05,PASS,Table 5,4-dp
+crosswalk_P.P128_flat,0.6203433701408345,0.6203,4.337014083455326e-05,5e-05,PASS,Table 5,4-dp
+crosswalk_P.P128_mod,0.6859047161766232,0.6859,4.71617662323176e-06,5e-05,PASS,Table 5,4-dp
+crosswalk_P.P128_tv,0.7420015031803368,0.742,1.5031803367593355e-06,5e-05,PASS,Table 5,4-dp
+crosswalk_P.P256_flat,0.5318874312270039,0.5319,1.2568772996157662e-05,5e-05,PASS,Table 5,4-dp
+crosswalk_P.P256_mod,0.5923738564321505,0.5924,2.6143567849579163e-05,5e-05,PASS,Table 5,4-dp
+crosswalk_P.P256_tv,0.6530712863363543,0.6531,2.8713663645763e-05,5e-05,PASS,Table 5,4-dp
+crosswalk_E.E64_flat,0.4194010615159807,0.4194,1.0615159807270125e-06,5e-05,PASS,Table 5,4-dp
+crosswalk_E.E64_mod,0.5596931523521281,0.5597,6.847647871843776e-06,5e-05,PASS,Table 5,4-dp
+crosswalk_E.E64_tv,0.5953629474342933,0.5954,3.705256570674109e-05,5e-05,PASS,Table 5,4-dp
+crosswalk_E.E128_flat,0.2222355322664267,0.2222,3.553226642669105e-05,5e-05,PASS,Table 5,4-dp
+crosswalk_E.E128_mod,0.391598587751194,0.3916,1.4122488060097638e-06,5e-05,PASS,Table 5,4-dp
+crosswalk_E.E128_tv,0.5015111429227628,0.5015,1.1142922762830132e-05,5e-05,PASS,Table 5,4-dp
+crosswalk_E.E256_flat,0.0946499128138864,0.0946,4.99128138864019e-05,5e-05,PASS,Table 5,4-dp
+crosswalk_E.E256_mod,0.1486774847708229,0.1487,2.2515229177094698e-05,5e-05,PASS,Table 5,4-dp
+crosswalk_E.E256_tv,0.1823569116474659,0.1824,4.30883525341097e-05,5e-05,PASS,Table 5,4-dp
+radius_E05.flat,39.697157750679686,39.6972,4.224932031604567e-05,0.001,PASS,q1_radius / Table 5,
+radius_E05.mod,89.12338387129512,89.1234,1.6128704885431944e-05,0.001,PASS,q1_radius / Table 5,
+radius_E05.tv,128.8396679537478,128.8397,3.20462521870013e-05,0.001,PASS,q1_radius / Table 5,
+radius_E05_q4.flat,39.7,39.7,0.0,0.05,PASS,q4_radius.csv (1 dp),
+radius_E05_q4.mod,89.1,89.1,0.0,0.05,PASS,q4_radius.csv (1 dp),
+radius_E05_q4.tv,128.8,128.8,0.0,0.05,PASS,q4_radius.csv (1 dp),
+F_eq_05_dist.flat,92.45929858482118,92.455,0.004298584821185614,0.01,PASS,q1_ranking.q2_fid05_distance_m,Q2 root tolerance ~0.005 m
+F_eq_05_dist.mod,144.64990467255015,144.645,0.004904672550139821,0.01,PASS,q1_ranking,Q2 root tolerance ~0.005 m
+F_eq_05_dist.tv,131.76958927929158,131.765,0.004589279291593584,0.01,PASS,q1_ranking,Q2 root tolerance ~0.005 m
+crosswalk_crossing.E_mod_vs_tv,27.757110939331685,27.7571,1.0939331684056697e-05,0.001,PASS,q1_crossings / EX1_REPORT §4.6,

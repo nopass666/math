@@ -1,0 +1,48 @@
+# EX1 工作目录的发布规则
+# 目标：只提交「可复现的分析代码 + 结果表 + 图 + 报告」，不提交第三方 PDF、缓存和中间产物。
+
+# 本地环境
+.venv/
+
+# Python 缓存
+**/__pycache__/
+*.pyc
+
+# 解密后的题目/补充材料 PDF（版权与体积）
+pdf/
+
+# 第三方论文 PDF（版权原因，不入库；文献信息见 research/refs.csv）
+research/downloads/
+
+# 抓取的元数据与中间文本（可由 DOI 复现，不必入库）
+research/crossref/
+research/openalex/
+research/landing/
+research/text/
+research/*.html
+
+# 隔离复现副本与日志（审计结论见 audit/q1_audit.md 与 audit/repro_diff.md）
+audit/code_copy/
+audit/logs/
+
+# 图片渲染预览
+**/render/
+figures/audio/explore*.png
+
+# 临时脚本
+_*.py
+
+# 审计重跑副本与缓存（结论在 verification.md / CSVs，原件可由 run_all 复现）
+verify/rerun/
+analysis/cache/
+
+# 验证副本与预览（只保留 verification*.md 与 CSV）
+verify/round2/tex/
+verify/round2/figures/
+verify/ex1_work/
+verify/2026APMCM_C_Q1Q3/
+q1_final/tex/review/
+
+# 文献抓取测试残留
+research/unpaywall/
+research/openalex_test.json

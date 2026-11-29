@@ -1,0 +1,592 @@
+% Q1 (EX1) paper section -- 2026 APMCM Problem C
+% Compile from main_q1.tex; all numbers traceable to ex1_work/*.csv (report Appendix A).
+
+\section{Acoustic Structure of the Three Sea-Surface Call Types}
+\label{sec:q1}
+
+The sea surface is the acoustic workplace of the African penguin
+(\emph{Spheniscus demersus}). Foraging birds produce short calls that maintain
+group cohesion, and playback experiments show that conspecifics respond to
+them. The benchmark distinguishes three types by their physical acoustic
+properties: \emph{flat} (no amplitude modulation, no second fundamental),
+\emph{modulated} (amplitude modulation) and \emph{two-voice} (two simultaneous
+fundamentals), following McInnes et al.~\cite{mcinnes2020} and measured by
+Thiebault et al.~\cite{thiebault2026}. Whether the types are points on a
+continuous gradient or the expression of a few discrete structural markers has
+not been tested directly. This section answers that question with the 108-call
+table and asks what the answer implies for information function and
+transmission over distance.
+
+\subsection{Data, Missingness, and the Correct Null}
+
+The analysis uses the 108-call table released with the benchmark (Zenodo
+21376649; \cite{zenodo}), also the source of Table~2 of
+Thiebault et al.~\cite{thiebault2026}: 44 flat, 40 modulated and 24 two-voice
+calls, recorded on 16 dates between 11 July 2021 and 28 June 2022. One date
+contributes 25 calls (23.1\%); FalseBay contributes 105 calls (44/40/21) and
+Seapoint 3 (all two-voice). There are no duplicate rows, negative or
+non-finite values, quartile-order violations, or cases with
+$F_{02}\leq F_{01}$.
+
+Eight measures follow the source definitions: duration (s, oscillogram);
+$F_{01}$ and $F_{02}$ (Hz, first and second fundamentals read with a harmonic
+cursor); $F_{\mathrm{peak}}$ (Hz, frequency of maximum amplitude in the
+180--3000 Hz average spectrum); $Q_{25}$, $Q_{50}$ and $Q_{75}$ (Hz, energy
+quartiles of that spectrum); and pulse rate (Hz, amplitude-modulation rate,
+measured only for calls showing beats or modulation). $F_{02}$ is not a
+harmonic: across the 24 two-voice calls $F_{02}/F_{01}$ is 1.068--1.247
+(median 1.110), never approaching 2.0. It is a second fundamental.
+
+Missingness has two layers. The structural layer is that $F_{02}$ does not
+exist in flat or modulated calls (0 of 84) but exists in all 24 two-voice
+calls, and pulse rate is undefined in flat calls (0 of 44). The second layer
+is ordinary non-measurability: 6 of 40 modulated and 4 of 24 two-voice calls
+have modulation but no reliably extractable pulse train. Only the first layer
+defines a call type. We impute nothing: we encode it with two binary
+indicators, \hasF{} and \hasP, analyse numeric $F_{02}$ only within two-voice
+calls ($n=24$), and compare numeric pulse rate only between measurable
+modulated ($n=34$) and two-voice ($n=20$) subsets.
+
+The classes are unbalanced. The majority-class baseline is
+$44/108=40.74\%$; the prior-expected accuracy of random sampling is
+$(44^2+40^2+24^2)/108^2=35.25\%$; the balanced value of $33.33\%$ is a
+labelled reference only and is never used for inference. A 1{,}000-draw
+permutation null preserves the class sizes. All models standardise and impute
+inside each training fold, and all random processes use fixed seeds (model 0,
+permutation 20261129, bootstrap 0).
+
+\subsection{Methods}
+
+For each measure we report $n$, missing count, mean $\pm$ SD [min--max] and
+median [Q1--Q3]. Global tests use Kruskal--Wallis with
+$\varepsilon^2=(H-k+1)/(n-k)$; pairwise tests use two-sided Mann--Whitney $U$
+with Cliff's $\delta=2U/(n_1n_2)-1$ and Benjamini--Hochberg (BH) control over
+19 comparisons. For $F_{02}$ and pulse rate a three-group rank test is
+undefined, because 84 and 44 values are structurally absent; any imputation
+would manufacture structure. We use two-sided Fisher exact tests on
+presence/absence, an independent second nonparametric family, and restrict
+numeric comparisons to comparable subsets.
+
+$F_{\mathrm{peak}}$ is bimodal within every type, with modes below 500 Hz and
+near 900 Hz; a location test would average the modes and could report a shift
+that no call exhibits. We decompose it into a low-mode proportion
+($F_{\mathrm{peak}}<500$ Hz, a threshold fixed a priori), tested by Fisher
+exact tests with BH over three comparisons, and a high-mode location (calls
+with $F_{\mathrm{peak}}\geq500$ Hz), tested by Mann--Whitney $U$ with Cliff's
+$\delta$. A call is a fundamental peak when
+$|F_{\mathrm{peak}}/F_{01}-1|\leq5\%$. For two-voice calls we ask whether the
+amplitude modulation is consistent with a beat: with $\Delta=F_{02}-F_{01}$ and
+$R$ the pulse rate, we report Spearman correlation, absolute agreement
+$|\Delta-R|$, an OLS slope, and 10{,}000 permutations of $R$ within the 20
+calls that have both measurements.
+
+DFA is the field-standard baseline in this species
+\cite{favaro2014,favaro2015,osiecka2023,pichegru2013}. We run a linear DFA
+under 108-fold leave-one-out cross-validation (LOOCV) with in-fold
+standardisation and report overall and balanced accuracy, per-class recall
+with 95\% bootstrap intervals, the confusion matrix, Wilks' $\lambda$, and a
+1{,}000-permutation $p$-value. The main model uses six continuous measures
+plus the two structural flags (S2); a sensitivity analysis applies Kaiser-rule
+PCA (eigenvalue $>1$) first. The benchmark contains eight classifiers: random
+forest, extremely randomised trees (ExtraTrees), histogram gradient boosting,
+linear discriminant analysis, multinomial logistic regression, an RBF support
+vector machine, $k$-nearest neighbours and Gaussian naive Bayes, a model family
+with precedent in at-sea call classification \cite{thiebault2019}. Three feature
+sets are compared: S1 (six continuous measures), S2 (S1 plus \hasF{} and
+\hasP), and S3 (S2 plus a median-imputed pulse rate; sensitivity only). The
+permutation null uses an in-fold-standardised multinomial logistic regression
+fitted by Newton/IRLS; its LOOCV predictions agree with scikit-learn's on every
+S2 call and differ on one S1 call, so the null is not an implementation
+artefact. Permutation $p$-values have resolution $1/1001\approx0.001$.
+
+If the structural flags encode the classes, an explicit rule with no fitted
+parameters should reproduce the best model: if \hasF${}=1$ predict two-voice;
+otherwise if \hasP${}=1$ predict modulated; otherwise flat. We report its
+confusion matrix, accuracy, balanced accuracy, per-class recall and $F_1$, a
+95\% bootstrap interval, and call-by-call agreement with the best S2 model. We
+also compute the out-of-fold probabilities of the S2 logistic regression and
+report the multiclass Brier score, Brier skill, log loss, expected calibration
+error (ECE) and maximum calibration error (MCE). Leave-one-date-out
+cross-validation holds out all calls from one date.
+
+The crosswalk uses Q2's four-parameter logistic fidelity $F(d)$ and Q3's
+playback response probability $P(d)$ for \texttt{context = "all"}; their
+product $E(d)=F(d)P(d)$ is the Q4 index. We rebuild both curves on the seven
+distances from 4 to 256 m and obtain the $E=0.5$ radius by PCHIP interpolation
+plus Brent root finding. The reconstruction matches \texttt{q4\_index.csv} and
+\texttt{q4\_radius.csv} cell by cell (maximum absolute difference
+$4.9\times10^{-5}$; radii agree at Q4's one-decimal precision). Q2 and Q3 use
+the official labels, not Q1 outputs; the crosswalk supplies candidate
+variables and explicit tests.
+
+\subsection{Results}
+
+\subsubsection{R1: Descriptive statistics and call morphology}
+
+Table~\ref{tab:q1desc} reports the eight measures with per-cell $n$. The most
+informative row is the interquartile range of $F_{\mathrm{peak}}$: in flat
+calls it is [825.5, 964.2] Hz, only 139 Hz wide and wholly inside the high
+mode, whereas in modulated and two-voice calls it is [285.0, 906.8] and
+[296.0, 912.8] Hz, with the lower quartile in the low mode and the upper
+quartile in the high mode. This is the signature of a two-component mixture: a
+group median describes neither component, and reading the medians alone (916
+versus 831 Hz) would suggest a graded shift that no call exhibits.
+Figure~\ref{fig:desc} shows the full distribution of all eight measures with
+per-group $n$; the structural cells are empty and labelled, not imputed.
+Figure~\ref{fig:examples} then shows one official exemplar per type: flat is a
+continuous, unpulsed broadband tone; modulated has periodic envelope structure;
+two-voice has two spectral ridges separated by 36.1 Hz in this exemplar
+(median 29.5 Hz across the 20 calls with both measurements). The exemplar
+figure is illustrative ($n=1$ per type) and supports no distributional claim.
+
+\begin{table}[!htbp]
+\centering
+\caption{Acoustic measures by call type, median [Q1--Q3], with valid $n$ per
+cell. $F_{02}$ is structurally absent in flat and modulated calls (0/84) and
+pulse rate in flat calls (0/44); both are shown as ``--'' and are never
+imputed.}
+\label{tab:q1desc}
+\footnotesize
+\setlength{\tabcolsep}{3.6pt}
+\begin{tabular}{@{}lccc@{}}
+\toprule
+Measure & flat ($n=44$) & modulated ($n=40$) & two-voice ($n=24$) \\
+\midrule
+Duration (s) & 0.367 [0.315, 0.432] & 0.394 [0.349, 0.446] & 0.383 [0.344, 0.462] \\
+$F_{01}$ (Hz) & 298 [266.8, 310.0] & 287 [271.5, 298.5] & 274.5 [263.8, 282.0] \\
+$F_{02}$ (Hz) & -- (0/44) & -- (0/40) & 303.5 [299.8, 315.8] (24/24) \\
+$F_{\mathrm{peak}}$ (Hz) & 916 [825.5, 964.2] & 831 [285.0, 906.8] & 829.5 [296.0, 912.8] \\
+$Q_{25}$ (Hz) & 537.5 [468.0, 622.2] & 501 [460.2, 557.2] & 495 [407.0, 587.2] \\
+$Q_{50}$ (Hz) & 908 [825.5, 937.0] & 864.5 [821.5, 900.0] & 844.5 [826.8, 891.5] \\
+$Q_{75}$ (Hz) & 1099 [986.0, 1196.0] & 1097.5 [1030.2, 1151.0] & 1083 [1018.2, 1118.8] \\
+Pulse rate (Hz) & -- (0/44) & 28.358 [21.724, 35.732] (34/40) & 31.072 [27.455, 35.267] (20/24) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=0.95\textwidth]{F_descriptive.pdf}
+\caption{All eight acoustic measures by call type: violin, box (median and
+5--95\% whiskers) and jittered calls. Per-group $n$ is shown on the axis;
+structural cells are empty and labelled, not imputed: $F_{02}$ in flat (0/44)
+and modulated (0/40), and pulse rate in flat (0/44). Duration in s; all other
+panels in Hz. $N=108$ (44/40/24).}
+\label{fig:desc}
+\end{figure}
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=0.75\textwidth]{F_call_examples.pdf}
+\caption{One official Supplementary5 exemplar of each call type: waveform
+(left) and spectrogram (right; Hann window, 512 points, 23.4 Hz resolution,
+75\% overlap, 0--2000 Hz). Dashed lines are Data01 medians for the same type
+($n=44$ flat, $n=40$ modulated, $n=24$ two-voice), not measurements of the
+exemplar. Illustrative only.}
+\label{fig:examples}
+\end{figure}
+
+\subsubsection{R2: What separates the three types}
+
+Among the six continuous measures only $F_{01}$ ($p=0.0103$, BH $0.0310$,
+$\varepsilon^2=0.0680$) and $F_{\mathrm{peak}}$ ($p=0.00216$, BH $0.01296$,
+$\varepsilon^2=0.0979$) survive FDR control; duration, $Q_{25}$ and $Q_{75}$
+are far from significance, and $Q_{50}$ is marginal (raw $p=0.0402$, BH
+$0.0805$). The significant $F_{\mathrm{peak}}$ contrast is a mixture
+proportion, not a location shift. The low-mode share is 4/44 = 9.09\% in flat,
+15/40 = 37.5\% in modulated and 9/24 = 37.5\% in two-voice; Fisher exact tests
+give $p=0.003353$ (BH 0.01006) for flat--modulated, $p=0.008221$ (BH 0.01233)
+for flat--two-voice and $p=1$ for modulated--two-voice. Among high-mode calls
+only, medians are 929.5, 895 and 895 Hz, and flat--modulated gives $p=0.1398$
+(BH 0.4193; flat--two-voice $p=0.3593$). The types do not differ in where the
+high-frequency mode sits; they differ in how often the strongest peak collapses
+onto the fundamental. In total 21 of 108 calls have $F_{\mathrm{peak}}$ within
+5\% of $F_{01}$ (flat 2, modulated 14, two-voice 5), confirming that the low
+mode is the fundamental itself (Fig.~\ref{fig:fpeak}). The complete pairwise
+table is stored as \texttt{q1\_pairwise\_effects.csv}: 18 continuous
+comparisons plus the pulse-rate pair form the 19-test family, and three
+high-mode $F_{\mathrm{peak}}$ comparisons form a separate family; every row
+gives $U$, raw $p$, BH $p$, Cliff's $\delta$ and direction. The strongest
+continuous contrasts are $F_{\mathrm{peak}}$ flat--modulated ($U=1240$,
+$p_{\mathrm{raw}}=0.00128195$, BH $0.0243571$, $\delta=0.409091$), $F_{01}$
+flat--two-voice ($U=737.5$, $p_{\mathrm{raw}}=0.00729473$, BH $0.0618156$,
+$\delta=0.396780$) and $F_{01}$ modulated--two-voice ($U=659.5$,
+$p_{\mathrm{raw}}=0.0130138$, BH $0.0618156$, $\delta=0.373958$); within
+high-mode $F_{\mathrm{peak}}$ the BH $p$ values are 0.419301, 0.539018 and
+0.855883.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=0.82\textwidth]{F_fpeak_mixture.pdf}
+\caption{$F_{\mathrm{peak}}$ is a two-component mixture in every call type.
+(a) Densities with the a-priori 500 Hz threshold; (b) low-mode proportion
+(flat 4/44, modulated 15/40, two-voice 9/24) with 95\% binomial intervals and
+Fisher exact $p$-values; (c) per-call $F_{\mathrm{peak}}$ against $F_{01}$,
+shaded band $\pm5\%$; 21/108 calls fall inside.}
+\label{fig:fpeak}
+\end{figure}
+
+The structural variables separate the types decisively. $F_{02}$ is present in
+24/24 two-voice and 0/84 other calls (Fisher flat--tv
+$p=6.65\times10^{-19}$; mod--tv $p=3.99\times10^{-18}$). Pulse rate is present
+in 0/44 flat, 34/40 modulated and 20/24 two-voice calls (flat--mod
+$p=1.04\times10^{-17}$, flat--tv $p=1.294\times10^{-13}$, mod--tv $p=1$).
+Between the two pulsed types the numeric pulse rate does not differ ($U=279$,
+$p=0.2785$, $\delta=-0.1794$). What separates flat from the rest is the
+presence of a pulse, not its rate. Presence/absence effect sizes are stored as
+\texttt{q1\_structural\_or.csv}. With the Haldane--Anscombe 0.5 correction for
+zero cells, the $F_{02}$ flat--two-voice and modulated--two-voice odds ratios
+are 0.000229 (95\% CI $4.41\times10^{-6}$ to 0.011919) and 0.000252
+($4.84\times10^{-6}$ to 0.013110); pulse-rate flat--modulated and
+flat--two-voice are 0.002117 ($1.153\times10^{-4}$ to 0.038883) and 0.002466
+($1.268\times10^{-4}$ to 0.047990); modulated--two-voice is 1.133333
+(0.284992 to 4.506953), an interval spanning 1. $F_{02}$ flat--modulated is
+undefined because both groups are all-absent (0/44 and 0/40).
+
+Two-voice calls link the two structural markers. Across all 24 calls
+$F_{02}/F_{01}$ is 1.068--1.247 (median 1.110); in the 20 calls with both
+$F_{02}$ and pulse rate, $\Delta=F_{02}-F_{01}$ has median 29.5 Hz (IQR
+26.5--35.25, range 17--60) and pulse rate has median 31.072 Hz (IQR
+27.455--35.267). The mean absolute difference is 7.663 Hz (median 3.877), with
+12 of 20 calls within 5 Hz; Spearman $\rho=0.472$ (permutation $p=0.0194$)
+and the mean absolute difference has permutation $p=0.0484$. The linear fit is
+weak: slope 0.2798 (95\% CI $-0.2149$ to $0.7746$, $p=0.2502$), $R^2=0.0727$.
+The correct statement is a hypothesis: the two-voice amplitude modulation is
+consistent with a beat between two close fundamentals, but the slope interval
+includes zero and $n=20$.
+
+\subsubsection{R3: Main influencing factors}
+
+We define an influencing factor as a feature whose value or presence changes
+the class posterior or separates the classes, and measure it four ways:
+random-forest permutation importance (single 75/25 fit, held-out log-loss
+increase), mutual information (nats), a PIC analogue (between-type CV over
+within-type CV, adapted from Favaro et al.~\cite{favaro2015}), and the
+absolute standardised multinomial coefficient; we rank within each metric and
+average. The structural flags lead by a wide margin: permutation importance
+0.525 and 0.477, mutual information 0.530 and 0.436 nats, standardised
+coefficients 2.07 and 1.63, composite ranks 1 and 2. This is expected, since
+\hasF{} is 1 in 24/24 two-voice and 0/84 other calls and \hasP{} is 1 in 34/40
+modulated and 0/44 flat calls. $F_{01}$ ranks third, has the highest mutual
+information among continuous measures (0.1328 nats) and a robust BH
+$p=0.0310$; its coefficient is absorbed by \hasF{} ($|\beta|=0.1925$), but we
+retain it rather than drop it by a rank threshold. $F_{\mathrm{peak}}$ has a
+high PIC analogue (0.3876) but a small multivariate coefficient (0.0746),
+exactly as the mixture result predicts.
+
+An information-theoretic decomposition is stored as
+\texttt{q1\_information.csv}. The class entropy is $H(C)=1.067939$ nats. The
+structural flags carry mutual information 0.529706 nats (\hasF{};
+$H(C|X)=0.538232$, NMI $=0.496008$) and 0.436464 nats (\hasP{};
+$H(C|X)=0.631475$, NMI $=0.408697$). The continuous measures reach at most
+0.090849 nats ($F_{01}$; $H(C|X)=0.977090$, NMI $=0.085069$), followed by
+$F_{\mathrm{peak}}$ 0.078681, $Q_{50}$ 0.059314, $Q_{75}$ 0.047109, $Q_{25}$
+0.042373 and duration 0.013927. Continuous features are discretised into
+quartiles (qcut, four bins, duplicate edges dropped) and the flags use their
+0/1 values, so these values are not identical to the kNN mutual information in
+\texttt{q1\_importance.csv}; the ordering agrees, and the two tables serve as
+mutual robustness checks.
+
+\subsubsection{R4: Classifiers, the two-question key, and calibration}
+
+With continuous measures alone the eight classifiers range from 38.89\% to
+52.78\%, the best being ExtraTrees at 57/108: $+12.0$ points above the
+majority baseline (exact binomial $p=0.007597$), $+17.5$ points above the
+prior-expected value ($p=0.000144$), and permutation $p=0.000999$ against the
+S1 null (approximate). On the same features logistic regression reaches only
+42/108 = 38.89\% (permutation $p=0.4006$), inside the null.
+
+\begin{table}[!htbp]
+\centering
+\caption{Baselines, classifiers and the two-question key under 108-fold
+leave-one-out cross-validation. The balanced 33.33\% is a labelled reference
+only; the permutation null preserves the 44/40/24 class sizes.}
+\label{tab:q1clf}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}l c c p{5.4cm}@{}}
+\toprule
+Approach & Correct/total & Accuracy & Reference and test \\
+\midrule
+Majority class (all flat) & 44/108 & 40.74\% & baseline \\
+Prior expected ($\sum p_i^2$) & -- & 35.25\% & baseline \\
+Balanced 1/3 (reference only) & -- & 33.33\% & not used for tests \\
+Permutation null mean / q95, S1 & -- & 36.57 / 45.37\% & 1{,}000 draws \\
+Permutation null mean / q95, S2 & -- & 36.55 / 44.44\% & 1{,}000 draws \\
+ExtraTrees (best S1) & 57/108 & 52.78\% & vs majority $p=0.0076$; perm.\ $p=0.000999$ \\
+Logistic regression (S1) & 42/108 & 38.89\% & perm.\ $p=0.4006$ \\
+Logistic regression (best S2) & 102/108 & 94.44\% & exact binomial $p=1.44\times10^{-32}$ \\
+Gaussian naive Bayes (S2) & 102/108 & 94.44\% & tied with logreg \\
+DFA (S2) & 98/108 & 90.74\% & perm.\ $p=0.000999$ \\
+\textbf{Two-question key} & \textbf{102/108} & \textbf{94.44\%} & 95\% CI 89.81--98.15\%; balanced 0.95 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+With S2, logistic regression and Gaussian naive Bayes reach 102/108 = 94.44\%,
+and the DFA reaches 98/108 = 90.74\%; the logistic regression and the DFA both
+have permutation $p=0.000999$. The
+two-question key attains the same 102/108 without training and without free
+parameters. Its confusion matrix (rows predicted, columns true) is flat 44/6/0,
+modulated 0/34/0, two-voice 0/0/24; per-class recall is 1.00, 0.85 and 1.00,
+precision 0.88, 1.00 and 1.00, $F_1$ 0.936, 0.919 and 1.000, balanced accuracy
+0.95. All six errors are modulated calls without a measurable pulse predicted
+as flat; no two-voice call is confused with anything. The key and the best
+logistic regression give identical predictions on all 108 calls. On this data
+set, the best model and the two-question structural key are the same classifier
+in all but name. The call-level bootstrap gives a 95\% interval of
+89.81--98.15\% for the rule; a date-cluster bootstrap (16 recording dates
+resampled with replacement, 10{,}000 draws, \texttt{q1\_rule\_cluster\_ci.csv})
+gives 91.01--98.73\% at the same point estimate of 94.44\%, so the accuracy is
+not sensitive to which dates happen to be drawn.
+
+Formal DFA tells the same story (Fig.~\ref{fig:dfa}). With S1, accuracy is
+38.89\%, Wilks' $\lambda=0.8022$ ($\chi^2=22.59$, df $=12$, $p=0.0314$), but
+the permutation $p$ is 0.3796: the chi-square approximation is unreliable
+because normality and equal covariance fail. With S2, accuracy is 90.74\%,
+Wilks' $\lambda=0$ (singular, because \hasF{} has zero within-class variance)
+and permutation $p=0.000999$; per-class recall is 1.00, 0.75 and 1.00. The PCA
+sensitivity analysis is instructive: Kaiser-rule PCA retains two components in
+every fold, lifts S1 slightly to 42.59\% (permutation $p=0.1628$) but drops S2
+to 75.93\% (permutation $p=0.000999$). Structural flags should enter the DFA
+directly; PCA selects maximum-variance directions and dilutes binary flags.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=0.82\textwidth]{F_dfa_biplot.pdf}
+\caption{Discriminant biplots. (a) Six continuous measures (S1): LOOCV 0.389,
+Wilks' $\lambda=0.802$, with severe overlap. (b) Continuous measures plus the
+two structural flags (S2): LOOCV 0.907, Wilks' $\lambda=0$ (singular; the
+permutation $p$ is the valid test). Arrows are standardised discriminant
+loadings; LD2 in (b) uses shrinkage LDA for display only.}
+\label{fig:dfa}
+\end{figure}
+
+Calibration supports a ``trustworthy overall, review the errors'' reading. The
+out-of-fold multiclass Brier score of the S2 logistic regression is 0.1201
+(95\% CI 0.0566--0.1932), against 0.6475 for a prior-only model, giving a
+Brier skill of 0.8145; log loss is 0.2298. The ECE is 0.0356 and the MCE
+0.4471; the MCE is driven by a single four-call low-confidence bin in which all
+calls happen to be correct. The six errors are confident flat predictions for
+pulse-less modulated calls (flat probability 0.775--0.951), and in deployment
+they can be flagged by $\hasP=0$ and $\hasF=0$.
+
+\subsubsection{R5: Nonparametric coverage and robustness}
+
+Two independent nonparametric families are used: rank-based Kruskal--Wallis
+with pairwise Mann--Whitney $U$ (BH control, $\varepsilon^2$, Cliff's
+$\delta$), and presence/absence Fisher exact tests. Fisher's results are far
+stronger than any continuous contrast: $F_{02}$ differs between two-voice and
+each other type at the $10^{-17}$--$10^{-19}$ level, pulse-rate presence
+differs between flat and each pulsed type at the $10^{-13}$--$10^{-17}$ level,
+and modulated and two-voice do not differ in presence ($p=1$) or numeric rate
+($p=0.2785$). Three checks support robustness. The beat tests use 10{,}000
+permutations and do not rely on rank distributions. Leave-one-date-out
+cross-validation with the same S2 logistic regression gives 91.67\% (99/108),
+only 2.78 points below LOOCV. The audio negative control behaves as expected:
+the flat exemplar yields inconsistent pulse-rate estimates (25.07, 22.89 and
+30.46 Hz; inter-peak interval CV 0.58 versus 0.29 and 0.27). The modulated
+exemplar's estimate (27.72 Hz) is 0.63 Hz ($-2.2\%$) below the Data01 median
+(28.358 Hz); the two-voice estimate (35.82 Hz) is 4.75 Hz ($+15.3\%$) above
+its median (31.072 Hz), but that call's own $F_{02}-F_{01}$ is 36.1 Hz, so the
+estimate matches its own beat to within 0.3 Hz.
+
+\subsubsection{R6: Information function and transmission robustness}
+
+At 4--8 m flat has the highest fidelity (0.858 and 0.847 versus 0.830 and
+0.828 for modulated); from 16 m modulated leads (0.824 versus 0.823), and at
+64 m the order is modulated 0.772, two-voice 0.767, flat 0.632. By 128 m
+two-voice still has $F=0.676$, modulated 0.571 and flat 0.358. Response probability is highest for two-voice at every
+distance (0.776 versus 0.725 and 0.664 at 64 m) and decays most slowly. The
+product $E$ is ordered two-voice $>$ modulated $>$ flat from 32 m onward:
+0.595, 0.560 and 0.419 at 64 m; 0.502, 0.392 and 0.222 at 128 m. The $E=0.5$
+radii are 39.70, 89.12 and 128.84 m (Table~\ref{tab:q1cross},
+Fig.~\ref{fig:cross}).
+
+\begin{table}[!htbp]
+\centering
+\caption{Fidelity $F(d)$, playback response probability $P(d)$ and effectiveness
+$E(d)=F(d)P(d)$ at three distances, with the $E=0.5$ radius. Curves were rebuilt
+from the Q2 logistic and Q3 response table and validated against
+\texttt{q4\_index.csv} and \texttt{q4\_radius.csv} (maximum absolute difference
+$4.8978\times10^{-5}$ for $F$ cells and $4.9913\times10^{-5}$ for $E$ cells).}
+\label{tab:q1cross}
+\scriptsize
+\setlength{\tabcolsep}{2.8pt}
+\begin{tabular}{@{}lcccccccccc@{}}
+\toprule
+Type & $F_{64}$ & $F_{128}$ & $F_{256}$ & $P_{64}$ & $P_{128}$ & $P_{256}$ & $E_{64}$ & $E_{128}$ & $E_{256}$ & Radius (m) \\
+\midrule
+flat & 0.6321 & 0.3582 & 0.1780 & 0.6635 & 0.6203 & 0.5319 & 0.4194 & 0.2222 & 0.0946 & 39.70 \\
+modulated & 0.7717 & 0.5709 & 0.2510 & 0.7253 & 0.6859 & 0.5924 & 0.5597 & 0.3916 & 0.1487 & 89.12 \\
+two-voice & 0.7672 & 0.6759 & 0.2792 & 0.7760 & 0.7420 & 0.6531 & 0.5954 & 0.5015 & 0.1824 & 128.84 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=0.82\textwidth]{F_crosswalk.pdf}
+\caption{Quantitative crosswalk from call type to transmission. (a) Fidelity
+$F(d)$; (b) playback response probability $P(d)$ for \texttt{context = "all"};
+(c) effectiveness $E(d)=F(d)P(d)$ with the $E=0.5$ threshold. Curves were
+rebuilt from the Q2 and Q3 source tables and match the Q4 index and radius
+files cell by cell.}
+\label{fig:cross}
+\end{figure}
+
+The ranking contains an instructive reversal. On Q2's fidelity threshold
+$F=0.5$, the order is modulated (144.6 m) $>$ two-voice (131.8 m) $>$ flat
+(92.5 m); on Q4's effectiveness radius $E=0.5$, it is two-voice (128.8 m) $>$
+modulated (89.1 m) $>$ flat (39.7 m). The geometry explains it: $E=0.5$
+requires $F=0.5/P\approx0.67$--$0.74$, on the shoulder of the fidelity curve,
+so multiplying by $P$ moves modulated's contour far inward while two-voice's
+plateau-then-cliff curve moves by only about 3 m. The $E$ curves cross at
+27.76 m. This ordering must be read with Q2's own uncertainty: Q2's bootstrap
+gives a median two-voice minus modulated difference of $+26.42$ m,
+$P(\text{tv}>\text{mod})=0.735$, and a 95\% interval of $-77.8$ to $+139.4$ m
+that crosses zero, while two-voice's upper endpoint is right-censored at
+256 m (63 of 290 replicate curves never reach 0.5). The Q2 point ordering is
+therefore not robust, and the Q4 reversal is consistent with Q2's uncertainty
+rather than a contradiction; we describe it as suggestive. Q2 and Q3 use
+official labels, and the crosswalk supplies candidate variables and tests.
+
+Playback data provide a functional counterpart. Raw counts show approach rates
+of 0/139 for the control, 4/48 = 8.33\% for flat, 8/33 = 24.24\% for modulated
+and 11/58 = 18.97\% for two-voice; any-response rates are 12.95\%, 60.42\%,
+63.64\% and 68.97\%. All three types raise responsiveness far above the
+control, but approach is concentrated in modulated and two-voice, with flat
+close to the control. This agrees in direction with the model-adjusted
+approach probabilities of the source study (flat 1--3\%, modulated 5--30\%,
+two-voice 7--10\%; \cite{thiebault2026}, p.~11) and with the division in which
+contact is shared and recruitment is carried mainly by modulated and two-voice
+(p.~14).
+
+\subsubsection{R7: Key acoustic measures for downstream models}
+
+The hand-off has three tiers. The first is the two structural flags, \hasF{}
+and \hasP: they carry almost all of the class signal (S1 to S2 gains 41.7
+points), cost little to compute, and do not depend on numeric precision. The
+second is $F_{01}$ and duration: $F_{01}$ survives FDR control and has the
+highest mutual information among continuous variables (0.1328 nats), while
+duration has the largest standardised coefficient among continuous measures
+(0.3718). The third is
+$F_{\mathrm{peak}}$ and numeric pulse rate: $F_{\mathrm{peak}}$ should be used
+as a mixture-proportion or spectral-quality descriptor, not as evidence of a
+location shift, and pulse rate only within modulated and two-voice calls,
+where it does not differ significantly ($p=0.2785$). Numeric $F_{02}$ is
+analysed only within two-voice calls and is never imputed. This tiering
+corrects an earlier claim that pulse rate was a key measure entering Q2's
+degradation models: Q2's code and documentation show that it uses the official
+labels and none of the Q1 outputs. The list is therefore offered as candidate
+variables with explicit tests.
+
+\subsection{Discussion}
+
+All three types satisfy the definition of a contact call: they maintain group
+cohesion at sea and elicit vocal responses \cite{kondo2009,marler2004}, and the
+source study concludes that all sea-surface calls are contact calls, with
+recruitment carried only by modulated and two-voice \cite{thiebault2026}. Our playback counts point the
+same way. Structurally, flat lacks both amplitude modulation and a second
+fundamental; modulated adds periodic amplitude and frequency modulation;
+two-voice adds two close fundamentals whose beat could provide a
+low-frequency, slowly varying envelope cue. Fast modulation and beats are
+plausible localisation cues in noise \cite{aubin2002}, which would explain why
+recruitment is associated with the two complex types.
+
+Two cautions are essential. Structural analogy is not functional equivalence:
+the source study notes that flat resembles colony contact calls and that
+modulated and two-voice resemble agonistic calls, but this is an analogy of
+acoustic structure, not of function, and the same study concludes that all
+three are contact calls. We therefore do not describe modulated or two-voice
+as agonistic. The beat interpretation of two-voice is also a hypothesis. Aubin
+et al.~\cite{aubin2000} described two-voice beats carrying identity information
+and resisting degradation in Emperor and King penguins, but that study is not
+on African penguins, and its abstract notes that two-voice structure is not
+obvious in 14 nesting penguin species; the African penguin is a nesting
+species, so the mechanism cannot be assumed. The African-penguin evidence is
+our rank association and absolute agreement in 20 calls, with a slope interval
+that includes zero.
+
+For Q2 and Q3 the contribution is a set of testable links. If amplitude
+modulation is the main reason why flat degrades faster, \hasP{} should
+outperform numeric pulse rate as a predictor of fidelity loss. If the second
+fundamental provides a localisation cue, \hasF{} should help explain why
+two-voice has the highest and slowest-decaying response probability. The
+effectiveness reversal shows that fidelity-optimal and communication-optimal
+are different targets. For conservation, the relevant radius depends on the
+function being protected: about 40 m for flat if the most vulnerable type sets
+the constraint, about 129 m for two-voice if recruitment is the target.
+
+\subsection{Limitations}
+
+The sample is 108 calls from 16 dates, one date contributing 23.1\% and one
+location 105 of 108 calls; the three Seapoint calls are all two-voice, so
+location is confounded with type. Leave-one-date-out validation reduces
+accuracy from 94.44\% to 91.67\%, which shows that session blocking costs
+something but does not overturn the structure; it remains one species, one
+context and one protocol.
+
+The structural flags are close to the label definitions: two-voice is defined
+by a second fundamental and modulated by amplitude modulation. The 94.44\%
+therefore validates the internal consistency of the structural coding rather
+than demonstrating prediction from unrelated acoustic features; the independent
+test is the continuous-only result (52.78\% at best; DFA 38.89\%), and it is
+weak. We do not present 94.44\% as expert-level acoustic classification.
+
+The beat evidence rests on 20 calls, a slope interval that includes zero,
+$R^2=0.073$, and two measurement tools whose precision is not reported; the
+audio validation adds an independent implementation but only one exemplar per
+type. In the S2 DFA, Wilks' $\lambda=0$ because \hasF{} has zero within-class
+variance; the chi-square approximation is undefined and the permutation $p$ is
+the valid test. Bootstrap intervals on LOOCV accuracy are optimistic because
+folds share 107/108 training calls; the date-blocked estimate is the better
+check. Calibration intervals are wide (Brier 95\% CI 0.0566--0.1932), and the
+MCE is driven by a four-call bin. Permutation $p$-values have resolution
+0.001, and the S1 ExtraTrees value uses a logistic-regression null as an
+approximation. Finally, the source paper is version 1 of a preprint awaiting
+peer review, the Q2 two-voice endpoint is right-censored at 256 m, Q3's
+response probability is marginalised over context, $E=F\cdot P$ is an index
+rather than a fitted probability, and the 500 Hz threshold is a priori.
+
+\subsection{Conclusions}
+
+\begin{enumerate}
+\item \textbf{Structure, not gradation.} Six continuous measures reach at most
+52.78\% (ExtraTrees, 57/108) and a formal DFA only 38.89\% (Wilks'
+$\lambda=0.8022$, permutation $p=0.3796$). Adding \hasF{} and \hasP{} lifts the
+best model to 94.44\% (102/108) and the DFA to 90.74\% (permutation
+$p=0.000999$). The gain from structure (+41.7 points) dwarfs any difference
+among classifiers.
+
+\item \textbf{The two-question key is the best model.} \hasF{} to two-voice,
+else \hasP{} to modulated, else flat gives 94.44\% (95\% CI 89.81--98.15\%;
+balanced accuracy 0.95), with predictions identical to the best logistic
+regression on all 108 calls. Its six errors are all pulse-less modulated calls.
+
+\item \textbf{$F_{\mathrm{peak}}$ is a mixture proportion, not a location
+shift.} Low-mode shares are 9.09\% in flat and 37.5\% in both other types
+(Fisher flat--modulated $p=0.003353$, BH 0.01006; flat--two-voice
+$p=0.008221$); high-mode medians are 929.5, 895 and 895 Hz ($p=0.1398$);
+21/108 calls have their strongest peak within 5\% of $F_{01}$ (flat 2,
+modulated 14, two-voice 5).
+
+\item \textbf{$F_{02}$ is a second fundamental, and the two-voice pulse rate is
+consistent with a beat but does not prove one.} $F_{02}/F_{01}=1.068$--$1.247$
+(median 1.110). In the 20 calls with both measurements, $\Delta$ has median
+29.5 Hz and pulse rate median 31.072 Hz, $\rho=0.472$ (permutation
+$p=0.0194$), mean absolute difference 7.663 Hz (permutation $p=0.0484$),
+12/20 within 5 Hz. The slope is 0.2798 (95\% CI $-0.2149$ to $0.7746$) and
+$R^2=0.0727$, so this remains a hypothesis with a clear test.
+
+\item \textbf{The accuracy is not an imbalance or session artefact.} The
+majority baseline is 40.74\%, the prior-expected value 35.25\%, and the
+permutation null means are 36.57\% (S1) and 36.55\% (S2), with 95th percentiles
+of 45.37\% and 44.44\%. S2 permutation $p=0.000999$; S1 ExtraTrees is $+12.0$
+points above majority ($p=0.0076$) while S1 logistic regression is at chance
+($p=0.4006$); leave-one-date-out accuracy is 91.67\% (99/108). Functionally,
+contact is shared by all three types and recruitment is carried mainly by
+modulated and two-voice; the $E=0.5$ radii are 39.7, 89.1 and 128.8 m, but
+Q2's own bootstrap does not resolve the modulated versus two-voice order, so
+the reversal is suggestive only.
+\end{enumerate}

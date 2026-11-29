@@ -1,0 +1,5 @@
+stimulus,n_trials,approach_n,approach_rate,any_response_n,any_response_rate,vocal_n,vocal_rate
+control,139,0,0.0,18,0.1295,5,0.036
+flat,48,4,0.0833,29,0.6042,26,0.5417
+mod,33,8,0.2424,21,0.6364,16,0.4848
+tv,58,11,0.1897,40,0.6897,34,0.5862

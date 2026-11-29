@@ -1,0 +1,9 @@
+check,n_cells,max_abs_diff,tolerance,passed,detail
+F(d) reconstruction vs q4_index.fidelity (q4 stores 4 dp),21,4.897826128080762e-05,5e-05,True,"21/21 cells exact after round(.,4); worst flat@4m"
+P(d) (context=all) vs q3_presp.csv at same distances,21,0.0,1e-06,True,same source values; exact float equality
+P(d) vs q4_index.p_resp (q4 stores 4 dp),21,4.991936234932659e-05,5e-05,True,"21/21 cells exact after round(.,4); worst tv@16m"
+E(d)=F*P vs q4_index.index (q4 stores 4 dp),21,4.991281388642965e-05,5e-05,True,"21/21 cells exact after round(.,4); worst flat@256m"
+Q2 tabulated threshold distances solve F(d)=threshold,9,0.00024428563985090523,0.001,True,"q2_distance_table.csv, 9 cells (3 types x 3 thresholds)"
+q4_index.p_resp uses q3_presp context='all',21,0.0,5e-05,True,"21/21 cells match after round(.,4); q3_presp has contexts ['after', 'all', 'commuting', 'searching'] (84 rows)"
+E=0.5 radius vs q4_radius.csv (pchip on full-precision E grid),3,0.0,1e-09,True,at Q4's 1-dp output precision both give 39.7 / 89.1 / 128.8 m (full-precision max difference 0.0397 m)
+"Q4-code-path replica (pchip on round(E,4)) vs q4_radius.csv",3,0.0,1e-09,True,"same inputs and interpolation, compared at Q4's 1-dp output precision"

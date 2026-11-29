@@ -1,0 +1,35 @@
+section,item,predicted,true_class,value,ci_low,ci_high,note
+definition,rule,,,,,,if has_F02 -> tv; elif has_pulse -> mod; else flat
+confusion,count,flat,flat,44,,,
+confusion,count,flat,mod,6,,,
+confusion,count,flat,tv,0,,,
+confusion,count,mod,flat,0,,,
+confusion,count,mod,mod,34,,,
+confusion,count,mod,tv,0,,,
+confusion,count,tv,flat,0,,,
+confusion,count,tv,mod,0,,,
+confusion,count,tv,tv,24,,,
+metric,accuracy,,,0.9444444444444444,0.8981481481481481,0.9814814814814815,102/108 calls
+metric,balanced_accuracy,,,0.9500000000000001,,,mean of the three per-class recalls
+class_metric,recall,flat,flat,1.0,1.0,1.0,44/44
+class_metric,precision,flat,flat,0.88,,,44/50
+class_metric,f1,flat,flat,0.9361702127659575,,,harmonic mean of recall and precision
+class_metric,recall,mod,mod,0.85,0.725,0.95,34/40
+class_metric,precision,mod,mod,1.0,,,34/34
+class_metric,f1,mod,mod,0.9189189189189189,,,harmonic mean of recall and precision
+class_metric,recall,tv,tv,1.0,1.0,1.0,24/24
+class_metric,precision,tv,tv,1.0,,,24/24
+class_metric,f1,tv,tv,1.0,,,harmonic mean of recall and precision
+comparison,rule_vs_logreg_S2_agreement,,,1.0,,,fraction of calls with identical predicted class
+comparison,logreg_S2_LOOCV_accuracy,,,0.9444444444444444,,,"102/108; scikit-learn multinomial logit, in-fold scaler"
+comparison,gnb_S2_LOOCV_accuracy,,,0.9444444444444444,,,102/108; GaussianNB
+comparison,majority_baseline,,,0.4074074074074074,,,always predict flat (44/108)
+comparison,rule_minus_majority_pp,,,53.703703703703695,,,percentage points
+comparison,rule_minus_logreg_pp,,,0.0,,,percentage points
+comparison,rule_minus_et_S1_pp,,,41.666666666666664,,,"best S1 model (ExtraTrees, 57/108) from q1_clf_bench_v2.csv"
+error,call_10,flat,mod,10,,,"Date 2021-07-16; has_F02=0, has_pulse=0; logreg P(flat)=0.775, P(mod)=0.205, P(tv)=0.019"
+error,call_49,flat,mod,49,,,"Date 2022-06-09; has_F02=0, has_pulse=0; logreg P(flat)=0.951, P(mod)=0.045, P(tv)=0.003"
+error,call_79,flat,mod,79,,,"Date 2022-06-25; has_F02=0, has_pulse=0; logreg P(flat)=0.896, P(mod)=0.090, P(tv)=0.014"
+error,call_105,flat,mod,105,,,"Date 2022-06-28; has_F02=0, has_pulse=0; logreg P(flat)=0.920, P(mod)=0.075, P(tv)=0.005"
+error,call_107,flat,mod,107,,,"Date 2022-06-28; has_F02=0, has_pulse=0; logreg P(flat)=0.928, P(mod)=0.065, P(tv)=0.007"
+error,call_108,flat,mod,108,,,"Date 2022-06-28; has_F02=0, has_pulse=0; logreg P(flat)=0.866, P(mod)=0.124, P(tv)=0.010"

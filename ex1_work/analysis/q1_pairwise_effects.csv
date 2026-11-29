@@ -1,0 +1,23 @@
+measure,subset,group_a,group_b,n_a,n_b,U,p_raw,p_bh,cliff_delta,direction,family
+Duration,all,flat,mod,44,40,721.0,0.155733,0.422705,-0.180682,mod > flat,continuous_19
+Duration,all,flat,tv,44,24,433.0,0.225231,0.475488,-0.179924,tv > flat,continuous_19
+Duration,all,mod,tv,40,24,476.5,0.966815,0.982135,-0.007292,tv > mod,continuous_19
+F01,all,flat,mod,44,40,1008.5,0.25149,0.47783,0.146023,flat > mod,continuous_19
+F01,all,flat,tv,44,24,737.5,0.00729473,0.0618154,0.396780,flat > tv,continuous_19
+F01,all,mod,tv,40,24,659.5,0.0130138,0.0618154,0.373958,mod > tv,continuous_19
+Fpeak,all,flat,mod,44,40,1240.0,0.00128195,0.0243571,0.409091,flat > mod,continuous_19
+Fpeak,all,flat,tv,44,24,728.0,0.0104577,0.0618154,0.378788,flat > tv,continuous_19
+Fpeak,all,mod,tv,40,24,475.5,0.95576,0.982135,-0.009375,tv > mod,continuous_19
+Q25,all,flat,mod,44,40,995.0,0.305089,0.483058,0.130682,flat > mod,continuous_19
+Q25,all,flat,tv,44,24,629.0,0.1971,0.468113,0.191288,flat > tv,continuous_19
+Q25,all,mod,tv,40,24,530.0,0.492336,0.623625,0.104167,mod > tv,continuous_19
+Q50,all,flat,mod,44,40,1098.0,0.051394,0.162748,0.247727,flat > mod,continuous_19
+Q50,all,flat,tv,44,24,701.5,0.0263935,0.100295,0.328598,flat > tv,continuous_19
+Q50,all,mod,tv,40,24,533.0,0.466434,0.623625,0.110417,mod > tv,continuous_19
+Q75,all,flat,mod,44,40,883.0,0.982135,0.982135,0.003409,flat > mod,continuous_19
+Q75,all,flat,tv,44,24,573.0,0.567918,0.674403,0.085227,flat > tv,continuous_19
+Q75,all,mod,tv,40,24,532.5,0.470745,0.623625,0.109375,mod > tv,continuous_19
+PulseRate,measurable_mod_tv,mod,tv,34,20,279.0,0.278497,0.48104,-0.179412,tv > mod,continuous_19
+Fpeak,high_mode_ge500Hz,flat,mod,40,25,610.0,0.139767,0.419301,0.220000,flat > mod,fpeak_high_3
+Fpeak,high_mode_ge500Hz,flat,tv,40,15,349.0,0.359345,0.539018,0.163333,flat > tv,fpeak_high_3
+Fpeak,high_mode_ge500Hz,mod,tv,25,15,180.5,0.855883,0.855883,-0.037333,tv > mod,fpeak_high_3

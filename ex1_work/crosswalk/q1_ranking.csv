@@ -1,0 +1,4 @@
+call_type,q2_fid05_distance_m,q2_fid05_rank,q4_E05_radius_m,q4_E05_rank,rank_change_q4_minus_q2,q2_order,q4_order,rank_flip,P_4,P_256,P_ratio_256_over_4,P_decline_pct_4_to_256,P_decline_pct_per_decade,F_64,F_128,F_256,E_64,E_128,E_256
+flat,92.455,3,39.7,3,0,mod > tv > flat,tv > mod > flat,no (flat stays 3rd),0.695929,0.531887,0.764284,23.572,13.829,0.632134,0.358246,0.177951,0.419401,0.222236,0.09465
+mod,144.645,1,89.12,2,1,mod > tv > flat,tv > mod > flat,yes (mod <-> tv),0.752398,0.592374,0.787315,21.269,12.4,0.771667,0.570923,0.250986,0.559693,0.391599,0.148677
+tv,131.765,2,128.84,1,-1,mod > tv > flat,tv > mod > flat,yes (mod <-> tv),0.797607,0.653071,0.818789,18.121,10.479,0.767204,0.67589,0.27923,0.595363,0.501511,0.182357

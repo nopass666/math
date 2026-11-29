@@ -1,0 +1,11 @@
+measure,test,group_a,group_b,n_a,n_b,present_a,present_b,pct_a,pct_b,statistic,p_raw,p_bh,p_bh_legacy_19mwu,effect_size,effect_name,note
+F02,fisher_presence,flat,mod,44,40,0,0,0.0,0.0,,1.0,1.0,,,fisher_odds_ratio,two-sided Fisher exact on presence/absence
+F02,fisher_presence,flat,tv,44,24,0,24,0.0,100.0,0.0,6.650389971144556e-19,3.9902339826867335e-18,,,fisher_odds_ratio,two-sided Fisher exact on presence/absence
+F02,fisher_presence,mod,tv,40,24,0,24,0.0,100.0,0.0,3.989641208278803e-18,1.196892362483641e-17,,,fisher_odds_ratio,two-sided Fisher exact on presence/absence
+PulseRate,fisher_presence,flat,mod,44,40,0,34,0.0,85.0,0.0,1.0399284795746644e-17,2.0798569591493288e-17,,,fisher_odds_ratio,two-sided Fisher exact on presence/absence
+PulseRate,fisher_presence,flat,tv,44,24,0,20,0.0,83.3333,0.0,1.2940328805853075e-13,1.9410493208779613e-13,,,fisher_odds_ratio,two-sided Fisher exact on presence/absence
+PulseRate,fisher_presence,mod,tv,40,24,34,20,85.0,83.3333,1.1333333333333333,1.0,1.0,,,fisher_odds_ratio,two-sided Fisher exact on presence/absence
+PulseRate,mannwhitney_numeric,mod,tv,34,20,34,20,,,279.0,0.2784965925308338,0.2784965925308338,0.48103956891689476,-0.17941176470588238,cliffs_delta,numeric comparison is possible only here; p_bh within this structural family = raw p (one test). BH over the 19 non-blank MWU tests (6 continuous x 3 pairs + this test) gives p_bh_legacy_19mwu=0.48104.
+F02,kruskal_not_defined,,,,,,,,,,,,,,,F02 is structurally absent in all 44 flat and all 40 mod calls; only tv (24/24) has a second fundamental. A 3-group rank test would require imputing 84 values; not done.
+PulseRate,kruskal_not_defined,,,,,,,,,,,,,,,"PulseRate is structurally absent in all 44 flat calls (no AM), and unmeasurable in 6/40 mod + 4/24 tv calls. A 3-group rank test is not defined; no imputation."
+F02,descriptive_tv_only,tv,,24,,24,,100.0,,303.5,,,,16.0,IQR_Hz,"tv F02: median 303.5 Hz, IQR [299.8, 315.8], range [259.0, 330.0]"

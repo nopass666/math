@@ -1,0 +1,4 @@
+call_type,file,sample_rate_hz,samples,duration_s,channels,dtype,bit_depth,peak_lsb,peak_dbfs,rms_lsb,rms_dbfs,dc_lsb,dc_pct_fs,clipped_samples,warning
+flat,Supplementary5_Audio_recordings_of_African_penguins’_sea-surfacecalls_flat.wav,12000,14535,1.211250,1,int16,16,2714.000,-21.637,662.169,-33.889,-0.0835,-0.000255,0,"Chunk (non-data) not understood, skipping it."
+modulated,Supplementary5_Audio_recordings_of_African_penguins’_sea-surfacecalls_modulated.wav,12000,12000,1.000000,1,int16,16,3611.000,-19.156,840.921,-31.814,-0.0542,-0.000166,0,"Chunk (non-data) not understood, skipping it."
+two-voice,Supplementary5_Audio_recordings_of_African_penguins’_sea-surfacecalls_two-voice.wav,12000,12000,1.000000,1,int16,16,4457.000,-17.328,1137.729,-29.188,0.3504,0.001069,0,"Chunk (non-data) not understood, skipping it."

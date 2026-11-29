@@ -1,0 +1,10 @@
+section,call_type,n,n_low,pct_low,pct_low_ci_low,pct_low_ci_high,n_high,median_high,q1_high,q3_high,n_fund_peak,pct_fund_peak,test,group_a,group_b,p_raw,p_bh,note
+summary,flat,44,4,9.0909,3.5922,21.1592,40,929.5,874.75,969.0,2,4.5455,,,,,,Fpeak < 500 Hz = low mode; |Fpeak/F01-1| <= 5% = fundamental-peak
+summary,mod,40,15,37.5,24.223,52.9676,25,895.0,840.0,931.0,14,35.0,,,,,,Fpeak < 500 Hz = low mode; |Fpeak/F01-1| <= 5% = fundamental-peak
+summary,tv,24,9,37.5,21.1594,57.29,15,895.0,842.0,949.5,5,20.8333,,,,,,Fpeak < 500 Hz = low mode; |Fpeak/F01-1| <= 5% = fundamental-peak
+fisher_low_prop,,84,19,,,,,,,,,,fisher_exact,flat,mod,0.0033532862905291164,0.010059858871587349,low-mode calls 4/44 vs 15/40; odds ratio 0.166667
+fisher_low_prop,,68,13,,,,,,,,,,fisher_exact,flat,tv,0.008220550927435554,0.012330826391153332,low-mode calls 4/44 vs 9/24; odds ratio 0.166667
+fisher_low_prop,,64,24,,,,,,,,,,fisher_exact,mod,tv,1.0,1.0,low-mode calls 15/40 vs 9/24; odds ratio 1
+mwu_high_mode,,65,,,,,,,,,,,mannwhitney_u,flat,mod,0.13976705273770634,0.41930115821311903,high-mode n = 40 vs 25; Cliff delta +0.2200
+mwu_high_mode,,55,,,,,,,,,,,mannwhitney_u,flat,tv,0.3593452345302588,0.5390178517953882,high-mode n = 40 vs 15; Cliff delta +0.1633
+mwu_high_mode,,40,,,,,,,,,,,mannwhitney_u,mod,tv,0.8558829655532171,0.8558829655532171,high-mode n = 25 vs 15; Cliff delta -0.0373
