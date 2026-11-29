@@ -1,0 +1,4 @@
+call_type,threshold,radius_m,method
+flat,0.5,39.7,pchip_interp_brentq
+mod,0.5,89.1,pchip_interp_brentq
+tv,0.5,128.8,pchip_interp_brentq

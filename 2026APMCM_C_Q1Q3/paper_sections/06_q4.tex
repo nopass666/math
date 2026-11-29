@@ -1,0 +1,81 @@
+\section{Communication-Effectiveness Index and Conservation Scenarios}
+\label{sec:q4}
+
+\subsection{Index Definition}
+
+Communication succeeds only if a signal is both recognisable and acted upon. We therefore
+define a multiplicative index
+\begin{equation}
+  E(d, c) = F(d) \cdot P_{\text{resp}}(d, c),
+  \label{eq:index}
+\end{equation}
+where $F(d)$ is the fidelity from Section~\ref{sec:q2} and $P_{\text{resp}}(d,c)$ is the
+response probability from Section~\ref{sec:q3} for context $c$. Multiplication rather than
+addition encodes the ecological requirement that neither factor alone constitutes
+communication: a perfectly recognisable call that elicits no behaviour conveys nothing, and a
+strong behavioural reply to an unrecognisable signal is not communication.
+
+Weights inside $F(d)$ follow the entropy weighting of Section~\ref{sec:q2}; we repeat the
+analysis under equal weighting to show that conclusions do not hinge on this choice.
+
+\subsection{Effective Radius and Expected Responders}
+
+The effective radius $d^\ast$ solves $E(d^\ast) = 0.5$. Using the group-size distribution of
+Supplementary~1 (median 8 birds), the expected number of responders to a single playback is
+\begin{equation}
+  R(d) = N \cdot P_{\text{resp}}(d, c),
+  \label{eq:responders}
+\end{equation}
+which we report alongside $d^\ast$ for each call type.
+
+\begin{figure}[!htbp]
+  \centering
+  \includegraphics[width=0.9\textwidth]{figures/F8.pdf}
+  \caption{Communication-effectiveness index versus distance. Two-voice calls retain a usable
+  index to the longest range; flat calls fall below the threshold earliest.}
+  \label{fig:q4index}
+\end{figure}
+
+\subsection{Noise and Sea-State Scenarios}
+
+We evaluate the scenarios requested by the problem: raising the recognition threshold from 0.5
+to 0.6 and 0.7, and reducing all correlations by 5\%, 10\% and 20\%. The nine combinations are
+summarised in Figure~\ref{fig:q4scen}.
+
+\begin{figure}[!htbp]
+  \centering
+  \includegraphics[width=0.8\textwidth]{figures/F9.pdf}
+  \caption{Effective radius (m) across threshold and correlation-degradation scenarios. A 20\%
+  decline in correlation shrinks the radius by XX\%, comparable to raising the threshold from
+  0.5 to 0.7.}
+  \label{fig:q4scen}
+\end{figure}
+
+\subsection{Improving Future Playback Experiments}
+
+The present design has three limitations that future work can address directly:
+(i) control trials never elicited approach, so the approach response is estimated from natural
+calls alone; a balanced design with a behaviourally salient control (e.g.\ a heterospecific
+call) would separate novelty from call-type effects;
+(ii) distances stop at 256~m, while the fitted curves suggest recognition may persist further,
+so extending the range would remove the need to extrapolate;
+(iii) 139 experiments spread over three contexts yield few trials per cell, so a stratified
+design with fixed per-cell sample sizes would sharpen context comparisons.
+
+\subsection{Conservation Recommendations}
+
+\textbf{Protect the foraging corridors.} Because effective ranges are of order TODO~m, vessel
+traffic within that radius measurably degrades communication. We recommend a speed and routing
+restriction inside core foraging areas during peak foraging hours.
+
+\textbf{Manage underwater noise at source.} Pile driving and sonar raise the noise floor
+broadband; since a 20\% loss of correlation is equivalent to raising the recognition threshold
+from 0.5 to 0.7, seasonal restrictions on high-intensity activities near colonies would
+preserve the most vulnerable communication window.
+
+\textbf{Monitor by playback.} The response-rate contrast (64.7\% vs 12.9\%) makes playback a
+sensitive, low-cost monitoring tool for detecting local disturbance.
+
+These recommendations apply to coastal foraging habitat within the effective radius of the
+colony and to the seasons when birds commute; they are not intended for offshore pelagic
+waters, where call types and ambient noise differ.
