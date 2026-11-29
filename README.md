@@ -17,6 +17,10 @@
 | [`2026APMCM_C_Q1Q3/`](2026APMCM_C_Q1Q3/) | **Q1 + Q3 + Q4**：方法说明、派生数据、图表、脚本、论文章节源码 | 队长机（P1） |
 | [`2026APMCM_C_Q1Q3/README.md`](2026APMCM_C_Q1Q3/README.md) | Q1/Q3/Q4 统一说明文档（**接手写论文先读这个**） | 队长机（P1） |
 | [`2026APMCM_C_Q1Q3/manifest.csv`](2026APMCM_C_Q1Q3/manifest.csv) | 该包 53 个文件的清单与 SHA256 校验 | 队长机（P1） |
+| [`2026APMCM_C_Q1Q3/figures_ai/`](2026APMCM_C_Q1Q3/figures_ai/) | **AI 生成插画两张**（摘要页场景图、方法页实验布置图）+ 插入位置与图注 | 队长机（P1） |
+| [`ex1_work/`](ex1_work/) | Q1 精修与验收记录 | 队友 |
+| [`q2_work/`](q2_work/) | Q2 审计与复现核对 | 队友 |
+| [`q3_work/`](q3_work/) | Q3 计划 | 队友 |
 
 ---
 
@@ -124,3 +128,22 @@ git merge origin/main
 ```
 
 不要提交账号、密码、Personal Access Token、`.env`、官方原始音频/视频或本机渲染缓存。官方数据来源、对应论文及使用边界已记录在 Q2 说明与 `DATA_SOURCES.md` 中。
+
+---
+
+## 10. 插画与图示
+
+论文的示意图分两类，**来源不同，引用时必须区分**：
+
+| 图 | 位置 | 内容 | 来源 |
+|---|---|---|---|
+| `figures_ai/fig1_scene_ai.png` | 摘要页 | 发声—声波—响应 | **豆包生成**（构图底稿与提示词由本队提供） |
+| `figures_ai/fig2_setup_ai.jpg` | 方法节 | 科考船、水下扬声器、企鹅群 | **豆包生成**（同上） |
+| `F9_soundscape.pdf` | 结论/建议 | 噪声与叫声频带重叠 | 本队 matplotlib 矢量绘制 |
+| `F0_mockup_design.pdf` | Q1 节 | 三类叫声诊断表 | 本队 matplotlib 矢量绘制 |
+
+**数据图全部由本队计算并绘制**，未经 AI 生成：F2 指标分布、F3 分类器基准、F6 响应率、F7 潜时曲线、F8 有效性指数。
+
+插入位置、可直接使用的英文图注、尺寸与占页，见 [`2026APMCM_C_Q1Q3/figures_ai/README.md`](2026APMCM_C_Q1Q3/figures_ai/README.md)。
+
+⚠️ 两张 AI 图**只作概念示意，不含数据**；图注须写明 "Schematic; visual proportions are not to scale"。
