@@ -5,3 +5,9 @@ intro/tex/review/
 *.log
 *.toc
 *.out
+
+# Full-paper build artifacts and review renders
+full/review_final/
+full/review2/
+full/verify/
+full/paper.pdf

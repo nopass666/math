@@ -1,0 +1,139 @@
+% Appendix: detailed tables, software and source-code inventory.
+\section{Supporting Acoustic Table}
+\label{app:acoustic}
+\setcounter{table}{0}
+
+Table~\ref{tab:q1cdesc} reports the descriptive statistics that support Section 3.1; it is placed here to keep the main body within the page limit.
+
+\begin{table}[!htbp]
+\centering
+\caption{Acoustic measures by call type, median [Q1--Q3], with valid $n$.
+$F_{02}$ is structurally absent in flat/modulated (0/84) and pulse rate in
+flat (0/44); both are ``--'' and never imputed.}
+\label{tab:q1cdesc}
+\footnotesize
+\setlength{\tabcolsep}{2.2pt}
+\begin{tabular}{@{}lccc@{}}
+\toprule
+Measure & flat ($n=44$) & modulated ($n=40$) & two-voice ($n=24$) \\
+\midrule
+Duration (s) & 0.367 [0.315, 0.432] & 0.394 [0.349, 0.446] & 0.383 [0.344, 0.462] \\
+$F_{01}$ (Hz) & 298 [266.8, 310.0] & 287 [271.5, 298.5] & 274.5 [263.8, 282.0] \\
+$F_{02}$ (Hz) & -- (0/44) & -- (0/40) & 303.5 [299.8, 315.8] (24/24) \\
+$F_{\mathrm{peak}}$ (Hz) & 916 [825.5, 964.2] & 831 [285.0, 906.8] & 829.5 [296.0, 912.8] \\
+$Q_{25}$ (Hz) & 537.5 [468.0, 622.2] & 501 [460.2, 557.2] & 495 [407.0, 587.2] \\
+$Q_{50}$ (Hz) & 908 [825.5, 937.0] & 864.5 [821.5, 900.0] & 844.5 [826.8, 891.5] \\
+$Q_{75}$ (Hz) & 1099 [986.0, 1196.0] & 1097.5 [1030.2, 1151.0] & 1083 [1018.2, 1118.8] \\
+Pulse rate (Hz) & -- (0/44) & 28.358 [21.724, 35.732] (34/40) & 31.072 [27.455, 35.267] (20/24) \\
+\bottomrule
+\end{tabular}
+\end{table}
+\section{Experimental and Conservation Recommendations}
+\label{app:recs}
+\setcounter{table}{0}
+
+The tables in this appendix expand P4.5 and P4.6. They are placed here so that
+the main body stays within the 25-page limit; the body refers to them as
+Appendix Tables~\ref{tab:q4exp} and~\ref{tab:q4con}. Counts are from Data02 and
+model quantities are from the Q3/Q4 analyses.
+
+\begin{table}[!htbp]
+  \centering
+  \scriptsize
+  \setlength{\tabcolsep}{3pt}
+  \caption{Seven experimental improvements (EXP1--EXP7). Counts are from
+  Data02; model quantities are from the Q3/Q4 analyses.}
+  \label{tab:q4exp}
+  \begin{tabular}{@{}p{0.72cm}p{2.83cm}p{6.1cm}p{4.3cm}@{}}
+    \toprule
+    ID & Improvement & Quantitative basis & Conditions and limitations \\
+    \midrule
+    EXP1 & Replicate at 150--200~m; report raw rates & 150~m: 8 call trials, any 6/8, heads-up 1/8; 200~m: 5 trials, 5/5, 1/5; distance OR 0.997/m (0.989--1.005, $p=0.459$) & Inside 5--200~m, balanced, paired; 200~m $n=5$. \\
+    EXP2 & Log the observation window and censoring time & No window field; heads-up latency for 55/139 call trials; 84 non-responders have no event time; 150~m latency 1/8 & Same YesNo rule; needs a long window and true censoring. \\
+    EXP3 & Balance stimuli; stratify by context and group size & 48/33/58 call trials vs 44/40/24 reference; 28 tracks 11/7/10; context any-response 19/36, 35/65, 36/38; $N$ median 8, OR 0.942/bird (0.903--0.983) & Three contexts, record $N$; track/date confounding remains; context is not randomised. \\
+    EXP4 & Match call and control distances within pairs & Distance differs in 90/139 pairs (median 20~m, max 150~m; 49 exact); heads-up RD $+0.204$ matched vs $+0.356$ mismatched; distance OR 0.762/10~m (0.568--1.022) & Same distance definition; randomise the gap; matched subset selected. \\
+    EXP5 & Record playback-track identity; model clustering & 28 tracks (1--10 trials, median 5; 11/7/10); track response 0--100\% (median 63.3\%); design effect 1.13 (0.70--2.09) & Track ID everywhere; cluster-robust inference; 28 tracks give imprecise variance, confounded with type. \\
+    EXP6 & Pre-register combination and latency analyses & 8 combinations; five 0/139 control (upper 2.62\%); C011 $n=5$ ($p=0.0625$, $q=0.100$); 8 latency zeros/55; tv 50~m 2.379 to 3.220~s & Pre-register family and zero rule; exact McNemar; silent controls cannot create control-arm approach events. \\
+    EXP7 & Vary and report group size instead of fixing $N=8$ & $N$ median 8 (3/15, 1--40); OR 0.942/bird (0.903--0.983); predictions fix $N=8$; at $d^\ast$ 1.63--1.78 ($q=0.3$) to 5.42--5.94 & Block or randomise on $N$; $N$ is observed, not assigned; no extrapolation beyond 1--40. \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\begin{table}[!htbp]
+  \centering
+  \scriptsize
+  \setlength{\tabcolsep}{3pt}
+  \caption{Seven conservation recommendations (CON1--CON7). Radii are
+  model-based indices, not measured habitat boundaries.}
+  \label{tab:q4con}
+  \begin{tabular}{@{}p{0.72cm}p{2.83cm}p{6.1cm}p{4.3cm}@{}}
+    \toprule
+    ID & Measure & Quantitative basis & Conditions and limitations \\
+    \midrule
+    CON1 & Screen foraging-habitat protection by radius & $E=0.5$: 39.83/91.98/128.06~m; joint upper 73.6/140.1/175.2~m; lower envelope never reaches 0.5; $F=0.5$: 92.5/144.6/131.8~m & Equal Fisher-$z$, $N=8$, 5--200~m, same population/season; radii are indices, not boundaries. \\
+    CON2 & Treat vessel-speed/routing and noise limits as a scenario & Entropy $E=0.5$: 18.8/66.5/92.7~m vs equal 39.8/92.0/128.1~m (cuts 52.8/27.7/27.7\%); 20\% decay $E(5)$=0.4759/0.4989/0.4894, mod margin 0.00107; upper 36.5/82.1/126.8 and 42.4/127.8/127.9~m & Only if noise acts through reduced correlation; 20\% is a stress test; no noise/vessel measurement. \\
+    CON3 & Do not use playback as an approach-based deterrent & 23/139 call vs 0/139 control (RD $+16.5$~pp; exact $p=2.38\times10^{-7}$); 0/139 upper 2.62\%; flat 4, mod 8, tv 11; within-call $p=0.194$ & 5--200~m with silent controls; needs an active-control avoidance test; approach is coarse. \\
+    CON4 & Use paired playback for monitoring, not as a disturbance assay & Any response 90/139 (64.7\%) vs 18/139 (12.9\%); RD $+51.8$~pp [43.2, 60.4]; exact $p=7.75\times10^{-20}$; P falls 18.2/15.8/13.0\% & Paired, same distance/context/type; playback vs silence, not disturbance; 90/139 mismatches. \\
+    CON5 & Restrict inference to the observed scope & June 2022, 12 dates; 3 contexts; 13 distances 5--200~m; $N$ 1--40 (median 8, 3/15); any-response 52.8/53.8/94.7\% by context & Apply only where season, habitat and social context match; no breeding or nearshore/pelagic contrast. \\
+    CON6 & Report the observational, model-dependent range & Weight span $E=0.5$ 18.8--128.9~m (flat 18.8--47.1, mod 66.5--100.4, tv 92.7--128.9); lower envelope not identified; responders 5.42/5.67/5.94 vs 1.63/1.70/1.78 vs 1.06/1.14/1.25 & Pair each headline with weighting, threshold and $N$; ranges are not confidence intervals; $q$ is a scenario. \\
+    CON7 & Do not use $E=0.6/0.7$ as recognition thresholds & $E=0.6$ flat unreached (max 0.595), mod/tv 34.1/49.7~m; $E=0.7$ none (maxima 0.595/0.624/0.612); $F=0.6/0.7$: flat 70.9/48.9, mod 121.0/93.6, tv 129.9/127.2~m & Recognition only; F is similarity, not probability; F radii use 4--256~m with wide model-form ranges. \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\section{Software and Source-Code Inventory}
+\label{app:code}
+\setcounter{table}{0}
+
+All reported analyses were run in Python 3.14.6 with NumPy 2.4.6, SciPy 1.18.0, scikit-learn 1.9.0
+and Matplotlib; figures use the shared style module in \texttt{paper\_work/style}.
+The released benchmark also contains two R scripts (Code1--Code2) used for data
+preparation. The analysis code is organised by question as follows and is
+provided as supporting material with the submission; Table~\ref{tab:code}
+lists the scripts. The source data are the Zenodo data set \cite{zenodo}
+(Data01--Data11).
+
+\begin{table}[!htbp]
+  \centering
+  \footnotesize
+  \setlength{\tabcolsep}{3pt}
+  \caption{Source-code inventory. Paths are relative to the project root; files
+  within a directory are separated by commas.}
+  \label{tab:code}
+  \begin{tabular}{@{}>{\raggedright\arraybackslash}p{1.75cm}>{\raggedright\arraybackslash}p{8.0cm}>{\raggedright\arraybackslash}p{4.25cm}@{}}
+    \toprule
+    Part & Scripts & Purpose \\
+    \midrule
+    Q1 & \texttt{ex1\_work/analysis/scripts/}: \texttt{run\_all.py},
+    \texttt{q1\_common.py}, \texttt{t01\_fpeak\_mixture.py}--\texttt{t15\_information.py};
+    \texttt{ex1\_work/}\allowbreak\texttt{crosswalk/}\allowbreak\texttt{scripts/}\allowbreak
+    \texttt{build\_crosswalk.py}, \texttt{make\_figure.py} & Nonparametric tests, $F_{\mathrm{peak}}$ mixture,
+    beat test, DFA, eight classifiers, two-question key, calibration,
+    date-blocked CV, crosswalk. \\
+    Q2 & \texttt{q2\_work/model\_v2/}: \texttt{run\_all.py},
+    \texttt{q2\_acoustic\_v2.py}, \texttt{q2\_behavior\_v2.py},
+    \texttt{q2\_k\_sensitivity\_v2.py}, \texttt{q2\_v2\_common.py},
+    \texttt{q2\_figures\_v2.py} & Fisher-$z$ composite, logistic fits,
+    $k$-profile, model-form band, behavioural link, joint bootstrap. \\
+    Q3 & \texttt{q3\_work/analysis/scripts/}: \texttt{run\_all.py},
+    \texttt{q3\_combo.py}, \texttt{q3\_intensity.py},
+    \texttt{q3\_latency\_clip.py}, \texttt{q3\_cluster\_bootstrap.py},
+    \texttt{q3\_vr\_analysis.py}, \texttt{q3\_common.py} & Paired McNemar,
+    Firth multinomial logit, hurdle, intensity, Weibull AFT, track bootstrap,
+    response-call matching. \\
+    Q4 & \texttt{q4\_work/analysis/build\_q4\_v2.py} & Effectiveness index,
+    radii, envelopes, responder counts, weight and decay scenarios. \\
+    Figures & \texttt{paper\_work/style/sci\_style.py},
+    \texttt{make\_preview.py} & Shared palette, typography and 150-dpi previews. \\
+    Verification & \texttt{ex1\_work/verify/}, \texttt{q2\_work/audit2/},
+    \texttt{q3\_work/audit/}, \texttt{q4\_work/audit/} & Independent
+    recomputation, number scans and cross-checks. \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\noindent Software: Python 3.14.6 (NumPy 2.4.6, SciPy 1.18.0, scikit-learn 1.9.0, Matplotlib 3.11.0) and
+pdfLaTeX with TeX Live 2026. The released R scripts Code1--Code2 are not
+required for the results reported here; they document data preparation. Full
+code and derived tables are cited as supporting material and are keyed to the
+file names above.

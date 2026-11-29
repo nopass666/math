@@ -1,0 +1,80 @@
+\section{Conclusions}
+\label{sec:conclusion}
+
+This paper asked whether the three sea-surface call types are a structural code
+or a graded continuum, how their structure degrades with distance, what drives
+the playback response, and how recognition and response combine into an
+effective range. The answers form a chain in which each step supplies the
+quantity the next step needs.
+
+\subsection{The Four-Step Chain}
+
+\textbf{Step 1 (Q1)} tests the structural-code hypothesis: continuous measures
+alone separate the types weakly, two binary structural features carry almost
+all of the attainable accuracy, and a two-question key reproduces the best
+classifier. \textbf{Step 2 (Q2)} turns the three acoustic representations into
+a composite fidelity $F(d)$, fits a four-parameter logistic to each type, and
+reports point, sampling, $k$-profile and model-form uncertainty separately.
+\textbf{Step 3 (Q3)} models the paired playback trials: the eight response
+combinations, any-response probability, intensity and conditional latency, with
+experiment and track clustering. \textbf{Step 4 (Q4)} multiplies $F$ and $P$
+into $E=F\cdot P$, derives effectiveness and recognition radii, converts them
+into responder counts under explicit $q$ and $N$ scenarios, and evaluates
+5--20\% correlation decay. Figure~\ref{fig:flow} summarises the chain.
+
+\subsection{Five Findings}
+
+\begin{enumerate}[leftmargin=1.8em,itemsep=2pt,topsep=2pt]
+  \item \textbf{The three call types are a structural code, not a graded
+  continuum.} Continuous measures alone reach at most 52.78\% (DFA 38.89\%),
+  while the two binary features lift the best model to 94.44\% and the DFA to
+  90.74\%. The FDR-significant $F_{\mathrm{peak}}$ contrast is a mixture
+  proportion (low-mode shares 9.09\% in flat versus 37.5\% in each other type;
+  flat--modulated $p=0.003353$), not a location shift: high-mode medians are
+  929.5, 895 and 895~Hz ($p=0.1398$).
+  \item \textbf{Propagation differs by type in shape, but only the flat
+  disadvantage is robust.} Flat is closest at every threshold and has the
+  lowest far-field floor ($L=0.164$; 256~m mean 0.176, maximum 0.317).
+  Modulated is furthest at $F=0.50$ (144.65~m); two-voice is furthest at
+  $F=0.60/0.70$ (129.86/127.17~m) and has the highest far-field floor
+  ($L=0.279$; 256~m maximum 0.419). At $F=0.50$ the modulated and two-voice
+  ranges overlap, so their 12.9~m point gap is a tendency, not a resolved
+  ranking.
+  \item \textbf{Playback response is a detection gate, not a distance or
+  call-type effect.} The call-versus-control contrast is large (any response
+  64.7\% versus 12.9\%; pooled odds ratio 16.05), whereas the within-call
+  fidelity slopes are weak (vocal $-1.61$, $p=0.189$; heads-up 2.33,
+  $p=0.068$; approach 4.98, $p=0.065$) and call types do not differ
+  ($p=0.626$). Distance changes the probability of any response by only
+  5.4--6.7~pp from 50 to 150~m.
+  \item \textbf{Effectiveness is limited mainly by recognition, not by
+  willingness to respond.} $P$ declines by 18.2\%/15.8\%/13.0\% from 5 to
+  200~m, whereas $F$ declines by 75.3\%/61.6\%/63.6\%; $P$ is a multiplier of
+  roughly 0.57--0.80. The flat effectiveness radius (39.83~m) is less than half
+  its recognition radius (92.5~m), while the two-voice radii nearly coincide
+  (128.06 versus 131.8~m). Noise management should therefore target
+  recognition rather than motivation.
+  \item \textbf{Uncertainty and weighting, not the point estimates, dominate
+  the management numbers.} The four-part decomposition separates sampling error
+  from structural non-identifiability: the two-voice 0.18~m interval is not the
+  full uncertainty, because its $k$-profile spans 76.03~m. Entropy weighting
+  gives $E=0.5$ radii of 18.79/66.50/92.65~m and reverses the $F=0.7$ ranking.
+  Under 20\% correlation decay all point $E$ values fall below 0.5 (the
+  modulated margin is 0.00107), but the upper envelopes retain radii of
+  36.5--127.9~m, so ``all communication fails'' is not supported.
+\end{enumerate}
+
+\subsection{Implications}
+
+The chain has a practical reading. Because the types are structurally discrete,
+a passive acoustic monitor can classify them with a two-question rule rather
+than a trained model, subject to the caveat that the flags are close to the
+label definitions. Because fidelity, not responsiveness, sets the range,
+conservation measures should be evaluated by their effect on recognition, and
+the effectiveness radius should be quoted with its weighting, threshold and
+group-size assumptions. Playback is a sensitive, low-cost assay (64.7\% versus
+12.9\%) but, with 0/139 control approach, not a safe deterrent or a measured
+noise dose-response. The four steps also define what would strengthen the case:
+replicated long-distance trials, an observation window for non-responders,
+individual responder counts, and noise measurements that would turn the decay
+scenarios into estimated effects.

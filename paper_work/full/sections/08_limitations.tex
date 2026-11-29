@@ -1,0 +1,65 @@
+\section{Limitations}
+\label{sec:limitations}
+
+The conclusions are bounded by the data, the source publication and the
+modelling choices. We state the limitations that most affect how the numbers
+should be used.
+
+\textbf{1. Data scope and sample size.} The acoustic analysis uses 108 calls
+from 16 dates in 2021--2022; one date contributes 25 calls (23.1\%) and 105 of
+108 calls come from False Bay, so location is confounded with type.
+Leave-one-date-out validation lowers the two-question key's accuracy from
+94.44\% to 91.67\%. Playback uses 139 pairs from 28 tracks. The 300 propagation
+rows per type are exchangeable replicates, not independent experiments. Q1 and
+Q3 use different samples (108 calls versus 278 trial rows) with no row-level
+link, so classification rates do not transfer to the playback trials.
+
+\textbf{2. Version-1 preprint source.} The empirical basis includes Thiebault
+et al.\ (Open Research Europe 6:343, 2026), version 1 and peer review awaiting.
+The three-type labels, their definitions and the summary counts could change in
+the reviewed version. The numbers are computed from the released data, but the
+interpretation of the labels inherits the preprint's status.
+
+\textbf{3. Sampling zeros in the playback profiles.} Approach is 0/139 in
+controls, and five of the seven non-reference response profiles have no control
+observation. These are sample zeros, not logical impossibilities: the exact
+95\% upper bound for 0/139 is 2.62\%. The finite Firth-penalised odds ratios
+and relative-risk ratios (for example 183.6 for heads-up-plus-vocal) are
+compatible with the data but are not identified, and their model $p$-values are
+not valid marginal tests. The exact McNemar tests in Table~\ref{tab:q3combo}
+are the valid inference for those cells. The zero control rate cannot support a
+claim that calls never attract birds or that playback is a safe deterrent.
+
+\textbf{4. The two-voice steepness is a ridge.} The $k$-profiles for modulated
+and two-voice reach the grid ceiling of 50 (lower bounds 0.0082 and 0.0062);
+for two-voice, fixing $k$ between 0.25 and 2.0 changes the weighted SSE by less
+than $4\times10^{-10}$. The $F=0.5$ distance is therefore a region, not a
+point: its $k$-profile range is 128.06--204.09~m and its model-form range
+131.76--173.05~m. The narrow same-estimator interval (131.68--131.86~m)
+describes only the sampling error of the mean curve, not the full uncertainty.
+The same caveat applies to every threshold distance derived from these curves.
+
+\textbf{5. Behavioural support stops at 5--200~m and is group-level.} $P(d)$ is
+the group-level response probability at the median $N=8$, not a per-bird
+probability. The responding proportion $q$ is not identified: the VR columns
+are not individual counts (27 of 139 rows exceed \texttt{Npenguins}), so the
+counts are scenarios or bounds, not estimates. No E value, P value or E-based
+radius is defined at 4~m or 256~m, and Q2's behavioural layer is exploratory.
+Latency is conditional on responding, and the observation window of
+non-responders is not recorded.
+
+\textbf{6. Model dependence and weighting.} $E=F\cdot P$ is a dimensionless
+index, not a probability; $E=0.5$ is a product criterion, and the lower
+envelope never reaches 0.5, so the lower radius is undefined rather than zero.
+The equal-weight Fisher-$z$ composite is a choice: entropy weights give
+$E=0.5$ radii of 18.79/66.50/92.65~m (a 52.8\% cut for flat) and reverse the
+$F=0.7$ ranking, while Q1-information weights give 47.09/100.39/128.91~m. The
+F/P envelopes pair two independent data sources and are not joint confidence
+regions. The 20\% decay scenario scales E directly; rescaling the correlations
+lowers F by 21.0--21.6\%, so the scenario is mildly optimistic.
+
+A seventh, cross-cutting limitation is the scope of inference. No noise, vessel
+or sea-state measurement enters the data, so all noise statements are
+conditional scenarios, not dose-response estimates. The playback design is
+observational, distance differs in 90/139 pairs, and context and group size are
+not randomised. The Q1--Q4 links are consistency checks, not causal claims.

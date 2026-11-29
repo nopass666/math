@@ -1,0 +1,101 @@
+% Section 1: Introduction. 2026 APMCM Problem C.
+\section{Introduction}
+\label{sec:intro}
+
+The African penguin (\textit{Spheniscus demersus}) is a flightless seabird endemic to
+the coasts of southern Africa and is listed as Critically Endangered \cite{iucn2024}.
+The problem statement reports an average annual decline of about 8\% and cites
+projections that place extinction in the wild by 2035. At sea, individuals forage in an open and rapidly
+changing environment in which groups form and separate repeatedly. Vision is useful only
+at short range because swell, waves and changing light interrupt the line of sight, so
+calls are likely to be the main channel for maintaining contact, recognising companions
+and recruiting conspecifics to foraging groups \cite{thiebault2026}. Contact
+calls---signals that maintain group cohesion and allow separated individuals to
+reunite---are therefore expected to carry information about the caller as well as to
+elicit a response \cite{kondo2009,marler2004}.
+
+Three sea-surface call types are currently recognised: flat, modulated (mod) and
+two-voice (tv). McInnes et al.\ \cite{mcinnes2020} identified them from penguin-borne
+video, and the types are distinguished by their physical acoustic properties: flat calls
+lack amplitude modulation and a second fundamental, modulated calls carry combined
+amplitude--frequency modulation, and two-voice calls contain two simultaneous
+fundamentals \cite{thiebault2026}. Thiebault et al.\ measured 108 of these calls, conducted
+139 paired playback experiments at sea and quantified how their spectra degrade between 4
+and 256~m. In the
+colony, Favaro et al.\ \cite{favaro2014} described the broader vocal repertoire and its
+contact and agonistic classes, and later showed that source and filter parameters carry
+individual cues \cite{favaro2015}. The two-voice structure has a physiological
+interpretation: the avian syrinx can produce two independent voices, and the resulting
+beat pattern has been proposed as an identity signal that resists degradation
+\cite{aubin2000}. Comparable classification workflows have been applied to other seabird
+repertoires \cite{osiecka2023,thiebault2019}. Together, these studies establish that the
+three labels are acoustically definable, that they can be recorded at sea, and that they
+differ in the responses they evoke.
+
+What has not been established is the status of the three types. Are they a structural
+code---discrete classes defined by the presence or absence of a small number of acoustic
+features---or a graded continuum along which the labels are convenient cuts? The
+distinction has testable consequences. Under a continuum, intermediate calls should be
+common, classification should be limited by acoustic overlap, and the labels should be
+arbitrary partitions of a single axis; under a structural code, the informative variation
+should be binary and a short decision rule should recover the classes. The published
+descriptions name the types but do not test this question, and the three relevant
+strands---call structure, propagation fidelity and playback response---have not been
+combined in one inferential framework. Propagation analyses report similarity decay and
+effective distances, playback analyses report response rates, and conservation advice is
+usually qualitative; no integrated, uncertainty-aware index links the probability of
+recognition to the probability of a behavioural response. Uncertainty has also been treated unevenly.
+Published descriptions of these curves can invite a reading---for example, that the
+two-voice range extends to the edge of the experiment---that the observations do not
+identify \cite{thiebault2026,zenodo}: no 256~m correlation reaches the 0.5 recognition
+threshold, and the steepness of the decay is only weakly constrained. A range reported
+without its uncertainty can appear more precise than the data warrant.
+
+We address these gaps in four linked steps. First, we test the structural-code hypothesis
+directly, comparing continuous acoustic measures with two binary structural features and
+evaluating an interpretable two-question key against a benchmark of eight classifiers.
+Second, we build a composite fidelity measure from three acoustic representations, fit
+degradation curves for each call type, and separate sampling uncertainty from model-form
+and identifiability uncertainty when converting fidelity thresholds into distances.
+Third, we model the paired playback data within a common framework: the eight response
+combinations, the probability of any response, and response intensity and latency
+conditional on responding. Fourth, we combine fidelity $F$ and response probability $P$
+into an effectiveness index $E=F\cdot P$, estimate the effective radius and the expected
+number of responders, and examine scenarios in which the recognition threshold rises from
+0.5 to 0.6 or 0.7 and in which correlations fall by 5--20\%. We use the results to specify
+improvements for future playback experiments and conservation recommendations with
+explicit scope conditions.
+
+The empirical basis is the published data set \cite{thiebault2026,zenodo}: 108 recorded
+sea-surface calls (44 flat, 40 modulated, 24 two-voice), 139 paired playback experiments
+(278 trials) at distances from 5 to 200~m, and three acoustic
+representations---spectrogram, amplitude-spectrum and envelope correlation---at seven
+distances from 4 to 256~m.
+
+The contributions are fivefold: direct evidence that the types are a structural
+code rather than a continuum; an interpretable two-question key that reproduces
+the best classifier without training; a propagation inference that separates
+sampling, profile and model-form uncertainty and withdraws an unsupported
+right-censoring reading; one paired framework for response combinations,
+probability, intensity and latency, with explicit sample zeros; and a
+quantitative, uncertainty-aware effectiveness index with stated scope
+conditions.
+
+Section~\ref{sec:data} describes the data and preprocessing. Section~\ref{sec:q1} tests the
+structural-code hypothesis and derives the two-question key; Section~\ref{sec:q2}
+constructs the fidelity measure and the degradation models; Section~\ref{sec:q3} analyses
+the playback responses and their combinations, intensity and latency; and Section~\ref{sec:q4}
+defines the effectiveness index with threshold and correlation-loss scenarios.
+Section~\ref{sec:conclusion} states the conclusions and Section~\ref{sec:limitations} the
+limitations. Figure~\ref{fig:flow} summarises the four-question chain.
+
+\begin{figure}[!htbp]
+  \centering
+  \includegraphics[width=1.0\textwidth]{fig0_flowchart.pdf}
+  \caption{Research workflow. Q1 characterises call structure and supplies the
+  structural classes and key measures; Q2 estimates propagation fidelity
+  $F(d)$; Q3 models paired playback responses $P(d)$; Q4 combines them into
+  $E=F\times P$ and derives radii, scenarios and conservation advice. Numbers
+  are point estimates; uncertainty is reported in the corresponding sections.}
+  \label{fig:flow}
+\end{figure}

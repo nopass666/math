@@ -1,0 +1,127 @@
+% !Mode:: "TeX:UTF-8"
+%% 2026 APMCM Problem C -- full paper, assembled from the four award-level sections.
+%% Compile in this directory: pdflatex main.tex (twice).
+\documentclass{apmcmthesis}
+
+\usepackage{url}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage{placeins}
+
+\graphicspath{{figures/}}
+\setlength{\emergencystretch}{2em}
+
+% ---- shared symbols -------------------------------------------------------
+\newcommand{\hasF}{\texttt{has\_F02}}
+\newcommand{\hasP}{\texttt{has\_pulse}}
+\newcommand{\ten}[2]{\ensuremath{#1\times10^{#2}}}
+\newcommand{\cmark}{\ensuremath{\dagger}}
+\newcommand{\doi}[1]{\url{https://doi.org/#1}}
+
+% ---- compact but legible body layout --------------------------------------
+\setlength{\textfloatsep}{8pt plus 2pt minus 2pt}
+\setlength{\intextsep}{6pt plus 2pt minus 2pt}
+\setlength{\floatsep}{6pt plus 2pt minus 2pt}
+\setlength{\abovedisplayskip}{3pt plus 1pt minus 1pt}
+\setlength{\belowdisplayskip}{3pt plus 1pt minus 1pt}
+\setlength{\abovedisplayshortskip}{2pt}
+\setlength{\belowdisplayshortskip}{2pt}
+\titlespacing*{\section}{0pt}{2.2ex plus .5ex minus .2ex}{1.1ex plus .2ex}
+\titlespacing*{\subsection}{0pt}{1.7ex plus .4ex minus .2ex}{0.7ex plus .1ex}
+\titlespacing*{\subsubsection}{0pt}{1.4ex plus .3ex minus .2ex}{0.5ex plus .1ex}
+
+% Running header on every page: team number (left) and page number (right).
+\fancypagestyle{frontmatterstyle}{%
+  \fancyhf{}%
+  \lhead{\small \team}%
+  \rhead{\small Page \thepage\ of \pageref{LastPage}}%
+}
+
+%%%%%%%%%%%% competition information %%%%%%%%%%%%
+\tihao{C}
+\baominghao{apmcm263XXXXX}
+\renewcommand{\team}{Team Capmcm263XXXXX}
+
+\begin{document}
+
+\pagestyle{frontmatterstyle}
+
+\begin{abstract}
+\linespread{1.28}\selectfont
+\begin{center}
+  {\large\bfseries Structure, Propagation and Effectiveness of African Penguin
+  Sea-Surface Calls}
+\end{center}
+\vspace{0.2em}
+
+The African penguin (\textit{Spheniscus demersus}), Critically Endangered,
+forages in an open sea where vision is unreliable and contact calls are the
+main channel for cohesion and recruitment. The benchmark provides 108
+sea-surface calls in three types (flat, modulated, two-voice), 278 paired
+playback trials at 5--200~m, and propagation correlations at seven distances
+(4--256~m). We ask whether the types are a structural code or a graded
+continuum, how their structure degrades with distance, what drives playback
+responses, and how recognition and response combine into an effective range.
+First, continuous acoustic measures separate the types
+weakly (best eight-classifier accuracy 52.78\%; DFA 38.89\%), whereas two binary
+features---presence of a second fundamental and of amplitude modulation---lift
+the best model to 94.44\% and the DFA to 90.74\%; a two-question key attains the
+same 102/108 without training. Second, an equal-weight Fisher-$z$ fidelity
+composite fitted by four-parameter logistic curves gives effective distances at
+$F=0.50$ of 92.46~m (flat), 144.65~m (modulated) and 131.77~m (two-voice);
+sampling intervals, $k$-profile ranges and model-form ranges are reported
+separately. No observed 256~m fidelity exceeds 0.5, so the earlier
+right-censored reading is withdrawn. Third, playback reveals a
+conspecific-detection gate: natural calls elicit any response in 64.7\% of
+trials against 12.9\% for controls (risk difference 51.8~pp; pooled odds ratio
+16.05), call types do not differ ($p=0.626$), and distance has only a weak
+effect (odds ratio 0.997 per metre, $p=0.459$). Fourth, the effectiveness index
+$E=F\cdot P$ yields $E=0.5$ radii of 39.83, 91.98 and 128.06~m, with joint
+F/P upper bounds of 73.6, 140.1 and 175.2~m; the lower envelope never reaches
+0.5. Weighting and thresholds change the radii, and under 20\%
+correlation decay all point indices fall below 0.5, although the upper
+envelopes retain finite radii. The chain is explicit: structure sets the
+types, propagation sets fidelity, playback sets responsiveness, and their
+product sets the effective range. All results are bounded by a 108-call
+sample from 16 dates, a version-1
+preprint source, sampling zeros in the playback profiles, and a non-identified
+steepness for two-voice calls.
+
+\keywords{African penguin\quad sea-surface calls\quad structural code\quad
+acoustic fidelity\quad playback response\quad effectiveness index\quad
+uncertainty decomposition}
+\end{abstract}
+
+\newpage
+% table of contents
+\begingroup
+\linespread{0.95}\selectfont
+\setcounter{tocdepth}{2}
+\tableofcontents
+\endgroup
+
+\newpage
+\pagestyle{mainmatterstyle}
+
+% Body type: 11 pt as required by the APMCM specification.
+\linespread{1.0}\selectfont
+\fontsize{11}{13.2}\selectfont
+
+\input{sections/01_intro.tex}
+\input{sections/02_data.tex}
+\input{sections/03_q1.tex}
+\input{sections/04_q2.tex}
+\input{sections/05_q3.tex}
+\input{sections/06_q4.tex}
+\input{sections/07_conclusion.tex}
+\input{sections/08_limitations.tex}
+\input{sections/09_refs.tex}
+
+\appendix
+% Appendix headings use A, B, ... and appendix tables A.1, A.2, ...
+\setcounter{table}{0}
+\renewcommand{\thetable}{\thesection.\arabic{table}}
+\titleformat{\section}{\centering\normalfont\Large\bfseries}{\thesection.}{.5em}{}
+\input{sections/10_appendix.tex}
+
+\end{document}
