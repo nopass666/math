@@ -1025,7 +1025,10 @@ for col, ct in enumerate(CALLS):
     for xi, ri in zip(x, sub["radius"]):
         if not np.isfinite(ri):
             ax.plot([xi], [6], marker="x", color=c, markersize=5)
-            ax.annotate("NC", (xi, 6), textcoords="offset points", xytext=(4, 2),
+            last = xi >= DECAYS[-1]
+            ax.annotate("NC", (xi, 6), textcoords="offset points",
+                        xytext=(-4, 2) if last else (4, 2),
+                        ha="right" if last else "left",
                         color=INK, fontsize=7)
     ax.axhline(5, color=INK2, linewidth=0.7, linestyle=(0, (2, 2)))
     ax.set_xlim(-1, 21)

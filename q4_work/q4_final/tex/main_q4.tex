@@ -1,0 +1,95 @@
+% !Mode:: "TeX:UTF-8"
+%% Main file for the Q4 paper section, 2026 APMCM Problem C.
+%% Compile inside this directory:  pdflatex main_q4.tex  (twice)
+\documentclass{apmcmthesis}
+
+\usepackage{url}
+\usepackage{booktabs}
+\graphicspath{{../figures/}{figures/}}
+
+\newcommand{\ten}[2]{\ensuremath{#1\times10^{#2}}}
+
+%%%%%%%%%%%% Fill in the competition information %%%%%%%%%%%%
+\tihao{C}
+\baominghao{apmcm263XXXXX}
+
+\begin{document}
+
+% compact layout for the Q4 section (body target 7--8 pages)
+\linespread{1.0}\selectfont
+\setlength{\textfloatsep}{7pt plus 2pt minus 2pt}
+\setlength{\intextsep}{7pt plus 2pt minus 2pt}
+\setlength{\floatsep}{7pt plus 2pt minus 2pt}
+
+\pagestyle{frontmatterstyle}
+
+\begin{abstract}
+A call is not effective communication merely because it is still recognisable,
+nor merely because a group responds to it. Using the Q2 v2 propagation model
+(three call types, three acoustic representations, 4--256~m) and the Q3 v2
+playback model (139 paired experiments, 278 rows, 5--200~m), we build the
+multiplicative index $E=F\times P$, where $F$ is spectral fidelity to the 1~m
+reference and $P$ is the group-level any-response probability at the median
+group size $N=8$. $E$ is a dimensionless index, not a probability. The primary
+composite is equal-weight Fisher-$z$; Q1-information and entropy are explicit
+sensitivities. At $E=0.5$ the effectiveness radii are 39.83~m (flat), 91.98~m
+(modulated) and 128.06~m (two-voice); the P-only upper bounds are
+66.5/125.0/130.5~m and the joint F/P upper envelope is 73.6/140.1/175.2~m. The
+joint lower envelope is 0.411/0.423/0.472 at 5~m and never reaches 0.5, so the
+lower bound is not identified. At $F=0.5/0.6/0.7$ the recognition radii are
+92.5/70.9/48.9~m, 144.6/121.0/93.6~m and 131.8/129.9/127.2~m; these are
+similarity criteria, not effectiveness thresholds. At $d^\ast$ the responders
+are 5.42/5.67/5.94 as an all-or-none upper bound, 1.63/1.70/1.78 at a
+responding proportion $q=0.3$, and 1.06/1.14/1.25 under an independent-bird
+inversion; $q$ is a scenario, not an estimate. Weighting changes magnitudes and
+at $F=0.7$ the ranking: entropy gives $E=0.5$ radii of 18.79/66.50/92.65~m (a
+52.8\% cut for flat) and reverses the equal-weight order. Under 20\%
+correlation decay all point indices fall below 0.5 ($E(5\,\mathrm{m}) =
+0.4759/0.4989/0.4894$; the modulated margin is 0.00107), but the P-upper radii
+remain 36.5/82.1/126.8~m and the joint F/P upper radii 42.4/127.8/127.9~m;
+``all not crossed'' is therefore point-only and not uncertainty-robust. $E=0.6$
+is unreachable for flat (maximum 0.595) and $E=0.7$ for all three (maxima
+0.595/0.624/0.612), so they are not recognition thresholds; a 20\% decay equals
+an $F$ threshold of 0.625, not 0.7. Seven experimental and seven conservation
+recommendations follow, each with a numeric basis, applicability conditions and
+limitations; the 0/139 control approach is a sample zero with exact 95\% upper
+bound 2.62\%, and no noise or vessel effect is claimed as measured.
+
+\keywords{communication-effectiveness index\quad signal fidelity\quad response
+probability\quad effective radius\quad recognition radius\quad F/P envelope\quad
+weight sensitivity\quad precautionary scenario}
+\end{abstract}
+
+\newpage
+\tableofcontents
+
+\newpage
+\pagestyle{mainmatterstyle}
+\setcounter{page}{1}
+
+% 10.5pt body for the compact Q4 section (abstract keeps 12pt)
+\fontsize{10.5}{12.4}\selectfont
+\input{06_q4_v2.tex}
+
+% References
+\small
+\begin{thebibliography}{99}
+\footnotesize
+\bibitem{thiebault2026} Thiebault A, Huetz C, Aubin T, Pichegru L,
+Carpenter-Kling T, McInnes A, Charrier I. Contact and recruit --- the importance
+of acoustic communication in the foraging strategy of a flightless seabird.
+\emph{Open Research Europe} 6:343, 2026. Version 1; peer review: awaiting peer
+review. \url{https://doi.org/10.12688/openreseurope.24618.1}
+
+\bibitem{mcinnes2020} McInnes AM, Thiebault A, Cloete T, Pichegru L, Aubin T,
+McGeorge C, Pistorius PA. Social context and prey composition are associated
+with calling behaviour in a diving seabird. \emph{Ibis} 162(3):1047--1059, 2020.
+\url{https://doi.org/10.1111/ibi.12806}
+
+\bibitem{zenodo} Thiebault A. African penguins sea-surface vocalisations and
+playback experiment at sea. Zenodo data set, 2026.
+\url{https://doi.org/10.5281/zenodo.21376649}
+
+\end{thebibliography}
+
+\end{document}

@@ -567,7 +567,7 @@ def make_examples_figure(signals: dict, d01: dict, outpath: Path) -> None:
         # Waveform ---------------------------------------------------------
         axw.plot(t, x, color=col, linewidth=1.0, alpha=0.90,
                  label="Waveform", zorder=3)
-        axw.plot(sig["rms_t"], sig["rms"], color=sci_style.COLORS["accent"],
+        axw.plot(sig["rms_t"], sig["rms"], color=sci_style.TEXT,
                  linewidth=1.6, label="RMS (10 ms)", zorder=4)
         ymax = 1.08 * max(float(np.max(np.abs(x))), 1.0)
         axw.set_xlim(0.0, sig["duration"])
@@ -689,6 +689,9 @@ def make_spectra_figure(signals: dict, d01: dict, outpath: Path) -> None:
         t0, t1 = sig["window"]
         ax_en.axvspan(t0, t1, color=sci_style.TEMPLATE["gray_light"],
                       alpha=0.65, linewidth=0, label="analysis window", zorder=1)
+        # direct label for the shaded span (no legend box over the trace)
+        ax_en.text(t1, 1.015, "analysis window", transform=ax_en.get_xaxis_transform(),
+                   ha="right", va="bottom", fontsize=7, color=sci_style.MUTED)
         ax_en.plot(t, env_norm, color=col, linewidth=1.6,
                    label=f"Hilbert envelope (LP {ENV_LP_HZ:g} Hz)", zorder=3)
         if key != "flat":
@@ -710,14 +713,12 @@ def make_spectra_figure(signals: dict, d01: dict, outpath: Path) -> None:
         if key == "flat":
             note = "No pulse train\n(PulseRate = NA in Data01)"
         else:
-            note = (f"Peak-count check\nn = {est.peak_n}; median "
+            note = (f"Detected peaks: n = {est.peak_n}\nmedian "
                     f"{est.interval_median_ms:.1f} ms -> {est.peak_hz:.1f} Hz")
         ax_en.text(0.02, 0.04, note, transform=ax_en.transAxes, ha="left", va="bottom",
                    fontsize=FONT_SIZE, linespacing=1.15,
                    bbox=dict(boxstyle="round,pad=0.25", facecolor="white",
                              edgecolor=sci_style.SPINE, alpha=0.90), zorder=6)
-        ax_en.legend(loc="upper right", frameon=False, fontsize=FONT_SIZE,
-                     handlelength=1.6, borderpad=0.28, labelspacing=0.22)
 
     fig.savefig(outpath, metadata=PDF_META, **sci_style.SAVEFIG)
     plt.close(fig)

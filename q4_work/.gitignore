@@ -8,3 +8,7 @@ audit/logs/
 *.log
 *.out
 analysis/figures/*.png
+
+# 验证渲染与中间页
+verify/pages/
+verify/render*/

@@ -1,0 +1,551 @@
+% Q4 paper section -- 2026 APMCM Problem C
+% Every number is traceable to q4_work/analysis/*.csv (see the Chinese report, Appendix A).
+
+\section{From Fidelity to Effectiveness: An Acoustic-Communication Index, Radii, and Precautionary Scenarios}
+\label{sec:q4}
+
+Problem 4 asks for an index combining signal fidelity, response probability and
+context (P4.1); an effective radius or a responder count at a typical group size
+(P4.2); sensitivity to the responding proportion and to noise/sea-state
+deterioration (P4.3--P4.4); and experimentally grounded improvements and
+conservation advice (P4.5--P4.6). These questions share one object: a call that
+is recognisable but unanswered, or answered but no longer recognisable, is not
+effective communication. We therefore build a multiplicative index
+$E(d)=F(d)P(d)$ and keep two radius families apart: the \emph{effectiveness
+radius} at $E=0.5$ and \emph{recognition radii} at $F=0.5/0.6/0.7$. $E$ is a
+dimensionless index, not a probability; the F thresholds are similarity
+criteria, not perceptual thresholds. The analysis extends Q1's call-type
+structure and Q2's propagation model with Q3's playback responses
+\cite{thiebault2026,mcinnes2020,zenodo}.
+
+\subsection{Data, Index Construction, and Behavioural Support}
+\label{sec:q4data}
+
+\textbf{Fidelity.} The three sea-surface call types follow the physical
+classification of flat, modulated (mod) and two-voice (tv) calls
+\cite{mcinnes2020,thiebault2026}. $F(d)$ is the Q2 v2 equal-weight Fisher-$z$
+composite of spectrogram, amplitude-spectrum and envelope correlations over
+seven propagation distances (4--256~m), fitted by
+$F(d)=L+(U-L)/[1+e^{k(d-d_{50})}]$. The parameters $(L,U,k,d_{50})$ are
+(0.16385, 1.00000, 0.02243, 74.76) for flat,
+(0.23002, 0.84503, 0.02783, 135.84) for mod and
+(0.27923, 0.76720, 0.44028, 131.34) for tv. At each distance the F
+interval spans 23/159/164 curves: the primary curve, three alternative model
+forms (hill4, weibull4, anchored logistic3) and the $k$-profile refits inside
+the 95\% profile. It is a \emph{plausibility interval}, not a confidence
+interval. The tv steepness is not identified ($k$ touches the grid ceiling at
+50; the curve transform clips at $e^2=7.389$), so tv's transition is a region,
+not a point.
+
+\textbf{Response probability.} $P(d)$ is Q3 v2's context-free logit
+$\mathrm{logit}\,\Pr(\text{ResponseYesNo}=1)=\beta_0+\beta_{\mathrm{type}}
++\beta_d d+\beta_N N_{\mathrm{penguins}}$ at $N_{\mathrm{penguins}}=8$, the
+Data02 median (quartiles 3 and 15; range 1--40). \texttt{context="all"} is a
+model-based marginalisation, not an observed-context average. $P$ is the
+probability that the \emph{group} responds at all, not that a given bird
+responds; \texttt{p\_resp} is the mean of 200 robust bootstrap fits and
+\texttt{ci\_low}/\texttt{ci\_high} are the 2.5/97.5 percentiles. Data02
+\cite{zenodo} contains 139 paired experiments (278 rows) at 13 playback
+distances from 5 to 200~m.
+
+\textbf{Support.} Behavioural support is 5--200~m: no E value, P value or
+E-based radius is reported at 4~m or 256~m, because Q3 v2 has no response
+prediction there. F-only recognition radii use the 4--256~m acoustic support;
+tv's $F=0.5$ upper range of 204.1~m is an F-uncertainty statement, not evidence
+of responses beyond 200~m. At 256~m Q2 has fidelity observations (means
+0.176/0.251/0.279) but no defensible $E(256)$ without a response model.
+
+\textbf{Index and weights.} We define
+\begin{equation}
+  E(d)=F(d)\,P(d),\qquad d\in[5,200]~\text{m}.
+  \label{eq:q4index}
+\end{equation}
+Multiplication encodes a joint requirement: a perfectly recognisable call that
+elicits no behaviour conveys nothing, and a strong response to an
+unrecognisable signal is not communication about that call. Both factors are
+bounded, so $E\in[0,1]$, but $E$ is not the probability of any event; $E=0.5$
+means that the product of similarity and group-response probability is one
+half. An additive index would let high $F$ compensate for low $P$; the level
+set $F\times P=0.5$ instead requires fidelity $0.5/P$ at a given response
+probability.
+
+The primary weighting is equal Fisher-$z$: no prior evidence favours one
+representation, and equal weights reproduce the released Q2 v2 parameters. Two
+canonical alternatives are sensitivities. Q1-information weights
+(0.416/0.371/0.213 for spectrogram/amplitude/envelope) favour the
+representation that best separates call types. Entropy weights
+(0.295/0.267/0.438) emphasize information diversity and the envelope, but use a
+\emph{weighted geometric mean}, not a weighted Fisher-$z$ mean; this is a
+structurally different composite, not merely a reweighting. The old claim that
+conclusions do not hinge on this choice is false and is withdrawn.
+
+\subsection{Methods}
+\label{sec:q4methods}
+
+\textbf{Effectiveness radius.} The effectiveness radius solves
+\begin{equation}
+  d^\ast=\max\{d\in[5,200]:E(d)=0.5\},
+  \label{eq:q4radius}
+\end{equation}
+with PCHIP interpolation of the 13 P nodes and Brent root finding. The largest
+crossing is used because a few confidence endpoints are non-monotone. Only
+$E=0.5$ is an effectiveness radius; $E=0.6/0.7$ are supplementary E-level
+diagnostics that make their unreachability explicit, not recognition
+thresholds.
+
+\textbf{Recognition radii and envelopes.} Recognition radii solve
+$F(d)=0.5/0.6/0.7$ on the 4--256~m acoustic support. The point radius uses the
+primary curve; \texttt{radius\_low}/\texttt{radius\_high} span the $k$-profile
+and distinct model-form curves; \texttt{ci\_low}/\texttt{ci\_high} are Q2 v2's
+same-estimator bootstrap interval. For the index we define the outer envelope
+\begin{equation}
+  E_{\mathrm{low}}(d)=F_{\mathrm{low}}(d)P_{\mathrm{low}}(d),\qquad
+  E_{\mathrm{high}}(d)=F_{\mathrm{high}}(d)P_{\mathrm{high}}(d).
+  \label{eq:q4env}
+\end{equation}
+This is deliberately conservative and is \emph{not} a joint 95\% confidence
+region: F and P come from independent data, and the envelope pairs the low
+(high) end of each. We report the P-only upper bound (F at its point curve, P
+at its 95\% upper limit), the joint F/P upper bound, and the joint lower bound.
+When $E_{\mathrm{low}}$ is below 0.5 at 5~m, the lower radius is not
+identified; it is not zero.
+
+\textbf{Responders.} With group size $N$ and scenario proportion $q$,
+\begin{equation}
+  R(d)=N\,q\,P(d).
+  \label{eq:q4resp}
+\end{equation}
+At $q=1$, $NP$ is an \emph{all-or-none upper bound} (all $N$ birds respond
+whenever the group responds), not an expected count. An independent-bird
+alternative assumes per-bird probability $q$ with $P=1-(1-q)^N$, giving
+$q_{\mathrm{ind}}=1-(1-P)^{1/N}$ and expectation $Nq_{\mathrm{ind}}$; this is
+an assumption, not a measurement. We use $q\in\{0.3,0.5,0.7,1.0\}$ and
+$N\in\{3,8,15\}$, with $N=8$ primary. Data02's VR columns are not individual
+counts (in 27 of 139 call rows the number of VR entries exceeds
+\texttt{Npenguins}), so no clean individual $q$ is estimable.
+
+\textbf{Sensitivity design.} Five families are evaluated: weighting (equal,
+Q1-information, entropy); recognition threshold ($F=0.5/0.6/0.7$); correlation
+decay (0/5/10/20\%); group size ($N=3/8/15$); and responding proportion
+($q=0.3/0.5/0.7/1.0$, plus the independent-bird inversion). Recognition decay
+uses $F'(d)=(1-\delta)F(d)$; effectiveness decay uses $E'(d)=(1-\delta)E(d)$.
+These are different questions. The E scaling is operational: rescaling the
+correlations as $r\to0.8r$ and recomputing the Fisher composite lowers F by
+about 21.0--21.5\%, slightly more than 20\%, so the 20\% E scenario is mildly
+optimistic and is flagged in Section~\ref{sec:q4limits}.
+
+\subsection{Results}
+\label{sec:q4results}
+
+\subsubsection{P4.1 The index and its weighting}
+\label{sec:q4p1}
+
+Figure~\ref{fig:q4index} and Table~\ref{tab:q4index} report $F$, $P$, $E$ and
+the F/P envelope at four distances. The point index is 0.595/0.624/0.612 at
+5~m (flat/mod/tv), 0.299/0.478/0.582 at 100~m and 0.120/0.202/0.194 at 200~m.
+The ordering is not fixed: mod is highest near the colony, tv at 50--100~m,
+and mod again at 200~m. tv is almost flat from 5 to 100~m (0.612 to 0.582) and
+then drops to 0.203 at 150~m; because its steepness is not identified, this
+locates a transition region, not a precise turning point.
+
+P falls only 18.2\% (flat 0.695 to 0.569), 15.8\% (mod 0.752 to 0.633) and
+13.0\% (tv 0.797 to 0.694) from 5 to 200~m, whereas F falls 75.3\%, 61.6\% and
+63.6\%. The index therefore inherits its distance dependence almost entirely
+from fidelity; P acts as a multiplier of roughly 0.57--0.80. Q3's weak distance
+effect and Q2's strong degradation thus combine into a radius limited mainly by
+recognition, not by willingness to respond.
+
+Weighting changes magnitudes and, at strict thresholds, rankings
+(Table~\ref{tab:q4weights}). At $E=0.5$, Q1-information moves flat from 39.83
+to 47.09~m (+18.2\%), mod to 100.39~m and tv to 128.91~m; entropy moves flat to
+18.79~m ($-52.8\%$), mod to 66.50~m ($-27.7\%$) and tv to 92.65~m ($-27.7\%$).
+At $F=0.7$ the equal-weight order tv (127.2) $>$ mod (93.6) $>$ flat (48.9)
+becomes, under entropy, mod (62.4) $>$ tv (34.7) $>$ flat (25.2). At $E=0.6$,
+equal weights leave flat unreached, Q1-information reaches all three
+(9.8/49.1/102.3~m), and entropy reaches none ($E(5\,\mathrm{m})=
+0.540/0.591/0.566$). A radius is comparable only within a stated weighting;
+across schemes the honest object is a range.
+
+\begin{figure}[!htbp]
+  \centering
+  \includegraphics[width=0.76\textwidth]{F_index_v2.pdf}
+  \caption{Communication-effectiveness index on the 5--200~m playback support.
+  Top: fidelity $F(d)$ with the $k$-profile/model-form envelope. Bottom:
+  $E(d)=F\times P$ with the joint envelope; the dashed line is $E=0.5$ and the
+  dotted lines at 0.6/0.7 are supplementary E levels, not recognition
+  thresholds. Markers give the $E=0.5$ radius; annotations give the P-only and
+  joint upper bounds. The lower envelope never reaches 0.5.}
+  \label{fig:q4index}
+\end{figure}
+
+\begin{table}[!htbp]
+  \centering
+  \footnotesize
+  \setlength{\tabcolsep}{4pt}
+  \caption{Index on the 5--200~m playback support at selected distances. $F$
+  and $P$ are point estimates; the last column is the joint
+  $F_{\mathrm{low}}P_{\mathrm{low}}$--$F_{\mathrm{high}}P_{\mathrm{high}}$
+  outer envelope, not a joint confidence interval.}
+  \label{tab:q4index}
+  \begin{tabular}{@{}llcccc@{}}
+    \toprule
+    Call & $d$ (m) & $F$ & $P$ & $E$ & $E$ envelope \\
+    \midrule
+    flat & 5   & 0.855 & 0.695 & 0.595 & 0.411--0.738 \\
+    flat & 50  & 0.695 & 0.672 & 0.467 & 0.356--0.593 \\
+    flat & 100 & 0.467 & 0.640 & 0.299 & 0.199--0.417 \\
+    flat & 200 & 0.211 & 0.569 & 0.120 & 0.049--0.192 \\
+    mod  & 5   & 0.829 & 0.752 & 0.624 & 0.423--0.765 \\
+    mod  & 50  & 0.793 & 0.732 & 0.581 & 0.430--0.711 \\
+    mod  & 100 & 0.679 & 0.704 & 0.478 & 0.367--0.691 \\
+    mod  & 200 & 0.318 & 0.633 & 0.202 & 0.084--0.408 \\
+    tv   & 5   & 0.767 & 0.797 & 0.612 & 0.472--0.744 \\
+    tv   & 50  & 0.767 & 0.782 & 0.600 & 0.470--0.687 \\
+    tv   & 100 & 0.767 & 0.758 & 0.582 & 0.402--0.679 \\
+    tv   & 200 & 0.279 & 0.694 & 0.194 & 0.112--0.452 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\begin{table}[!htbp]
+  \centering
+  \footnotesize
+  \setlength{\tabcolsep}{5pt}
+  \caption{Weight sensitivity: $E=0.5$ effectiveness radius and $F=0.7$
+  recognition radius (m). Equal Fisher-$z$ is primary; the other schemes are
+  sensitivities, not alternative conclusions.}
+  \label{tab:q4weights}
+  \begin{tabular}{@{}llccc@{}}
+    \toprule
+    Scheme & Composite & flat & mod & tv \\
+    \midrule
+    Equal (primary) & Fisher-$z$ & 39.83 / 48.9 & 91.98 / 93.6 & 128.06 / 127.2 \\
+    Q1-information  & weighted Fisher-$z$ & 47.09 / 57.2 & 100.39 / 103.3 & 128.91 / 128.2 \\
+    Entropy         & weighted geometric & 18.79 / 25.2 & 66.50 / 62.4 & 92.65 / 34.7 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\subsubsection{P4.2 Effective radii, recognition radii, and responders}
+\label{sec:q4p2}
+
+Figure~\ref{fig:q4radii} and Table~\ref{tab:q4radii} give the radii. The
+$E=0.5$ point estimates are \textbf{39.83, 91.98 and 128.06~m} for flat, mod
+and tv. The P-only upper bounds are 66.5/125.0/130.5~m and the joint F/P upper
+bounds are \textbf{73.6/140.1/175.2~m}. The joint lower envelope is
+0.411/0.423/0.472 at 5~m and never reaches 0.5, so the lower bound is not
+identified. The old audit values 66.4/123.9/174.0~m are reproduced exactly as a
+seven-node PCHIP artifact of the old grid; the continuous P-only solve gives
+66.5/125.0/130.5~m, and the tv difference (174.0 versus 130.5) comes from the
+old 128-to-256~m gap while F falls sharply just after 131~m. Both decompositions
+are in the CSV.
+
+The F recognition radii at 0.5/0.6/0.7 are flat 92.5/70.9/48.9~m, mod
+144.6/121.0/93.6~m and tv 131.8/129.9/127.2~m; all nine are finite. The
+$k$-profile plus model-form ranges are tabulated; tv's $F=0.5$ range
+(128.1--204.1~m) is the widest. The effectiveness radius is much shorter than
+the recognition radius for flat (39.83 versus 92.5~m), because P is about 0.68
+and F has already fallen to about 0.74 by 40~m. For tv the two nearly coincide
+(128.06 versus 131.8~m) because P is about 0.74 and F drops steeply after
+131~m. The two families answer different questions and must not be substituted
+for one another.
+
+At each $d^\ast$, $P=0.678/0.709/0.742$. With $N=8$, the all-or-none upper
+bound $NP$ is \textbf{5.42/5.67/5.94}; the $q=0.3$ scenario is
+\textbf{1.63/1.70/1.78}; and the independent-bird inversion gives
+$q_{\mathrm{ind}}=0.132/0.143/0.156$ and expectations
+\textbf{1.06/1.14/1.25} (Table~\ref{tab:q4resp}). Across the $N\times q$ grid
+the expectation ranges from 0.61/0.64/0.67 ($N=3$, $q=0.3$) to
+10.16/10.64/11.13 ($N=15$, $q=1$). Assumptions about $q$ and $N$ matter far
+more than the change of P over the relevant distance range.
+
+\begin{figure}[!htbp]
+  \centering
+  \includegraphics[width=0.76\textwidth]{F_radius_v2.pdf}
+  \caption{(a) $E=0.5$ effectiveness radius with the P-only upper bound
+  (dashed) and the joint F/P upper envelope (dotted); the open square is the
+  old equal-weight radius. The lower bound is not identified because the lower
+  envelope never reaches 0.5. (b) $F=0.5/0.6/0.7$ recognition radii with the
+  same-estimator 95\% CI (pale) and the $k$-profile plus model-form range
+  (medium); F uses the 4--256~m acoustic support.}
+  \label{fig:q4radii}
+\end{figure}
+
+\begin{table}[!htbp]
+  \centering
+  \footnotesize
+  \setlength{\tabcolsep}{4pt}
+  \caption{Effectiveness radius at $E=0.5$ with P-only and joint F/P upper
+  bounds, and recognition radii at $F=0.5/0.6/0.7$ with $k$-profile plus
+  model-form ranges (m). The lower E envelope never reaches 0.5.}
+  \label{tab:q4radii}
+  \begin{tabular}{@{}lcccc@{}}
+    \toprule
+    Call & $E=0.5$ point (P-up; F/P-up) & $F=0.5$ & $F=0.6$ & $F=0.7$ \\
+    \midrule
+    flat & 39.83 (66.5; 73.6) & 92.5 (84.7--106.8) & 70.9 (67.3--79.5) & 48.9 (47.4--54.8) \\
+    mod  & 91.98 (125.0; 140.1) & 144.6 (128.0--180.1) & 121.0 (120.3--130.8) & 93.6 (77.1--127.8) \\
+    tv   & 128.06 (130.5; 175.2) & 131.8 (128.1--204.1) & 129.9 (124.7--164.3) & 127.2 (67.4--127.9) \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\begin{table}[!htbp]
+  \centering
+  \footnotesize
+  \setlength{\tabcolsep}{4pt}
+  \caption{Responders at the effectiveness radius $d^\ast$ with $N=8$. $NP$ is
+  an all-or-none upper bound, not an expected count; $q$ is a scenario, not an
+  estimated proportion; the last two columns are the independent-bird
+  inversion.}
+  \label{tab:q4resp}
+  \begin{tabular}{@{}lcccccc@{}}
+    \toprule
+    Call & $d^\ast$ (m) & $P(d^\ast)$ & $NP$ & $NqP$ ($q=0.3$) & $q_{\mathrm{ind}}$ & $Nq_{\mathrm{ind}}$ \\
+    \midrule
+    flat & 39.83 & 0.678 & 5.42 & 1.63 & 0.132 & 1.06 \\
+    mod  & 91.98 & 0.709 & 5.67 & 1.70 & 0.143 & 1.14 \\
+    tv   & 128.06 & 0.742 & 5.94 & 1.78 & 0.156 & 1.25 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\subsubsection{P4.3 Sensitivity to the responding proportion}
+\label{sec:q4p3}
+
+The central point of P4.3 is that $q$ is not identified by Data02. $R=NqP$ is
+linear in $q$ and $N$, so a single responder number can be moved by an order of
+magnitude by either. At $d^\ast$ with $N=8$, lowering $q$ from 1.0 to 0.3
+reduces the count from 5.42/5.67/5.94 to 1.63/1.70/1.78 (about 30\%); raising
+$N$ from 8 to 15 at $q=1$ raises it to 10.16/10.64/11.13 (about 1.87 times).
+The independent-bird inversion is lower still (1.06/1.14/1.25), because
+$P\approx0.7$ implies a per-bird probability of only 0.13--0.16 when eight
+birds respond independently. Near $d^\ast$, P changes slowly (13--18\% over the
+entire support), so the uncertainty in the responder count is dominated by the
+$q$ and $N$ assumptions, not by distance.
+
+We therefore report the all-or-none upper bound first and label it as an upper
+bound, then give $q=0.3$ and the independent-bird inversion as lower-side
+scenarios. The 27/139 discrepancy between VR entries and \texttt{Npenguins} is
+why no individual $q$ can be estimated. A count such as 5.42 is compatible
+with the data only as an upper bound; it is not the expected number of
+responding individuals.
+
+\subsubsection{P4.4 Threshold and correlation-decay scenarios}
+\label{sec:q4p4}
+
+\textbf{Recognition thresholds.} Applying $F=0.5/0.6/0.7$ gives finite radii
+for all call types (Table~\ref{tab:q4radii}). Under 20\% correlation decay,
+$F'=0.8F$, the $F=0.5$ radii are flat 65.5, mod 114.8 and tv 129.3~m; the
+$F=0.6$ radii are 36.8/74.8/123.8~m; and $F=0.7$ is not crossed by any point
+curve. At 10\% decay, $F=0.7$ is still finite for flat (29.5~m) and mod
+(60.5~m), while tv's point curve is not crossed (alternative model-form curves
+cross only at 6.4--23.7~m, a near-colony artifact that does not create a point
+radius). At 5\% decay the radii are 86.7/138.5/131.3~m for $F=0.5$ and
+64.1/113.1/129.2~m for $F=0.6$. The correct equivalent of 20\% decay is an F threshold of
+$0.5/0.8=0.625$, not 0.7; rescaling the correlations before recomputation
+gives about 0.63. The old ``20\% equals $0.5\to0.7$'' claim mixed an F threshold
+with an E quantity and is withdrawn.
+
+\textbf{Effectiveness under decay.} Scaling $E'=0.8E$ and solving $E'=0.5$
+leaves all three point radii uncrossed on 5--200~m; $E(5\,\mathrm{m})$ is
+0.4759/0.4989/0.4894, and the mod margin is only \textbf{0.00107}. This is a
+point-estimate statement, not an uncertainty-robust one. With P at its upper
+95\% limit the radii are 36.5/82.1/126.8~m, and with the joint F/P upper
+envelope they are 42.4/127.8/127.9~m. Under 20\% decay the point index lies
+below 0.5 everywhere on the support, with mod missing by one part in a
+thousand, while the upper envelopes retain radii of tens to more than a hundred
+metres. It is not true that all communication fails. At 5\% and 10\% decay the
+point radii are 31.21/80.99/126.81~m and 20.86/66.37/124.26~m; the 10\%
+shrinkage is 47.6\% for flat, 27.8\% for mod and 3.0\% for tv.
+
+\textbf{Threshold reachability.} In the primary scheme $E=0.6$ is unreachable
+for flat (maximum 0.595 on 5--200~m) and $E=0.7$ is unreachable for all three
+(maxima 0.595/0.624/0.612). These are properties of a product index with $P<1$,
+not evidence of recognition failure. A regulation written in recognition terms
+should use the F-threshold radii, not $E=0.6/0.7$ (recommendation CON7).
+
+\textbf{Response probability.} In both decay scenarios P is held at its Q3 v2
+point curve: the scenario is a fidelity reduction, not a reduction in
+willingness to respond. The within-scenario change in P is therefore zero by
+construction, an assumption rather than an estimate. For reference, P declines
+by only 18.2\%/15.8\%/13.0\% from 5 to 200~m and equals 0.678/0.709/0.742 at
+$d^\ast$; the radius shrinkage is driven by F/E scaling. A scenario in which
+noise also changes responsiveness would require new behavioural data. The decay
+trajectories are shown in supporting Figs.~S1 and S2
+(\texttt{F\_scen\_v2.pdf}, \texttt{F\_scen\_e\_v2.pdf}).
+
+\subsubsection{P4.5 Experimental improvements}
+\label{sec:q4p5}
+
+Table~\ref{tab:q4exp} lists seven improvements, each with a quantitative basis,
+an applicability condition and a limitation. The design is strong on the
+call-versus-control contrast but thin at long distance, at the level of
+individual response, and in the observation window. At 150~m there are eight
+call trials with six any-responses (6/8) but only one heads-up event (1/8);
+this is sparse sampling, not a communication boundary. At 200~m there are five
+call trials with five any-responses and one heads-up event. The pooled distance
+odds ratio is 0.997 per metre (95\% CI 0.989--1.005, $p=0.459$): the data are
+compatible with a shallow decline and with no decline, and only added
+replication can separate them.
+
+\begin{table}[!htbp]
+  \centering
+  \scriptsize
+  \setlength{\tabcolsep}{3pt}
+  \renewcommand{\arraystretch}{1.03}
+  \caption{Seven experimental improvements (EXP1--EXP7), with quantitative
+  basis, applicability conditions and limitations. Counts are from Data02;
+  model quantities are from the Q3/Q4 tables in the Chinese report,
+  Appendix A.}
+  \label{tab:q4exp}
+  \begin{tabular}{@{}p{0.55cm}p{3.2cm}p{5.55cm}p{4.8cm}@{}}
+    \toprule
+    ID & Improvement & Quantitative basis & Conditions and limitations \\
+    \midrule
+    EXP1 & Replicate at 150--200~m; report raw any-response and heads-up rates & 150~m: 8 call trials, any 6/8, heads-up 1/8; 200~m: 5 trials, 5/5, 1/5; distance OR 0.997/m (0.989--1.005, $p=0.459$) & Inside 5--200~m, balanced, paired; 6/8 is not evidence of no decline; 200~m $n=5$; observational. \\
+    EXP2 & Log the observation window and non-responder censoring time & No window field; heads-up latency for 55/139 call trials; 84 non-responders have no event time; 150~m latency 1/8 & Same YesNo rule; needs a long window and true censoring, neither identifiable now. \\
+    EXP3 & Balance stimuli; stratify by context and group size & 48/33/58 call trials vs 44/40/24 reference; 28 tracks 11/7/10; context any-response 19/36, 35/65, 36/38; $N$ median 8, OR 0.942/bird (0.903--0.983) & Three contexts, record $N$; track/date confounding remains; context is not randomised. \\
+    EXP4 & Match call and control distances within pairs & Distance differs in 90/139 pairs (median 20~m, max 150~m; 49 exact); heads-up RD $+0.204$ matched vs $+0.356$ mismatched; distance OR 0.762/10~m (0.568--1.022) & Same distance definition; randomise the gap if it is to be estimated; the matched subset is selected. \\
+    EXP5 & Record playback-track identity; model track clustering & 28 tracks (1--10 trials, median 5; 11/7/10); track response 0--100\% (median 63.3\%); design effect 1.13 (0.70--2.09) & Track ID in every trial; cluster-robust inference; 28 tracks give an imprecise variance and track is confounded with type. \\
+    EXP6 & Pre-register combination and latency analyses & 8 combinations; five 0/139 control (upper 2.62\%); C011 $n=5$ ($p=0.0625$, $q=0.100$); 8 latency zeros/55; tv 50~m 2.379 to 3.220~s & Pre-register family and zero rule; exact McNemar; silent controls cannot create control-arm approach events. \\
+    EXP7 & Vary and report group size instead of fixing $N=8$ & $N$ median 8 (3/15, 1--40); OR 0.942/bird (0.903--0.983); predictions fix $N=8$; at $d^\ast$ 1.63--1.78 ($q=0.3$) to 5.42--5.94 & Block or randomise on $N$; $N$ is observed, not assigned; no extrapolation beyond 1--40. \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\subsubsection{P4.6 Conservation recommendations}
+\label{sec:q4p6}
+
+Table~\ref{tab:q4con} lists seven measures, framed as precautionary screening
+rules, not measured causal effects. The two quantitative anchors are the radii
+and the 20\% stress scenario. For effective communication, use the $E=0.5$
+radii (39.83/91.98/128.06~m) with the joint upper envelope (73.6/140.1/175.2~m)
+as a precautionary buffer. For signal recognition, use the $F=0.5$ radii
+(92.5/144.6/131.8~m) and say so explicitly; the flat effectiveness radius is
+only 43\% of its recognition radius, so the two cannot be interchanged.
+
+Noise and vessel measures must be presented as a scenario, not a dose-response.
+The data contain no noise, vessel or sea-state measurement. The defensible
+statement is conditional: if noise acts by reducing cross-representation
+correlation, the entropy weighting and the 20\% decay case bracket a plausible
+range, and the point all-below-0.5 result must be reported with the upper-bound
+radii (36.5/82.1/126.8~m P-only; 42.4/127.8/127.9~m joint). The 0/139 control
+approach is a sample zero, not a structural impossibility; its exact 95\% upper
+bound is 2.62\%, so it cannot support a claim that calls never attract birds or
+that playback is a safe deterrent.
+
+\begin{table}[!htbp]
+  \centering
+  \scriptsize
+  \setlength{\tabcolsep}{3pt}
+  \renewcommand{\arraystretch}{1.03}
+  \caption{Seven conservation recommendations (CON1--CON7), with quantitative
+  basis, applicability conditions and limitations. Radii are model-based
+  indices, not measured habitat boundaries.}
+  \label{tab:q4con}
+  \begin{tabular}{@{}p{0.55cm}p{3.2cm}p{5.55cm}p{4.8cm}@{}}
+    \toprule
+    ID & Measure & Quantitative basis & Conditions and limitations \\
+    \midrule
+    CON1 & Use the effectiveness or recognition radius to screen foraging-habitat protection & $E=0.5$: 39.83/91.98/128.06~m; joint upper 73.6/140.1/175.2~m; lower envelope never reaches 0.5; $F=0.5$: 92.5/144.6/131.8~m & Equal Fisher-$z$, $N=8$, 5--200~m; same population/season/context; radii are indices, not habitat boundaries or fitness thresholds. \\
+    CON2 & Treat vessel-speed/routing and noise limits as a precautionary scenario & Entropy $E=0.5$: 18.8/66.5/92.7~m vs equal 39.8/92.0/128.1~m (cuts 52.8/27.7/27.7\%); 20\% decay $E(5)$=0.4759/0.4989/0.4894, mod margin 0.00107; upper 36.5/82.1/126.8 and 42.4/127.8/127.9~m & Only if noise acts through reduced correlation; 20\% is a stress test; no noise/vessel measurement; the point result is not robust to P uncertainty. \\
+    CON3 & Do not use playback as an approach-based deterrent & 23/139 call vs 0/139 control (RD $+16.5$~pp; exact $p=2.38\times10^{-7}$); 0/139 upper 2.62\%; flat 4, mod 8, tv 11; within-call $p=0.194$ & 5--200~m with silent controls; a deterrent claim needs an avoidance experiment with an active control; approach is a coarse flag. \\
+    CON4 & Use paired playback for monitoring, not as a disturbance assay & Any response 90/139 (64.7\%) vs 18/139 (12.9\%); RD $+51.8$~pp [43.2, 60.4]; exact $p=7.75\times10^{-20}$; P falls 18.2/15.8/13.0\% & Same distance where possible, same contexts/types, record $N$; the contrast is playback versus silence, not disturbance sensitivity; 90/139 distance mismatches. \\
+    CON5 & Restrict inference to the observed scope & June 2022, 12 dates; 3 contexts; 13 distances 5--200~m; $N$ 1--40 (median 8, 3/15); any-response 52.8/53.8/94.7\% by context & Apply only where season, habitat and social context match; no breeding/non-breeding or nearshore/pelagic contrast. \\
+    CON6 & Report the observational, model-dependent range & Weight span $E=0.5$ 18.8--128.9~m (flat 18.8--47.1, mod 66.5--100.4, tv 92.7--128.9); lower envelope not identified; responders 5.42/5.67/5.94 vs 1.63/1.70/1.78 vs 1.06/1.14/1.25 & Every use; pair each headline with weighting, threshold and $N$; ranges are not confidence intervals; $q$ is a scenario. \\
+    CON7 & Do not use $E=0.6/0.7$ as recognition thresholds & $E=0.6$ flat unreached (max 0.595), mod/tv 34.1/49.7~m; $E=0.7$ none (maxima 0.595/0.624/0.612); $F=0.6/0.7$: flat 70.9/48.9, mod 121.0/93.6, tv 129.9/127.2~m & Only when the target is recognition; F is a similarity score, not a probability; F radii use 4--256~m and have wide model-form ranges; thresholds are conventions. \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\subsection{Discussion}
+\label{sec:q4discussion}
+
+The index separates two failure modes that are often conflated. Q3 found only a
+weak distance effect on whether a group responds (odds ratio 0.997 per metre,
+$p=0.459$), while Q2 found strong fidelity degradation. In the product the
+second dominates: P is a nearly constant multiplier and F sets the effective
+radius. This explains why the flat effectiveness radius (39.83~m) is much
+shorter than its recognition radius (92.5~m), while the tv radii nearly
+coincide.
+
+For management, the defensible object is a screening range, not a line. The
+point radius is the centre, the joint upper envelope the precautionary buffer,
+and the weight span (18.8--128.9~m) the model uncertainty. The radii are not
+measured habitat-use boundaries, and the analysis contains no noise or vessel
+measurement; a buffer in metres should be tied to a stated weighting, threshold
+and group-size assumption. Foraging-habitat protection can use the flat-based
+radius where flat calls dominate the communication window and the tv-based
+radius where two-voice calls dominate, but neither is a causal fitness
+threshold.
+
+The Q1--Q4 chain is explicit: Q1 defines the call types, Q2 turns structure into
+fidelity, Q3 turns playback into response probability, and Q4 multiplies the
+two. What is missing is equally clear: no experiment manipulates noise, counts
+individual responders, or extends beyond 200~m, so the decay scenarios, $q$,
+and the index support remain bounded by design.
+
+\subsection{Limitations}
+\label{sec:q4limits}
+
+\begin{enumerate}
+  \item $E$ is an index, not a probability. It is bounded in $[0,1]$ but is not
+  the probability of any event; $E=0.5$ is a product criterion, not a success
+  rate.
+  \item The lower bound is not identified. $E_{\mathrm{low}}(5\,\mathrm{m})$ is
+  0.411/0.423/0.472 and never reaches 0.5; the lower radius is undefined, not
+  zero.
+  \item The weighting matters. Equal Fisher-$z$ gives 39.83/91.98/128.06~m at
+  $E=0.5$, entropy gives 18.79/66.50/92.65~m (flat cut 52.8\%), and the $F=0.7$
+  ranking flips. Every radius needs its weighting label.
+  \item tv's steepness is a ridge. $k$ touches the grid ceiling (50; the curve
+  clips at 7.389), so tv's transition is a region; its $F=0.5$ range is
+  128.1--204.1~m.
+  \item The 0/139 control approach is a sample zero. Its exact 95\% upper bound
+  is 2.62\%; it is not structural impossibility and does not establish a
+  deterrent effect.
+  \item Behavioural support is 5--200~m. E, P and all E radii are undefined
+  outside it; 4~m and 256~m have no response prediction. F-only recognition
+  radii use the 4--256~m acoustic support.
+  \item The analysis is observational and the scenarios are hypothetical. No
+  noise, vessel or sea-state measurement enters the data; 20\% decay is a
+  stress test. $E'=(1-\delta)E$ is slightly optimistic relative to rescaling
+  correlations ($r\to0.8r$ lowers F by 21.0--21.5\%).
+  \item The envelopes are not joint confidence regions. F mixes a profile
+  likelihood range with a model-selection range; P is a 200-replicate bootstrap
+  interval; the envelope claims no joint coverage. Some P intervals are
+  non-monotone, and the largest crossing is used.
+  \item The responder count is assumption-driven: P is group-level at $N=8$,
+  $NP$ is an all-or-none upper bound, $q$ is a scenario, and the
+  independent-bird inversion is an assumption. VR columns are not individual
+  counts (27/139 call rows exceed \texttt{Npenguins}).
+  \item The mod 20\% result is marginal. $E(5\,\mathrm{m})=0.4989$ is 0.00107
+  below 0.5; small perturbations can flip the crossing, so the upper-bound radii
+  must be reported with it.
+\end{enumerate}
+
+\subsection{Conclusion}
+\label{sec:q4conclusion}
+
+\begin{enumerate}
+  \item The effectiveness index is $E=F\times P$: a call is effective only if
+  it is both recognisable and acted upon. Equal Fisher-$z$ is primary;
+  Q1-information and entropy are sensitivities.
+  \item The $E=0.5$ effectiveness radii are 39.83~m (flat), 91.98~m (mod) and
+  128.06~m (tv); the joint F/P upper bounds are 73.6/140.1/175.2~m. The lower
+  envelope never reaches 0.5, so the lower bound is not identified.
+  \item The $F=0.5/0.6/0.7$ recognition radii are 92.5/70.9/48.9~m (flat),
+  144.6/121.0/93.6~m (mod) and 131.8/129.9/127.2~m (tv). They are similarity
+  criteria, not effectiveness thresholds.
+  \item At $d^\ast$ with $N=8$, responders are 5.42/5.67/5.94 as an all-or-none
+  upper bound, 1.63/1.70/1.78 at $q=0.3$, and 1.06/1.14/1.25 under the
+  independent-bird inversion; $q$ and $N$ dominate the uncertainty.
+  \item Under 20\% correlation decay all point E values fall below 0.5 (mod by
+  0.00107), but the upper envelopes retain radii of 36.5--127.9~m. $E=0.6/0.7$
+  are largely unreachable and are not recognition thresholds; 20\% decay equals
+  an F threshold of 0.625, not 0.7.
+  \item Seven experimental and seven conservation recommendations follow, each
+  with conditions and limitations. They are precautionary screening rules, not
+  causal dose-response functions.
+\end{enumerate}

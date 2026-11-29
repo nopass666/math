@@ -115,11 +115,10 @@ product $E(d)=F(d)P(d)$ is the Q4 index. We rebuild both curves on the seven
 distances from 4 to 256 m and obtain a PCHIP reconstruction of the $E=0.5$
 radius; this reconstruction matches \texttt{q4\_index.csv} and the earlier
 \texttt{q4\_radius.csv} cell by cell (maximum absolute difference
-$4.9\times10^{-5}$). The R6 radii reported here are the Q4 v2 point estimates
-from an equal-weight Fisher-$z$ composite solved continuously on 5--200 m;
-Q4 v2 supplies a joint upper envelope and an unidentified lower bound, not
-confidence intervals. Q2 and Q3 use the official labels, not Q1 outputs; the
-crosswalk supplies candidate variables and explicit tests.
+$4.9\times10^{-5}$). R6 radii are Q4 v2 equal-weight Fisher-$z$ point
+estimates on 5--200 m; Q4 v2 reports an envelope, not a confidence interval.
+Q2 and Q3 use the official labels, not Q1 outputs; the crosswalk supplies
+candidate variables and explicit tests.
 
 \subsection{Results}
 
@@ -149,7 +148,7 @@ pulse rate in flat calls (0/44); both are shown as ``--'' and are never
 imputed.}
 \label{tab:q1desc}
 \footnotesize
-\setlength{\tabcolsep}{3.6pt}
+\setlength{\tabcolsep}{2.2pt}
 \begin{tabular}{@{}lccc@{}}
 \toprule
 Measure & flat ($n=44$) & modulated ($n=40$) & two-voice ($n=24$) \\
@@ -305,7 +304,7 @@ leave-one-out cross-validation. The balanced 33.33\% is a labelled reference
 only; the permutation null preserves the 44/40/24 class sizes.}
 \label{tab:q1clf}
 \footnotesize
-\setlength{\tabcolsep}{4pt}
+\setlength{\tabcolsep}{3.5pt}
 \begin{tabular}{@{}l c c p{5.4cm}@{}}
 \toprule
 Approach & Correct/total & Accuracy & Reference and test \\
@@ -395,28 +394,23 @@ estimate matches its own beat to within 0.3 Hz.
 
 \subsubsection{R6: Information function and transmission robustness}
 
-At 4--8 m flat has the highest fidelity (0.858 and 0.847 versus 0.830 and
-0.828 for modulated); from 16 m modulated leads (0.824 versus 0.823), and at
-64 m the order is modulated 0.772, two-voice 0.767, flat 0.632. By 128 m
-two-voice still has $F=0.676$, modulated 0.571 and flat 0.358. Response probability is highest for two-voice at every
-distance (0.776 versus 0.725 and 0.664 at 64 m) and decays most slowly. The
-product $E$ is ordered two-voice $>$ modulated $>$ flat from 32 m onward:
-0.595, 0.560 and 0.419 at 64 m; 0.502, 0.392 and 0.222 at 128 m. The $E=0.5$
-radii are the Q4 v2 equal-weight Fisher-$z$ point estimates: 39.83 m (flat),
-91.98 m (modulated) and 128.06 m (two-voice) (Table~\ref{tab:q1cross},
-Fig.~\ref{fig:cross}).
+At 4--8 m flat has the highest fidelity (0.858/0.847 versus 0.830/0.828 for
+modulated); modulated leads from 16 m, and at 64 m the order is 0.772, 0.767
+and 0.632. At 128 m two-voice retains $F=0.676$, modulated 0.571, flat 0.358.
+Response probability is highest and decays most slowly for two-voice (0.776
+versus 0.725 and 0.664 at 64 m). The product $E$ is ordered two-voice $>$
+modulated $>$ flat from 32 m onward: 0.595/0.560/0.419 at 64 m and
+0.502/0.392/0.222 at 128 m. The $E=0.5$ radii are the Q4 v2 equal-weight
+Fisher-$z$ point estimates 39.83, 91.98 and 128.06 m
+(Table~\ref{tab:q1cross}, Fig.~\ref{fig:cross}).
 
 \begin{table}[!htbp]
 \centering
-\caption{Fidelity $F(d)$, playback response probability $P(d)$ and effectiveness
-$E(d)=F(d)P(d)$ at three distances, with the $E=0.5$ radius. F, P and E cells
-were rebuilt from the Q2 logistic and Q3 response table and validated against
-\texttt{q4\_index.csv} (maximum absolute difference $4.8978\times10^{-5}$ for
-$F$ cells and $4.9913\times10^{-5}$ for $E$ cells). Radii are Q4 v2
-equal-weight Fisher-$z$ point estimates solved continuously on 5--200 m; the
-Q1 PCHIP reconstruction on the 4--256 m grid gives 39.70, 89.12 and 128.84 m.
-Q4 v2's F/P upper envelope is 73.6/140.1/175.2 m and its lower envelope never
-reaches 0.5, so the range is an envelope, not a confidence interval.}
+\caption{Fidelity, response probability and effectiveness at three distances.
+F/P/E cells match \texttt{q4\_index.csv} ($\le4.99\times10^{-5}$). Radii are
+Q4 v2 equal-weight Fisher-$z$ point estimates on 5--200 m; the Q1 PCHIP
+reconstruction gives 39.70/89.12/128.84 m. Q4 v2 gives an F/P upper envelope
+(73.6/140.1/175.2 m) and no identified lower bound, not a confidence interval.}
 \label{tab:q1cross}
 \scriptsize
 \setlength{\tabcolsep}{2.8pt}
@@ -433,7 +427,7 @@ two-voice & 0.7672 & 0.6759 & 0.2792 & 0.7760 & 0.7420 & 0.6531 & 0.5954 & 0.501
 
 \begin{figure}[!htbp]
 \centering
-\includegraphics[width=0.82\textwidth]{F_crosswalk.pdf}
+\includegraphics[width=0.72\textwidth]{F_crosswalk.pdf}
 \caption{Quantitative crosswalk from call type to transmission. (a) Fidelity
 $F(d)$; (b) playback response probability $P(d)$ for \texttt{context = "all"};
 (c) effectiveness $E(d)=F(d)P(d)$ with the $E=0.5$ threshold. Curves were
@@ -443,41 +437,35 @@ $E=0.5$ radii quoted in the text are Q4 v2 point estimates.}
 \end{figure}
 
 The ranking contains an instructive reversal, but it is a point-estimate
-tendency rather than a resolved ordering. On Q2 v2's fidelity threshold
-$F=0.5$, the point estimates are modulated (144.65 m; same-estimator 95\% CI
-140.39--149.17) $>$ two-voice (131.77 m; 131.68--131.86) $>$ flat (92.46 m;
-90.52--94.50). On Q4 v2's effectiveness radius $E=0.5$, they are two-voice
-(128.06 m) $>$ modulated (91.98 m) $>$ flat (39.83 m). The geometry explains
-the reversal: $E=0.5$ requires $F=0.5/P\approx0.67$--$0.74$, on the shoulder
-of the fidelity curve, so multiplying by $P$ moves modulated's contour inward
-by about 53 m while two-voice's plateau-then-cliff curve moves by only about
-4 m. The $E$ curves cross at 27.76 m.
+tendency rather than a resolved ordering. On Q2 v2's $F=0.5$, the point
+estimates are modulated 144.65 m (same-estimator 95\% CI 140.39--149.17) $>$
+two-voice 131.77 m (131.68--131.86) $>$ flat 92.46 m (90.52--94.50); on Q4
+v2's $E=0.5$ they are two-voice 128.06 m $>$ modulated 91.98 m $>$ flat
+39.83 m. The geometry explains the reversal: $E=0.5$ requires
+$F=0.5/P\approx0.67$--$0.74$ on the shoulder of the fidelity curve, so
+multiplying by $P$ moves modulated's contour inward by about 53 m but
+two-voice's plateau-then-cliff curve by only about 4 m. The $E$ curves cross
+at 27.76 m.
 
 This ordering must be read with the corrected Q2 v2 uncertainty. The narrow
 two-voice interval is the sampling uncertainty of the mean curve; the
-steepness is not identified, with a $k$-profile range of 128.06--204.09 m and
-a model-form range of 131.76--173.05 m (modulated: 128.04--180.08 and
-144.65--158.34; flat: 84.68--106.81 and 89.41--92.45). These ranges are
-sensitivity profiles, not confidence intervals. The old replicate
-bootstrap---median two-voice minus modulated $+26.42$ m,
-$P(\text{tv}>\text{mod})=0.735$, an interval crossing zero, and a 256 m
-right-censored upper endpoint---is superseded: no observed 256 m fidelity
-exceeds 0.5 (two-voice $n=210$, mean 0.279, maximum 0.419), and the 63 refits
-previously called censored all lack a 256 m observation. The Q2 point ordering
-mod $>$ tv is therefore a tendency, not an established result; it is neither
-confirmed by the narrow same-estimator intervals nor overturned by the
-withdrawn censoring argument. The Q4 point ordering tv $>$ mod $>$ flat is
-likewise weight- and model-form-dependent: equal weights give
-39.83/91.98/128.06 m, Q1-information weights 47.09/100.39/128.91 m, and
-entropy weights 18.79/66.50/92.65 m (entropy cuts flat by 53\% and two-voice
-by 28\%). The Q4 v2 joint F/P upper envelope is 73.63/140.07/175.23 m and the
-lower envelope never reaches 0.5, so the range is an envelope, not a
-confidence interval. Under a 20\% correlation decay all three point radii fall
-below 0.5 (modulated misses by 0.00107), the P-upper radii are
-36.50/82.08/126.77 m and the joint upper radii are 42.41/127.80/127.92 m, so
-``all not crossed'' is not uncertainty-robust. We describe the reversal as
-suggestive. Q2 and Q3 use official labels, and the crosswalk supplies
-candidate variables and tests.
+steepness is not identified ($k$-profile 128.06--204.09 m; model-form
+131.76--173.05 m; modulated 128.04--180.08 and 144.65--158.34; flat
+84.68--106.81 and 89.41--92.45). These are sensitivity profiles, not
+confidence intervals. The old replicate bootstrap (median $+26.42$ m,
+$P(\text{tv}>\text{mod})=0.735$, zero-crossing interval, 256 m censoring) is
+superseded: no observed 256 m fidelity exceeds 0.5 (two-voice $n=210$, mean
+0.279, maximum 0.419), and the 63 refits previously called censored all lack a
+256 m observation. The mod $>$ tv point ordering is therefore a tendency, not
+established. The Q4 ordering is weight-dependent: equal 39.83/91.98/128.06 m,
+Q1-information 47.09/100.39/128.91 m, entropy 18.79/66.50/92.65 m (flat
+$-53\%$, two-voice $-28\%$). Its F/P upper envelope is 73.63/140.07/175.23 m
+and the lower envelope never reaches 0.5, so it is an envelope, not a CI.
+Under 20\% correlation decay all point radii fall below 0.5 (modulated misses
+by 0.00107), with P-upper radii 36.50/82.08/126.77 m and joint upper radii
+42.41/127.80/127.92 m, so ``all not crossed'' is not uncertainty-robust. The
+reversal is suggestive. Q2 and Q3 use official labels, and the crosswalk
+supplies candidate variables and tests.
 
 Playback data provide a functional counterpart. Raw counts show approach rates
 of 0/139 for the control, 4/48 = 8.33\% for flat, 8/33 = 24.24\% for modulated
@@ -492,60 +480,45 @@ contact is shared and recruitment is carried mainly by modulated and two-voice
 
 \subsubsection{R7: Key acoustic measures for downstream models}
 
-The hand-off has three tiers. The first is the two structural flags, \hasF{}
-and \hasP: they carry almost all of the class signal (S1 to S2 gains 41.7
-points), cost little to compute, and do not depend on numeric precision. The
-second is $F_{01}$ and duration: $F_{01}$ survives FDR control and has the
-highest mutual information among continuous variables (0.1328 nats), while
-duration has the largest standardised coefficient among continuous measures
-(0.3718). The third is
-$F_{\mathrm{peak}}$ and numeric pulse rate: $F_{\mathrm{peak}}$ should be used
-as a mixture-proportion or spectral-quality descriptor, not as evidence of a
-location shift, and pulse rate only within modulated and two-voice calls,
-where it does not differ significantly ($p=0.2785$). Numeric $F_{02}$ is
-analysed only within two-voice calls and is never imputed. This tiering
-corrects an earlier claim that pulse rate was a key measure entering Q2's
-degradation models: Q2's code and documentation show that it uses the official
-labels and none of the Q1 outputs. The list is therefore offered as candidate
-variables with explicit tests.
+The hand-off has three tiers: \hasF{} and \hasP{} carry almost all of the
+class signal (S1 to S2 gains 41.7 points), are cheap, and do not depend on
+numeric precision; $F_{01}$ (highest continuous mutual information, 0.1328
+nats, FDR $p=0.0310$) and duration (largest standardised coefficient, 0.3718)
+are secondary covariates; $F_{\mathrm{peak}}$ and numeric pulse rate are used
+as a mixture descriptor and within modulated/two-voice only ($p=0.2785$), with
+numeric $F_{02}$ never imputed. This tiering corrects an earlier claim that
+pulse rate was a key measure entering Q2's degradation models: Q2's code and
+documentation show that it uses the official labels and none of the Q1
+outputs. The list is therefore offered as candidate variables with explicit
+tests.
 
 \subsection{Discussion}
 
-All three types satisfy the definition of a contact call: they maintain group
+All three types satisfy the contact-call definition: they maintain group
 cohesion at sea and elicit vocal responses \cite{kondo2009,marler2004}, and the
 source study concludes that all sea-surface calls are contact calls, with
-recruitment carried only by modulated and two-voice \cite{thiebault2026}. Our playback counts point the
-same way. Structurally, flat lacks both amplitude modulation and a second
-fundamental; modulated adds periodic amplitude and frequency modulation;
-two-voice adds two close fundamentals whose beat could provide a
-low-frequency, slowly varying envelope cue. Fast modulation and beats are
-plausible localisation cues in noise \cite{aubin2002}, which would explain why
-recruitment is associated with the two complex types.
+recruitment carried only by modulated and two-voice \cite{thiebault2026}. Our
+playback counts agree. Structurally, flat lacks amplitude modulation and a
+second fundamental; modulated adds periodic modulation; two-voice adds two
+close fundamentals whose beat could provide a low-frequency, slowly varying
+envelope cue \cite{aubin2002}, which would explain why recruitment involves
+the two complex types.
 
-Two cautions are essential. Structural analogy is not functional equivalence:
-the source study notes that flat resembles colony contact calls and that
-modulated and two-voice resemble agonistic calls, but this is an analogy of
-acoustic structure, not of function, and the same study concludes that all
-three are contact calls. We therefore do not describe modulated or two-voice
-as agonistic. The beat interpretation of two-voice is also a hypothesis. Aubin
-et al.~\cite{aubin2000} described two-voice beats carrying identity information
-and resisting degradation in Emperor and King penguins, but that study is not
-on African penguins, and its abstract notes that two-voice structure is not
-obvious in 14 nesting penguin species; the African penguin is a nesting
-species, so the mechanism cannot be assumed. The African-penguin evidence is
-our rank association and absolute agreement in 20 calls, with a slope interval
-that includes zero.
+Structural analogy is not function: the source study's resemblance of flat to
+colony contact calls and modulated/two-voice to agonistic calls is structural,
+and the same study concludes that all three are contact calls; we do not call
+modulated or two-voice agonistic. The beat interpretation is also a hypothesis:
+Aubin et al.~\cite{aubin2000} described two-voice beats in Emperor and King
+penguins, but that study is not on African penguins and notes that two-voice
+structure is not obvious in 14 nesting species; our evidence is a rank
+association in 20 calls with a slope interval that includes zero.
 
-For Q2 and Q3 the contribution is a set of testable links. If amplitude
-modulation is the main reason why flat degrades faster, \hasP{} should
-outperform numeric pulse rate as a predictor of fidelity loss. If the second
-fundamental provides a localisation cue, \hasF{} should help explain why
-two-voice has the highest and slowest-decaying response probability. The
-effectiveness reversal shows that fidelity-optimal and communication-optimal
-are different targets. For conservation, the relevant radius depends on the
-function being protected: about 40 m for flat if the most vulnerable type sets
-the constraint, about 128 m for two-voice if recruitment is the target (Q4 v2
-point estimates; the ordering is weight- and model-form-dependent).
+For Q2 and Q3 the contribution is testable links: whether \hasP{} predicts
+fidelity loss better than numeric pulse rate, whether \hasF{} explains
+two-voice's high, slowly decaying response, and why effectiveness reverses the
+fidelity ranking. For conservation, the relevant radius is about 40 m for flat
+or 128 m for two-voice (Q4 v2 point estimates; weight- and model-form-
+dependent).
 
 \subsection{Limitations}
 
@@ -574,18 +547,17 @@ check. Calibration intervals are wide (Brier 95\% CI 0.0566--0.1932), and the
 MCE is driven by a four-call bin. Permutation $p$-values have resolution
 0.001, and the S1 ExtraTrees value uses a logistic-regression null as an
 approximation. Finally, the source paper is version 1 of a preprint awaiting
-peer review; Q3's response probability is marginalised over context and its
+peer review; Q3's response probability is marginalised over context, its
 direct distance odds ratios are null (any 0.997, vocal 1.005, heads-up 0.989,
-approach 0.988), with no call-type differences; Q2's behaviour-linked
-distances are withdrawn or labelled model-dependent; and $E=F\cdot P$ is an
-index rather than a fitted probability. The earlier claim that the two-voice
-endpoint is right-censored at 256 m is withdrawn: no observed 256 m fidelity
-exceeds 0.5 (two-voice $n=210$, mean 0.279, maximum 0.419), and the 63 refits
-previously called censored all lack a 256 m observation. The Q4 v2 radii
-(39.83/91.98/128.06 m) carry a joint upper envelope of 73.63/140.07/175.23 m
-and no identified lower bound, not a confidence interval; under weighting they
-range from 18.79/66.50/92.65 m (entropy) to 47.09/100.39/128.91 m
-(Q1-information). The 500 Hz threshold is a priori.
+approach 0.988), and call types do not differ; Q2's behaviour-linked distances
+are withdrawn or model-dependent; $E=F\cdot P$ is an index, not a fitted
+probability. The old 256 m right-censoring claim is withdrawn: no observed
+256 m fidelity exceeds 0.5 (two-voice $n=210$, mean 0.279, maximum 0.419), and
+the 63 refits previously called censored all lack a 256 m observation. Q4 v2
+radii (39.83/91.98/128.06 m) have a 73.63/140.07/175.23 m upper envelope and
+no identified lower bound, not a confidence interval; weighting moves them
+from 18.79/66.50/92.65 to 47.09/100.39/128.91 m. The 500 Hz threshold is a
+priori.
 
 \subsection{Conclusions}
 

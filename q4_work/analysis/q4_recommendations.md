@@ -8,7 +8,7 @@
 
 ## 0. Evidence policy and corrections to the old recommendations
 
-Every number below is either copied from a named CSV or derived from counts in a named CSV. The only derived quantities are:
+The playback design is 139 expID pairs / 278 trials (`Data02`), with 139 call trials and 139 silent-control trials. Every number below is either copied from a named CSV or derived from counts in a named CSV. The only derived quantities are:
 
 - the exact Clopper-Pearson 95% upper bound for 0/139, 2.62%, computed from `n_control_yes=0`, `n_control=139` in `q3_work/fix/q3_rate_v2.csv` (the bound itself is not a stored column; Q3 report A36 documents it from the same counts);
 - context response rates, Npenguins quartiles, per-call-type approach counts and the 150/200 m cells, computed from `Data02_AfricanPenguins_playbacks_data.csv`;
@@ -71,7 +71,7 @@ Language rule: model outputs are described as "associated with", "scenario", "co
 
 **What.** Balance playback stimuli across call types, stratify randomisation by behavioural context and group size, and report cell counts with every rate.
 
-**Why (number).** Call trials are 48 flat / 33 mod / 58 tv, while the acoustic reference set is 44/40/24; the 28 tracks are 11/7/10 by type. Any-response rates are after 19/36 (52.8%), commuting 35/65 (53.8%) and searching 36/38 (94.7%). Npenguins has median 8 (quartiles 3/15, range 1-40) and OR 0.942 per bird (95% CI 0.903-0.983, p=0.005) for any response; Q3 predictions fix N=8.
+**Why (number).** Call trials are 48 flat / 33 mod / 58 tv, while the acoustic reference set is 44/40/24; the 28 tracks are 11/7/10 by type. Any-response rates by context are after 19/36 (52.8%), commuting 35/65 (53.8%) and searching 36/38 (94.7%). Npenguins has median 8 (quartiles 3/15, range 1-40) and OR 0.942 per bird (95% CI 0.903-0.983, p=0.005) for any response; Q3 predictions fix N=8.
 
 **Applies when.** Working within the three observed contexts and 5-200 m, recording group size per trial, and keeping equal track representation where possible.
 

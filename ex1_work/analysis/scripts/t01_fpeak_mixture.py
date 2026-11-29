@@ -166,9 +166,10 @@ def main() -> int:
            ("flat", "tv", fisher_rows[1]["p_raw"], 54, 56)]
     for a, b, p, y, h in ann:
         ia, ib = types.index(a), types.index(b)
-        # legs sit just outside the bar edges so they do not cross the n labels
+        # short bracket hooks outside the bar edges: clear of the error bars,
+        # the n labels and the shaded bar tops
         xa, xb = ia - 0.30, ib + 0.30
-        ax.plot([xa, xa, xb, xb], [y - h * 0.35, y, y, y - h * 0.35],
+        ax.plot([xa, xa, xb, xb], [y - 4.0, y, y, y - 4.0],
                 color=c.sci_style.MUTED, linewidth=0.8)
         ax.text((ia + ib) / 2, y + 1.0, f"p={p:.3f}", ha="center", fontsize=7.5,
                 color=c.sci_style.MUTED)
