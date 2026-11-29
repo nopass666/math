@@ -50,6 +50,18 @@
 
 - `style/palette_preview`：模板 8 色、验证后的数据色、示例曲线。
 
+## 概念与示意（非数据）
+
+| 文件 | 内容 | 论文位置 |
+|---|---|---|
+| `concept/fig1_scene` | 海上声通信示意（AI 生成） | 摘要页 |
+| `concept/fig2_setup` | 回放实验布置（AI 生成，无文字） | 方法节 |
+| `concept/F9_soundscape` | 海上声景：船噪与叫声频段重叠 | §6 保护建议 |
+| `concept/F0_mockup_design` | 三类叫声诊断表 | §3 Q1 |
+
+> AI 生成图仅作示意，图注须写 "Schematic; visual proportions are not to scale."
+> `F9_soundscape` 图底的旧半径句子与 Q4 v2 不一致，插入前需替换为 Q4 v2 的表述。
+
 ## 约定
 
 - 三类叫声颜色固定：flat 海蓝、mod 珊瑚、tv 海青；不随图换色。
