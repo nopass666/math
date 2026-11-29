@@ -14,7 +14,9 @@ Q2 combines three monotonically related acoustic representations:
 
 The analysis estimates a composite fidelity function `F(d)`, fits separate
 degradation curves for flat, modulated, and two-voice calls, and inverts the
-curves at three operational recognition thresholds.
+curves at three operational recognition thresholds. The optimized extension
+also links the fitted fidelity to paired playback/control behaviour through a
+separate logistic layer.
 
 The three thresholds are assumptions introduced for scenario analysis:
 
@@ -395,7 +397,70 @@ Run from the project root:
 ```powershell
 python q2_model_compare.py
 python q2_complete_analysis.py
+python q2_behavior_link_analysis.py
 ```
 
 The analysis uses the bundled Python environment with NumPy, pandas, and
-ReportLab. Random seeds are fixed in both scripts.
+ReportLab. Random seeds are fixed in all scripts.
+
+## 13. Optimized behaviour-linked extension
+
+The earlier `q2_behavior_threshold_distances.csv` table and F9 figure are
+retained as version-1 diagnostics only. The final behaviour layer is generated
+by `q2_behavior_link_analysis.py`.
+
+The final layer uses all 278 paired playback/control rows. For a call trial,
+`F` is the fitted Q2 fidelity of its call type at the recorded distance. A
+control trial is assigned zero acoustic input, `F=0`. The selected model is:
+
+```text
+logit P_b(F) = beta0 + betaF * F + beta_group * z(log(1+N))
+```
+
+The paired call/control rows remain in the same experiment cluster.
+Generalization is assessed with leave-one-experiment-out cross-validation and
+interval estimation uses an experiment-clustered bootstrap.
+
+| Behaviour | betaF | Cluster-robust 95% CI | Grouped-CV AUC |
+|---|---:|---:|---:|
+| Vocal | 4.144 | 3.170 to 5.118 | 0.844 |
+| Heads-up | 2.705 | 1.816 to 3.594 | 0.736 |
+| Approach | 6.332 | 3.030 to 9.634 | 0.852 |
+
+The new joint distance is the distance at which the predicted behavioural
+potential retains 50% of its 5 m near-call value. It is not a 50% conscious
+recognition probability. For median group size:
+
+| Behaviour | Flat | Modulated | Two-voice |
+|---|---:|---:|---:|
+| Vocal | 88.3 m | 143.3 m | 132.3 m |
+| Heads-up | 103.8 m | 161.4 m | 134.1 m |
+| Approach | 45.4 m | 95.8 m | 129.0 m |
+
+New outputs:
+
+- `q2_behavior_linked_trials.csv`
+- `q2_behavior_model_comparison.csv`
+- `q2_behavior_parameters.csv`
+- `q2_behavior_joint_curves.csv`
+- `q2_behavior_joint_thresholds.csv`
+- `q2_behavior_joint_bootstrap.csv`
+- `q2_behavior_joint_summary.csv`
+- `figures/F10_behavior_fidelity_relationship.pdf`
+- `figures/F11_joint_response_distance.pdf`
+- `figures/F12_behavior_linked_distance.pdf`
+
+### Figure captions
+
+**F10.** Behaviour response probabilities as functions of the fitted acoustic
+fidelity. Control trials are assigned zero acoustic input, and call trials are
+coloured by flat, modulated and two-voice call type. Curves show group-size
+quartiles; the solid curve is the median group size.
+
+**F11.** Joint distance profiles. Solid curves show Q2 acoustic fidelity and
+dashed curves show the predicted behaviour probability at the median group
+size. The dotted vertical line marks the 200 m playback-data horizon.
+
+**F12.** Behaviour-linked effective distances at which predicted behavioural
+potential retains 50% of its near-call value. Intervals are 95% experiment-
+cluster bootstrap intervals, conditional on the fitted Q2 logistic curve.
