@@ -225,13 +225,31 @@ conditional medians (27 cells) and a two-stage Weibull AFT fitted to responders
 only. The corrected responder definition changes five of the 27 cells (e.g.\
 approach/two-voice/after 5.0$\to$19.5~s; vocal/two-voice/after 7.15$\to$8.9~s).
 The AFT (55 responders, $\sigma=0.7048$, eight zero latencies clipped to 0.5~s)
-predicts medians of 1.85--3.07~s at 50/100/150~m with broadly overlapping
+predicts medians of 1.75--3.07~s at 50/100/150~m with broadly overlapping
 intervals; the three zero-event cells (flat at 150~m, modulated at 100 and
 150~m; 3, 5 and 3 trials) are model extrapolations. The gradient is fragile:
 with the 0.5~s clip the two-voice median rises from 2.379 to 3.020~s
 ($+26.9\%$), but excluding the eight zeros gives 3.220$\to$3.354~s, only
 $+4.2\%$. The AFT answers ``how quickly do responders react?,'' not ``what
 fraction of trials respond by time $t$?''
+
+\begin{table}[!htbp]
+\centering
+\caption{Predicted heads-up latency (s, conditional on responding) at the
+median group size ($N=8$), by call type and playback distance. Daggers mark
+cells with zero observed events at that distance (model extrapolations only).}
+\label{tab:q3lat}
+\footnotesize
+\begin{tabular}{@{}lccc@{}}
+\toprule
+Call type & 50~m & 100~m & 150~m \\
+\midrule
+flat      & 1.85 & 2.15 & 2.43$^\dagger$ \\
+modulated & 1.75 & 1.95$^\dagger$ & 2.25$^\dagger$ \\
+two-voice & 2.36 & 2.83 & 3.07 \\
+\bottomrule
+\end{tabular}
+\end{table}
 
 \subsection{Playback-Track Clustering}
 \label{sec:q3track}

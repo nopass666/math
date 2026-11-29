@@ -97,9 +97,6 @@ def main() -> int:
                           color=c.COLORS[t], label=t) for t in c.CLASSES]
     fig.legend(handles=handles, loc="upper center", ncol=3, frameon=False,
                bbox_to_anchor=(0.5, 0.975), fontsize=9)
-    fig.suptitle(
-        "Eight acoustic measures by call type (N = 108: 44 flat, 40 modulated, "
-        "24 two-voice)", y=1.015, fontsize=10)
     fig.tight_layout(rect=(0, 0, 1, 0.94))
 
     c.savefig(fig, "F_descriptive.pdf")

@@ -853,9 +853,7 @@ handles = [
 ]
 fig.legend(handles=handles, loc="lower center", ncol=3, frameon=False,
            bbox_to_anchor=(0.5, -0.005))
-fig.suptitle("Communication-effectiveness index on the 5–200 m playback support: "
-             "E=0.5 is the effectiveness radius", fontsize=10)
-fig.tight_layout(rect=(0, 0.05, 1, 0.96))
+fig.tight_layout(rect=(0, 0.04, 1, 1.0))
 fig.savefig(FIG / "F_index_v2.pdf", **sci_style.SAVEFIG)
 plt.close(fig)
 
@@ -938,9 +936,7 @@ handles_fig += [
 ]
 fig.legend(handles=handles_fig, loc="lower center", ncol=3, frameon=False,
            fontsize=7, bbox_to_anchor=(0.5, 0.0))
-fig.suptitle("Effectiveness radius E=0.5 (index support 5–200 m) and F-recognition radii "
-             "(Q2 acoustic support 4–256 m)", fontsize=9)
-fig.tight_layout(rect=(0, 0.08, 1, 0.92))
+fig.tight_layout(rect=(0, 0.06, 1, 1.0))
 fig.savefig(FIG / "F_radius_v2.pdf", **sci_style.SAVEFIG)
 plt.close(fig)
 
@@ -999,11 +995,7 @@ handles = [Line2D([0], [0], color=INK2, linewidth=1.6, marker="o", markersize=4.
                  label="k-profile + model-form range")]
 fig.legend(handles=handles, loc="lower center", ncol=2, frameon=False,
            bbox_to_anchor=(0.5, -0.005))
-fig.suptitle("Recognition radius under F-threshold and correlation-decay scenarios "
-             "(Q2 acoustic support 4–256 m; NC = not crossed within support).\n"
-             "A 20% decay equals an F threshold of 0.625 at 0.5.",
-             fontsize=9)
-fig.tight_layout(rect=(0, 0.05, 1, 0.95))
+fig.tight_layout(rect=(0, 0.04, 1, 1.0))
 fig.savefig(FIG / "F_scen_v2.pdf", **sci_style.SAVEFIG)
 plt.close(fig)
 
@@ -1043,9 +1035,7 @@ for col, ct in enumerate(CALLS):
     if col == 2:
         ax.legend(frameon=False, fontsize=7, loc="lower left")
     sci_style.panel_label(ax, "abc"[col])
-fig.suptitle("Effectiveness radius E=0.5 under correlation decay: point, P-upper bound, "
-             "and F/P upper envelope (NC = point not crossed)", fontsize=9)
-fig.tight_layout(rect=(0, 0, 1, 0.93))
+fig.tight_layout(rect=(0, 0, 1, 1.0))
 fig.savefig(FIG / "F_scen_e_v2.pdf", **sci_style.SAVEFIG)
 plt.close(fig)
 

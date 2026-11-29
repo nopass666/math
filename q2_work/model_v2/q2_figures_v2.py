@@ -189,13 +189,7 @@ def figure_f5():
         handletextpad=0.5,
         columnspacing=1.2,
     )
-    fig.suptitle(
-        "Composite fidelity and the four-parameter logistic (primary acoustic model)",
-        y=0.995,
-        fontsize=10,
-        color=INK,
-    )
-    fig.tight_layout(rect=(0, 0.06, 1, 0.97))
+    fig.tight_layout(rect=(0, 0.05, 1, 1.0))
     fig.savefig(FIG / "F5_v2.pdf", **sci_style.SAVEFIG)
     plt.close(fig)
 
@@ -203,7 +197,7 @@ def figure_f5():
 def figure_f6():
     table = pd.read_csv(OUT / "q2_distance_table_v2.csv")
     fig, ax = plt.subplots(figsize=(9.4, 5.6))
-    fig.subplots_adjust(left=0.19, right=0.87, top=0.80, bottom=0.22)
+    fig.subplots_adjust(left=0.17, right=0.95, top=0.98, bottom=0.18)
     panel_axes(ax)
     y_positions = {}
     y = 0.0
@@ -279,23 +273,6 @@ def figure_f6():
     ax.invert_yaxis()
     ax.set_xlim(20, 232)
     ax.set_xlabel("Distance (m)")
-    fig.text(
-        0.02,
-        0.955,
-        "Effective distance: same-estimator CI, k-profile range and model-form range",
-        fontsize=10,
-        color=INK,
-        ha="left",
-    )
-    fig.text(
-        0.02,
-        0.912,
-        "Point and CI use the same weighted distance-mean logistic4 fit "
-        "(2,000 replicate bootstrap draws per call type).",
-        fontsize=7.2,
-        color=MUTED,
-        ha="left",
-    )
     handles = [
         Line2D([0], [0], marker="o", color=INK, linewidth=3.4, markersize=6,
                label="point + same-estimator 95% CI"),
@@ -306,21 +283,11 @@ def figure_f6():
     ax.legend(
         handles=handles,
         loc="upper center",
-        bbox_to_anchor=(0.5, -0.14),
+        bbox_to_anchor=(0.5, -0.08),
         frameon=False,
         ncol=3,
         handletextpad=0.5,
         columnspacing=1.5,
-    )
-    fig.text(
-        0.02,
-        0.025,
-        "Two-voice same-estimator CIs are <0.2 m wide: they describe uncertainty of the "
-        "mean curve, not replicate-level spread. Replicate-refit spread and explicit "
-        "censoring states are in q2_distance_table_v2.csv.",
-        fontsize=6.6,
-        color=MUTED,
-        ha="left",
     )
     fig.savefig(FIG / "F6_v2.pdf", **sci_style.SAVEFIG)
     plt.close(fig)
@@ -329,7 +296,7 @@ def figure_f6():
 def figure_behavior():
     effects = pd.read_csv(OUT / "q2_behavior_effects.csv")
     fig, axes = plt.subplots(1, 2, figsize=(9.6, 4.3))
-    fig.subplots_adjust(left=0.10, right=0.98, top=0.80, bottom=0.20, wspace=0.45)
+    fig.subplots_adjust(left=0.09, right=0.98, top=0.98, bottom=0.16, wspace=0.42)
 
     behaviors = ["vocal", "head_up", "approach"]
     y_base = {"vocal": 2.0, "head_up": 1.0, "approach": 0.0}
@@ -485,27 +452,6 @@ def figure_behavior():
     ax.set_title("Within-call fidelity association", loc="left")
     sci_style.panel_label(ax, "b")
 
-    fig.text(
-        0.02,
-        0.955,
-        "Behavior layer: what is identified after separating call-vs-control from fidelity",
-        fontsize=10,
-        color=INK,
-        ha="left",
-    )
-    fig.text(
-        0.10,
-        0.045,
-        "a: filled = call indicator + group (no F); open = call indicator + F + group. "
-        "Thick bar = expID cluster 95% CI; dashed = playback-track cluster 95% CI. "
-        "Approach controls are all zero (structural separation), so its finite ridge OR is not identified.\n"
-        "b: filled = call-only model (139 trials); open = call-indicator + F + group. "
-        "Vocal is negative and non-significant; heads-up/approach are weak positive tendencies, not proven fidelity effects.",
-        fontsize=6.4,
-        color=MUTED,
-        ha="left",
-        va="bottom",
-    )
     fig.savefig(FIG / "F_behavior_effects.pdf", **sci_style.SAVEFIG)
     plt.close(fig)
 
