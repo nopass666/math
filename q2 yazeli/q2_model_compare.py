@@ -11,7 +11,7 @@ DATA_DIR = Path(
     r"E:\数模\2026 APMCM Problems B&C&D\2026 APMCM Problems B&C&D"
     r"\2026 APMCM Problems\2026 APMCM Problem C\date"
 )
-OUT_DIR = Path(r"E:\skill gpt\q2_analysis")
+OUT_DIR = Path(__file__).with_name("q2_analysis")
 OUT_DIR.mkdir(parents=True, exist_ok=True)
 
 CALL_FILES = {

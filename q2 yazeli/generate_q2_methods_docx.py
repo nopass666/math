@@ -9,7 +9,7 @@ from docx.oxml.ns import qn
 from docx.shared import Inches, Pt, RGBColor
 
 
-OUTPUT = Path(r"E:\skill gpt\Q2_方法说明.docx")
+OUTPUT = Path(__file__).with_name("Q2_方法说明.docx")
 
 
 def set_run_font(run, east_asia="Microsoft YaHei", latin="Calibri", size=11):

@@ -14,7 +14,7 @@ from reportlab.pdfgen import canvas
 import q2_model_compare as q2
 
 
-OUT = Path(r"E:\skill gpt\q2_analysis")
+OUT = Path(__file__).with_name("q2_analysis")
 FIG = OUT / "figures"
 FIG.mkdir(parents=True, exist_ok=True)
 

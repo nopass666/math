@@ -14,9 +14,9 @@ from docx.shared import Inches, Pt, RGBColor
 from PIL import Image
 
 
-BASE = Path(r"E:\skill gpt\q2_analysis")
+BASE = Path(__file__).with_name("q2_analysis")
 FIG = BASE / "docx_figures"
-OUTPUT = Path(r"E:\skill gpt\Q2_声学保真度与有效通讯距离完整说明.docx")
+OUTPUT = Path(__file__).with_name("Q2_声学保真度与有效通讯距离完整说明.docx")
 
 CALL_LABEL = {
     "flat": "平直型 flat",
