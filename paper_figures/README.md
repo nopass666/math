@@ -54,6 +54,7 @@
 
 | 文件 | 内容 | 论文位置 |
 |---|---|---|
+| `concept/fig0_flowchart` | 研究流程图：数据 → Q1/Q2/Q3 → Q4 → 情景与建议 | 引言/方法开头 Fig. 1 |
 | `concept/fig1_scene` | 海上声通信示意（AI 生成） | 摘要页 |
 | `concept/fig2_setup` | 回放实验布置（AI 生成，无文字） | 方法节 |
 | `concept/F9_soundscape` | 海上声景：船噪与叫声频段重叠 | §6 保护建议 |
