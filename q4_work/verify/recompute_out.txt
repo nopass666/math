@@ -1,0 +1,272 @@
+[INFO] flat: 23 F candidate curves (1 primary + 3 model forms + 19 profile refits)
+[INFO] mod: 159 F candidate curves (1 primary + 3 model forms + 155 profile refits)
+[INFO] tv: 164 F candidate curves (1 primary + 3 model forms + 160 profile refits)
+====================================================================================================
+Q4 INDEPENDENT RECOMPUTATION (Q4-V)
+====================================================================================================
+
+## 1. Index table q4_index_v2.csv (13 distances x 3 call types)
+[PASS] index max|diff| F: 5.55e-17
+[PASS] index max|diff| P: 0
+[PASS] index max|diff| E: 8.33e-17
+[PASS] index max|diff| F_low: 8.33e-17
+[PASS] index max|diff| F_high: 5.55e-17
+[PASS] index max|diff| E_low: 8.33e-17
+[PASS] index max|diff| E_high: 8.33e-17
+
+## 2. E=0.5 effectiveness radii on 5-200 m
+[PASS] E=0.5 radius flat: claimed=39.8255 m recomputed=39.8255 m diff=+4.6e-08
+[PASS] E=0.5 radius mod: claimed=91.9791 m recomputed=91.9791 m diff=+3.96e-08
+[PASS] E=0.5 radius tv: claimed=128.061 m recomputed=128.061 m diff=+3.04e-06
+
+Sensitivity of the point radius to P interpolation:
+    flat: PCHIP 39.825 m, linear-P 39.825 m, delta -0.001 m
+    mod: PCHIP 91.979 m, linear-P 91.949 m, delta -0.030 m
+    tv: PCHIP 128.061 m, linear-P 128.056 m, delta -0.005 m
+
+## 3. F recognition radii on 4-256 m (analytic + candidate range)
+[PASS] F=0.5 radius flat: claimed=92.4593 m recomputed=92.4593 m diff=-1.42e-14
+[PASS] F=0.5 range low flat: claimed=84.6827 m recomputed=84.6827 m diff=-9.24e-13
+[PASS] F=0.5 range high flat: claimed=106.809 m recomputed=106.809 m diff=-1.42e-14
+[PASS] F=0.5 radius mod: claimed=144.65 m recomputed=144.65 m diff=+0
+[PASS] F=0.5 range low mod: claimed=128.036 m recomputed=128.036 m diff=+0
+[PASS] F=0.5 range high mod: claimed=180.079 m recomputed=180.079 m diff=+0
+[PASS] F=0.5 radius tv: claimed=131.77 m recomputed=131.77 m diff=+0
+[PASS] F=0.5 range low tv: claimed=128.055 m recomputed=128.055 m diff=+0
+[PASS] F=0.5 range high tv: claimed=204.086 m recomputed=204.086 m diff=+0
+[PASS] F=0.6 radius flat: claimed=70.9023 m recomputed=70.9023 m diff=+0
+[PASS] F=0.6 range low flat: claimed=67.2693 m recomputed=67.2693 m diff=+0
+[PASS] F=0.6 range high flat: claimed=79.4993 m recomputed=79.4993 m diff=+0
+[PASS] F=0.6 radius mod: claimed=121.029 m recomputed=121.029 m diff=-1.42e-14
+[PASS] F=0.6 range low mod: claimed=120.31 m recomputed=120.31 m diff=+2.1e-11
+[PASS] F=0.6 range high mod: claimed=130.798 m recomputed=130.798 m diff=+0
+[PASS] F=0.6 radius tv: claimed=129.856 m recomputed=129.856 m diff=+0
+[PASS] F=0.6 range low tv: claimed=124.728 m recomputed=124.728 m diff=+1.42e-14
+[PASS] F=0.6 range high tv: claimed=164.294 m recomputed=164.294 m diff=+0
+[PASS] F=0.7 radius flat: claimed=48.8756 m recomputed=48.8756 m diff=+0
+[PASS] F=0.7 range low flat: claimed=47.3604 m recomputed=47.3604 m diff=+0
+[PASS] F=0.7 range high flat: claimed=54.7954 m recomputed=54.7954 m diff=+1.21e-11
+[PASS] F=0.7 radius mod: claimed=93.5884 m recomputed=93.5884 m diff=-1.42e-14
+[PASS] F=0.7 range low mod: claimed=77.0957 m recomputed=77.0957 m diff=+0
+[PASS] F=0.7 range high mod: claimed=127.847 m recomputed=127.847 m diff=-1.42e-14
+[PASS] F=0.7 radius tv: claimed=127.17 m recomputed=127.17 m diff=+1.42e-14
+[PASS] F=0.7 range low tv: claimed=67.4344 m recomputed=67.4344 m diff=+0
+[PASS] F=0.7 range high tv: claimed=127.95 m recomputed=127.95 m diff=+0
+
+## 4. Weight sensitivity (raw Data03-11 -> composite -> WLS fit)
+
+(4a) Equal-weight reconstruction vs shipped q2_composite_v2.csv
+[PASS] equal composite flat: max|diff|=2.22e-16
+[PASS] equal composite mod: max|diff|=2.22e-16
+[PASS] equal composite tv: max|diff|=2.22e-16
+
+(4b) Weighted-fit verification (SSE at reported params vs own multistart fit)
+    equal          flat: sse(reported)=0.00256809 sse(best own)=0.00256809 reported_filed=0.00256809
+    equal          mod : sse(reported)=0.00542898 sse(best own)=0.00542898 reported_filed=0.00542898
+    equal          tv  : sse(reported)=0.00718561 sse(best own)=0.00718561 reported_filed=0.00718561
+    q1_information flat: sse(reported)=0.00196758 sse(best own)=0.00196758 reported_filed=0.00196758
+    q1_information mod : sse(reported)=0.00458041 sse(best own)=0.00458041 reported_filed=0.00458041
+    q1_information tv  : sse(reported)=0.00640758 sse(best own)=0.00640758 reported_filed=0.00640758
+    entropy        flat: sse(reported)=0.00431642 sse(best own)=0.00431642 reported_filed=0.00431642
+    entropy        mod : sse(reported)=0.00788673 sse(best own)=0.00788673 reported_filed=0.00788673
+    entropy        tv  : sse(reported)=0.00899078 sse(best own)=0.00899078 reported_filed=0.00899078
+
+(4c) Radii recomputed from reported scheme parameters
+[PASS] equal E=0.5 flat: claimed=39.8255 m recomputed=39.8255 m diff=+7.11e-15
+[PASS] equal F=0.5 flat: claimed=92.4593 m recomputed=92.4593 m diff=+0
+[PASS] equal F=0.6 flat: claimed=70.9023 m recomputed=70.9023 m diff=+0
+[PASS] equal F=0.7 flat: claimed=48.8756 m recomputed=48.8756 m diff=+1.09e-12
+    equal          flat: E(5)=0.594892 E=0.6 radius=nan (filed nan)
+[PASS] equal E=0.5 mod: claimed=91.9791 m recomputed=91.9791 m diff=-5.68e-14
+[PASS] equal F=0.5 mod: claimed=144.65 m recomputed=144.65 m diff=+0
+[PASS] equal F=0.6 mod: claimed=121.029 m recomputed=121.029 m diff=-2.84e-14
+[PASS] equal F=0.7 mod: claimed=93.5884 m recomputed=93.5884 m diff=+1.05e-12
+    equal          mod : E(5)=0.623666 E=0.6 radius=34.1020 (filed 34.101983953435386)
+[PASS] equal E=0.5 tv: claimed=128.061 m recomputed=128.061 m diff=+0
+[PASS] equal F=0.5 tv: claimed=131.77 m recomputed=131.77 m diff=+0
+[PASS] equal F=0.6 tv: claimed=129.856 m recomputed=129.856 m diff=+0
+[PASS] equal F=0.7 tv: claimed=127.17 m recomputed=127.17 m diff=+2.86e-11
+    equal          tv  : E(5)=0.611710 E=0.6 radius=49.6884 (filed 49.6884103381776)
+[PASS] q1_information E=0.5 flat: claimed=47.0893 m recomputed=47.0893 m diff=+0
+[PASS] q1_information F=0.5 flat: claimed=100.343 m recomputed=100.343 m diff=+1.42e-14
+[PASS] q1_information F=0.6 flat: claimed=79.0074 m recomputed=79.0074 m diff=+1.42e-14
+[PASS] q1_information F=0.7 flat: claimed=57.1766 m recomputed=57.1766 m diff=+7.96e-13
+    q1_information flat: E(5)=0.610116 E=0.6 radius=9.7769 (filed 9.776945022562458)
+[PASS] q1_information E=0.5 mod: claimed=100.387 m recomputed=100.387 m diff=+1.42e-14
+[PASS] q1_information F=0.5 mod: claimed=149.745 m recomputed=149.745 m diff=-1.25e-12
+[PASS] q1_information F=0.6 mod: claimed=127.949 m recomputed=127.949 m diff=+0
+[PASS] q1_information F=0.7 mod: claimed=103.328 m recomputed=103.328 m diff=+1.92e-12
+    q1_information mod : E(5)=0.636872 E=0.6 radius=49.0540 (filed 49.05402091332292)
+[PASS] q1_information E=0.5 tv: claimed=128.912 m recomputed=128.912 m diff=+3.94e-11
+[PASS] q1_information F=0.5 tv: claimed=132.405 m recomputed=132.405 m diff=+0
+[PASS] q1_information F=0.6 tv: claimed=130.526 m recomputed=130.526 m diff=+0
+[PASS] q1_information F=0.7 tv: claimed=128.206 m recomputed=128.206 m diff=-2.84e-14
+    q1_information tv  : E(5)=0.631958 E=0.6 radius=102.2507 (filed 102.25070834128928)
+[PASS] entropy E=0.5 flat: claimed=18.7923 m recomputed=18.7923 m diff=+6.43e-13
+[PASS] entropy F=0.5 flat: claimed=70.9663 m recomputed=70.9663 m diff=+5.68e-14
+[PASS] entropy F=0.6 flat: claimed=48.3638 m recomputed=48.3638 m diff=-3.55e-14
+[PASS] entropy F=0.7 flat: claimed=25.2342 m recomputed=25.2342 m diff=-1.49e-13
+    entropy        flat: E(5)=0.540497 E=0.6 radius=nan (filed nan)
+[PASS] entropy E=0.5 mod: claimed=66.5032 m recomputed=66.5032 m diff=-5.68e-14
+[PASS] entropy F=0.5 mod: claimed=129.305 m recomputed=129.305 m diff=+2.84e-14
+[PASS] entropy F=0.6 mod: claimed=99.1457 m recomputed=99.1457 m diff=+9.81e-13
+[PASS] entropy F=0.7 mod: claimed=62.424 m recomputed=62.424 m diff=-7.82e-14
+    entropy        mod : E(5)=0.591402 E=0.6 radius=nan (filed nan)
+[PASS] entropy E=0.5 tv: claimed=92.6506 m recomputed=92.6506 m diff=+8.38e-13
+[PASS] entropy F=0.5 tv: claimed=171.062 m recomputed=171.062 m diff=-8.53e-14
+[PASS] entropy F=0.6 tv: claimed=129.509 m recomputed=129.509 m diff=-8.53e-14
+[PASS] entropy F=0.7 tv: claimed=34.7432 m recomputed=34.7432 m diff=-3.27e-13
+    entropy        tv  : E(5)=0.566494 E=0.6 radius=nan (filed nan)
+
+## 5. 20% correlation decay
+[PASS] 20% E(5 m) flat: claimed=0.475913 recomputed=0.475913 diff=+5.55e-17
+[PASS] 20% margin flat: claimed=0.0240866 recomputed=0.0240866 diff=+3.82e-17
+    flat: point 20%-decay radius = nan (expected NaN/not crossed); max 0.8E on support = 0.475913
+[PASS] 20% P-upper radius flat: claimed=36.5034 m recomputed=36.5034 m diff=+3.27e-08
+[PASS] 20% joint F/P-upper radius flat: claimed=42.4079 m recomputed=42.4079 m diff=+0
+[PASS] 20% E(5 m) mod: claimed=0.498933 recomputed=0.498933 diff=+0
+[PASS] 20% margin mod: claimed=0.00106728 recomputed=0.00106728 diff=+8.35e-17
+    mod: point 20%-decay radius = nan (expected NaN/not crossed); max 0.8E on support = 0.498933
+[PASS] 20% P-upper radius mod: claimed=82.0819 m recomputed=82.0819 m diff=+1.14e-07
+[PASS] 20% joint F/P-upper radius mod: claimed=127.799 m recomputed=127.799 m diff=+0
+[PASS] 20% E(5 m) tv: claimed=0.489368 recomputed=0.489368 diff=+0
+[PASS] 20% margin tv: claimed=0.0106319 recomputed=0.0106319 diff=+7.98e-17
+    tv: point 20%-decay radius = nan (expected NaN/not crossed); max 0.8E on support = 0.489368
+[PASS] 20% P-upper radius tv: claimed=126.766 m recomputed=126.766 m diff=+2.48e-06
+[PASS] 20% joint F/P-upper radius tv: claimed=127.925 m recomputed=127.925 m diff=+0
+
+## 5b. All decay levels for E=0.5 (point / P-upper / F-P-upper)
+     0% flat: point=39.825460000538385 filed=39.82545995455029
+     0% mod : point=91.97905682299144 filed=91.9790567833772
+     0% tv  : point=128.060633746412 filed=128.0606307041814
+     5% flat: point=31.207101188459742 filed=31.207101153671896
+     5% mod : point=80.990791889664 filed=80.99079184340255
+     5% tv  : point=126.81142522235517 filed=126.81142135283616
+    10% flat: point=20.86248229960025 filed=20.86248226416941
+    10% mod : point=66.36607485479867 filed=66.36607482313265
+    10% tv  : point=124.26419300020541 filed=124.26418988000594
+    20% flat: point=NC filed=nan
+    20% mod : point=NC filed=nan
+    20% tv  : point=NC filed=nan
+
+## 5c. E=0.6/0.7 supplementary reachability (5-200 m point)
+    E=0.6 flat: max=0.594892 E(5)=0.594892 radius=NC filed=nan status=not_crossed
+    E=0.6 mod : max=0.623666 E(5)=0.623666 radius=34.101983953751976 filed=34.10198384122443 status=crossed
+    E=0.6 tv  : max=0.611710 E(5)=0.611710 radius=49.6884103381776 filed=49.6884103381776 status=crossed
+    E=0.7 flat: max=0.594892 E(5)=0.594892 radius=NC filed=nan status=not_crossed
+    E=0.7 mod : max=0.623666 E(5)=0.623666 radius=NC filed=nan status=not_crossed
+    E=0.7 tv  : max=0.611710 E(5)=0.611710 radius=NC filed=nan status=not_crossed
+
+## 6. Responders at d* (N=8)
+[PASS] P(d*) flat: claimed=0.677655 recomputed=0.677655 diff=-2.56e-11
+[PASS] N*P flat: claimed=5.42124 recomputed=5.42124 diff=-2.05e-10
+[PASS] N*0.3*P flat: claimed=1.62637 recomputed=1.62637 diff=-6.14e-11
+[PASS] q_ind flat: claimed=0.131959 recomputed=0.131959 diff=-8.61e-12
+[PASS] N*q_ind flat: claimed=1.05568 recomputed=1.05568 diff=-6.89e-11
+[PASS] P(d*) mod: claimed=0.709315 recomputed=0.709315 diff=-2.41e-11
+[PASS] N*P mod: claimed=5.67452 recomputed=5.67452 diff=-1.92e-10
+[PASS] N*0.3*P mod: claimed=1.70236 recomputed=1.70236 diff=-5.77e-11
+[PASS] q_ind mod: claimed=0.143105 recomputed=0.143105 diff=-8.86e-12
+[PASS] N*q_ind mod: claimed=1.14484 recomputed=1.14484 diff=-7.09e-11
+[PASS] P(d*) tv: claimed=0.741959 recomputed=0.741959 diff=-1.87e-09
+[PASS] N*P tv: claimed=5.93567 recomputed=5.93567 diff=-1.49e-08
+[PASS] N*0.3*P tv: claimed=1.7807 recomputed=1.7807 diff=-4.48e-09
+[PASS] q_ind tv: claimed=0.155769 recomputed=0.155769 diff=-7.64e-10
+[PASS] N*q_ind tv: claimed=1.24616 recomputed=1.24616 diff=-6.11e-09
+
+## 7. F threshold x decay scenarios (q4_scen_v2.csv)
+    flat F=0.5 dec= 0%: point=92.45929861798253 range=84.7-106.8 filed=92.45929861798253 (84.68265762545487-106.80929178164553) OK
+    flat F=0.5 dec= 5%: point=86.68904520135223 range=81.0-99.6 filed=86.68904520135223 (80.9818690889137-99.61065149947646) OK
+    flat F=0.5 dec=10%: point=80.39025510445688 range=76.7-91.7 filed=80.39025510445688 (76.66321890434389-91.65416559923608) OK
+    flat F=0.5 dec=20%: point=65.54058161694869 range=62.2-72.6 filed=65.54058161694869 (62.194559989175616-72.55161999138208) OK
+    flat F=0.6 dec= 0%: point=70.90230446493702 range=67.3-79.5 filed=70.90230446493702 (67.26928159118708-79.49933158189621) OK
+    flat F=0.6 dec= 5%: point=64.1200769050761 range=60.9-70.7 filed=64.1200769050761 (60.87691682725828-70.70235310013268) OK
+    flat F=0.6 dec=10%: point=56.43382816171029 range=53.9-60.9 filed=56.43382816171029 (53.92857256114539-60.89424924512078) OK
+    flat F=0.6 dec=20%: point=36.7732349377475 range=34.5-44.4 filed=36.7732349377475 (34.53898010363595-44.3893504031352) OK
+    flat F=0.7 dec= 0%: point=48.87557770291605 range=47.4-54.8 filed=48.87557770291497 (47.36043665985386-54.79537562852772) OK
+    flat F=0.7 dec= 5%: point=40.07192024673688 range=38.9-47.4 filed=40.07192024673688 (38.94877517108854-47.39897853550152) OK
+    flat F=0.7 dec=10%: point=29.45857627031952 range=24.7-37.0 filed=29.458576270318872 (24.72409098857532-36.983244576065154) OK
+    flat F=0.7 dec=20%: point=NC range=nan-nan filed=NC (nan-nan) OK
+    mod  F=0.5 dec= 0%: point=144.64978262121758 range=128.0-180.1 filed=144.64978262121758 (128.03644728338753-180.07940994295174) OK
+    mod  F=0.5 dec= 5%: point=138.45688573477022 range=128.0-167.3 filed=138.45688573477022 (128.01097418264357-167.27349946983182) OK
+    mod  F=0.5 dec=10%: point=131.61741295562913 range=128.0-153.0 filed=131.6174129556291 (127.98277300021508-152.95770953194435) OK
+    mod  F=0.5 dec=20%: point=114.81293881621443 range=112.3-127.9 filed=114.81293881621444 (112.29124871939251-127.94131245729264) OK
+    mod  F=0.6 dec= 0%: point=121.02937576996115 range=120.3-130.8 filed=121.02937576996116 (120.30999146467364-130.79766675618032) OK
+    mod  F=0.6 dec= 5%: point=113.12858179982987 range=109.8-127.9 filed=113.12858179982987 (109.75203027100878-127.93406193339116) OK
+    mod  F=0.6 dec=10%: point=103.66559421125311 range=95.8-127.9 filed=103.66559421124936 (95.83171349851798-127.89265840754106) OK
+    mod  F=0.6 dec=20%: point=74.76547809994644 range=46.5-127.8 filed=74.76547809993613 (46.5499702712318-127.754240476662) OK
+    mod  F=0.7 dec= 0%: point=93.58844586861821 range=77.1-127.8 filed=93.58844586861709 (77.09566428557133-127.84707958428449) OK
+    mod  F=0.7 dec= 5%: point=80.34596982109889 range=54.9-127.8 filed=80.34596982109103 (54.93562149099678-127.78332258753989) OK
+    mod  F=0.7 dec=10%: point=60.47236896619311 range=27.8-127.7 filed=60.47236896619311 (27.81392104092195-127.66914924001831) OK
+    mod  F=0.7 dec=20%: point=NC range=nan-nan filed=NC (nan-nan) OK
+    tv   F=0.5 dec= 0%: point=131.76956139603917 range=128.1-204.1 filed=131.76956139603917 (128.05520956329983-204.08645710501688) OK
+    tv   F=0.5 dec= 5%: point=131.27829735703298 range=128.0-188.4 filed=131.27829735703298 (128.0259374331394-188.3726669988297) OK
+    tv   F=0.5 dec=10%: point=130.73034919521282 range=128.0-179.3 filed=130.73034919521282 (127.99328776155028-179.3001324136023) OK
+    tv   F=0.5 dec=20%: point=129.3179334335409 range=112.2-154.9 filed=129.3179334335409 (112.17077739333124-154.87099856733596) OK
+    tv   F=0.6 dec= 0%: point=129.85623077553552 range=124.7-164.3 filed=129.85623077553552 (124.72769078526083-164.29412981487962) OK
+    tv   F=0.6 dec= 5%: point=129.1675365052072 range=108.8-152.2 filed=129.1675365052072 (108.81335967344894-152.212583160691) OK
+    tv   F=0.6 dec=10%: point=128.27198038017815 range=90.4-136.3 filed=128.2719803801793 (90.44161268822832-136.28880246118118) OK
+    tv   F=0.6 dec=20%: point=123.81981532806422 range=26.9-127.7 filed=123.81981532805018 (26.902452607332307-127.74804868030948) OK
+    tv   F=0.7 dec= 0%: point=127.16965871354897 range=67.4-127.9 filed=127.16965871352032 (67.43440120928489-127.94995305461325) OK
+    tv   F=0.7 dec= 5%: point=125.17438710990734 range=38.0-127.8 filed=125.17438710991355 (38.02961128553659-127.82969248927505) OK
+    tv   F=0.7 dec=10%: point=NC range=6.4-23.7 filed=NC (6.408628935957865-23.746352723072025) OK
+    tv   F=0.7 dec=20%: point=NC range=nan-nan filed=NC (nan-nan) OK
+    scenario cells with mismatch: 0/36
+
+## 8. Data02 raw-count checks
+    rows=278, call rows=139, controls=139
+    call trials by type: {'tv': 58, 'flat': 48, 'mod': 33}
+    Npenguins median=8.0 q1=3.0 q3=15.0 min=1 max=40
+    150 m: n=8, any=6, heads=1, by type any={'flat': {'sum': 2, 'count': 3}, 'mod': {'sum': 2, 'count': 3}, 'tv': {'sum': 2, 'count': 2}}, heads={'flat': {'sum': 0, 'count': 3}, 'mod': {'sum': 0, 'count': 3}, 'tv': {'sum': 1, 'count': 2}}
+    200 m: n=5, any=5, heads=1, by type any={'flat': {'sum': 1, 'count': 1}, 'tv': {'sum': 4, 'count': 4}}, heads={'flat': {'sum': 0, 'count': 1}, 'tv': {'sum': 1, 'count': 4}}
+    any-response by context among call rows: {'after': {'sum': 19, 'count': 36}, 'commuting': {'sum': 35, 'count': 65}, 'searching': {'sum': 36, 'count': 38}}
+    call rows with #VR entries > Npenguins: 27/139
+    unique dates: 12 (06/06/2022..28/06/2022)
+    exact 95% upper bound for 0/139 = 0.026190 (2.62% claimed)
+
+## 8b. q3_rate_v2.csv rows used by Q4
+    any      : call 90/139=0.6475, control 18/139=0.1295, diff=0.5180, p=7.75e-20
+    headsup  : call 55/139=0.3957, control 13/139=0.0935, diff=0.3022, p=1.31e-10
+    vocal    : call 76/139=0.5468, control 5/139=0.0360, diff=0.5108, p=1.51e-19
+    approach : call 23/139=0.1655, control 0/139=0.0000, diff=0.1655, p=2.38e-07
+
+## 9. F decline under r -> 0.8 r (Fisher composite)
+    flat: rowwise mean decline=21.58% ; ratio-of-means decline by distance = 22.08%, 21.96%, 21.99%, 22.32%, 21.78%, 20.45%, 20.07%
+    mod : rowwise mean decline=21.01% ; ratio-of-means decline by distance = 21.10%, 21.07%, 21.00%, 21.48%, 21.38%, 20.97%, 20.11%
+    tv  : rowwise mean decline=21.19% ; ratio-of-means decline by distance = 20.81%, 21.43%, 21.22%, 21.53%, 21.55%, 21.27%, 20.37%
+
+## 10. Context-specific E=0.5 radii from Q3 v2 context rows (P4.1 context check)
+    flat:
+      context=after    : P(5)=0.5793 E(5)=0.4956 E=0.5 radius=NC
+      context=commuting: P(5)=0.6352 E(5)=0.5434 E=0.5 radius=22.81 m
+      context=searching: P(5)=0.9254 E(5)=0.7916 E=0.5 radius=82.15 m
+      context=all      : P(5)=0.6955 E(5)=0.5949 E=0.5 radius=39.83 m
+    mod:
+      context=after    : P(5)=0.6302 E(5)=0.5227 E=0.5 radius=32.03 m
+      context=commuting: P(5)=0.6844 E(5)=0.5676 E=0.5 radius=65.05 m
+      context=searching: P(5)=0.9378 E(5)=0.7778 E=0.5 radius=134.26 m
+      context=all      : P(5)=0.7520 E(5)=0.6237 E=0.5 radius=91.98 m
+    tv:
+      context=after    : P(5)=0.6764 E(5)=0.5190 E=0.5 radius=52.68 m
+      context=commuting: P(5)=0.7274 E(5)=0.5581 E=0.5 radius=120.95 m
+      context=searching: P(5)=0.9519 E(5)=0.7303 E=0.5 radius=131.13 m
+      context=all      : P(5)=0.7973 E(5)=0.6117 E=0.5 radius=128.06 m
+
+## 11. Old 7-node PCHIP artifacts (audit values)
+    flat P-upper E=0.5     : 66.3598 m
+    flat 0.8*P-upper E=0.5 : 36.6713 m
+    mod  P-upper E=0.5     : 123.8904 m
+    mod  0.8*P-upper E=0.5 : 80.5942 m
+    tv   P-upper E=0.5     : 173.9521 m
+    tv   0.8*P-upper E=0.5 : 111.3681 m
+
+## 12. Deliverable file presence
+    [PASS] q4_work/q4_final/tex/main_q4.pdf: 2275630 bytes
+    [PASS] q4_work/q4_final/figures/F_index_v2.pdf: 1979604 bytes
+    [PASS] q4_work/q4_final/figures/F_radius_v2.pdf: 74785 bytes
+    [PASS] q4_work/q4_final/figures/F_scen_v2.pdf: 101873 bytes
+    [PASS] q4_work/q4_final/figures/F_scen_e_v2.pdf: 62858 bytes
+
+====================================================================================================
+WARNINGS (0)
+====================================================================================================
