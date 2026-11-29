@@ -1,0 +1,10 @@
+call_type,threshold,logistic_distance_m,range_low_m,range_high_m,models_compared
+flat,0.5,92.455,89.41,92.455,"hill4, logistic4, weibull4"
+mod,0.5,144.645,144.645,147.245,"hill4, logistic4, weibull4"
+tv,0.5,131.765,131.765,138.68,"hill4, logistic4, weibull4"
+flat,0.6,70.9,67.265,70.9,"hill4, logistic4, weibull4"
+mod,0.6,121.025,120.305,121.025,"hill4, logistic4, weibull4"
+tv,0.6,129.85500000000002,129.85500000000002,133.145,"hill4, logistic4, weibull4"
+flat,0.7,48.875,47.36,48.875,"hill4, logistic4, weibull4"
+mod,0.7,93.585,92.765,93.585,"hill4, logistic4, weibull4"
+tv,0.7,127.165,125.76,127.165,"hill4, logistic4, weibull4"

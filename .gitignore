@@ -1,0 +1,51 @@
+# Official raw data and large media
+data/raw/
+*.7z
+*.rar
+*.zip
+*.mp4
+*.wav
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+.deps/
+
+# Word and LaTeX temporary files
+~$*
+*.aux
+*.log
+*.out
+*.toc
+*.synctex.gz
+
+# Local render and visual QA artifacts
+q2_*render*/
+q2_report_render*/
+q2_complete_report_render*/
+q2_analysis/figure_previews*/
+q2_official_check/
+tmp/
+
+# Files from other projects in this local workspace
+/paper_output/
+/paper_workspace/
+/results/
+/support_materials/
+/state/
+/figures/
+
+# Tool-local metadata and credentials
+.agents/
+.codex/
+.aws/
+.env
+.env.*
+*.key
+*.pem
+
+# Windows
+Thumbs.db
+desktop.ini
+.DS_Store
