@@ -168,28 +168,32 @@ def main() -> int:
 
     # (a) confidence reliability
     ax = axes[0]
-    ax.plot([0, 1], [0, 1], color="0.45", linestyle="--", linewidth=1.0,
-            label="perfect calibration")
+    ax.plot([0, 1], [0, 1], color=c.sci_style.MUTED, linestyle="--",
+            linewidth=1.0, label="perfect calibration")
     xs = [r["mean_predicted"] for r in conf_rows]
     ys = [r["observed_frequency"] for r in conf_rows]
     ns = [r["n"] for r in conf_rows]
-    ax.plot(xs, ys, color=c.COLORS["tv"], marker="o", linewidth=1.4,
-            label="LOOCV logistic (S2)")
+    ax.plot(xs, ys, color=c.COLORS["tv"], marker="o", linewidth=1.6,
+            markersize=4, label="LOOCV logistic (S2)")
     for x, yv, n in zip(xs, ys, ns):
         ax.annotate(str(n), (x, yv), textcoords="offset points",
-                    xytext=(0, 7), ha="center", fontsize=7, color="0.3")
+                    xytext=(0, 7), ha="center", fontsize=7,
+                    color=c.sci_style.MUTED)
     ax.set_xlabel("Mean predicted confidence")
     ax.set_ylabel("Observed accuracy")
     ax.set_xlim(0.35, 1.0)
     ax.set_ylim(0.0, 1.05)
-    ax.set_title(f"(a) Confidence reliability\nECE={ece:.3f}, "
+    ax.set_title(f"Confidence reliability\nECE={ece:.3f}, "
                  f"Brier={brier:.3f}")
     ax.legend(fontsize=7.5, loc="lower right")
-    ax.grid(alpha=0.25)
+    ax.grid(alpha=0.35)
+    c.soften(ax)
+    c.panel_label(ax, "a")
 
     # (b) one-vs-rest reliability per class
     ax = axes[1]
-    ax.plot([0, 1], [0, 1], color="0.45", linestyle="--", linewidth=1.0)
+    ax.plot([0, 1], [0, 1], color=c.sci_style.MUTED, linestyle="--",
+            linewidth=1.0)
     for t in c.CLASSES:
         pts = [(r["mean_predicted"], r["observed_frequency"], r["n"])
                for tt, r in class_rows if tt == t and r["n"] >= 3]
@@ -198,25 +202,33 @@ def main() -> int:
         xx = [p[0] for p in pts]
         yy = [p[1] for p in pts]
         ax.plot(xx, yy, color=c.COLORS[t], marker=c.MARKERS[t],
-                linestyle=c.LINESTYLES[t], linewidth=1.3, markersize=4,
+                linestyle=c.LINESTYLES[t], linewidth=1.6, markersize=4,
                 label=t)
     ax.set_xlabel("Mean predicted P(class)")
     ax.set_ylabel("Observed frequency")
     ax.set_xlim(-0.02, 1.02)
     ax.set_ylim(-0.02, 1.05)
-    ax.set_title("(b) One-vs-rest reliability (n >= 3 bins)")
+    ax.set_title("One-vs-rest reliability (n >= 3 bins)")
     ax.legend(fontsize=8)
-    ax.grid(alpha=0.25)
+    ax.grid(alpha=0.35)
+    c.soften(ax)
+    c.panel_label(ax, "b")
 
     # (c) P(true class) by call type
     ax = axes[2]
     ptrue = proba[np.arange(len(y)), codes]
     data = [ptrue[y == t] for t in c.CLASSES]
-    bp = ax.boxplot(data, widths=0.5, patch_artist=True,
-                    medianprops={"color": "black", "linewidth": 1.2})
+    bp = ax.boxplot(data, widths=0.5, patch_artist=True, showfliers=False,
+                    medianprops={"color": c.sci_style.TEXT,
+                                 "linewidth": 1.2},
+                    boxprops={"edgecolor": c.sci_style.TEXT,
+                              "linewidth": 0.7},
+                    whiskerprops={"color": c.sci_style.TEXT,
+                                  "linewidth": 0.7},
+                    capprops={"color": c.sci_style.TEXT, "linewidth": 0.7})
     for patch, t in zip(bp["boxes"], c.CLASSES):
-        patch.set_facecolor(c.COLORS[t])
-        patch.set_alpha(0.65)
+        patch.set_facecolor(c.FILLS[t])
+        patch.set_alpha(0.90)
     rng_j = np.random.default_rng(c.SEED)
     for i, (vals, t) in enumerate(zip(data, c.CLASSES)):
         jitter = rng_j.uniform(-0.12, 0.12, len(vals))
@@ -226,11 +238,13 @@ def main() -> int:
     ax.set_xticks([1, 2, 3])
     ax.set_xticklabels(c.CLASSES)
     ax.set_ylabel("OOF probability assigned to the true class")
-    ax.set_title("(c) Uncertainty is concentrated in flat/mod")
-    ax.grid(axis="y", alpha=0.25)
+    ax.set_title("Uncertainty is concentrated in flat/mod")
+    ax.grid(axis="y", alpha=0.5)
+    c.soften(ax)
+    c.panel_label(ax, "c")
 
     fig.suptitle("Calibration of the S2 logistic regression (108-fold LOOCV, "
-                 "in-fold scaling)", fontsize=11)
+                 "in-fold scaling)", fontsize=10)
     fig.tight_layout(rect=(0, 0, 1, 0.93))
     c.savefig(fig, "F_calibration.pdf")
     plt.close(fig)

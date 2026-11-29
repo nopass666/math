@@ -32,6 +32,7 @@ from q3_common import (
     PALETTE, INK, INK2, CONTROL_GRAY, SEED, OUT, FIG, ensure_dirs,
     load_data, clean_term, bh, setup_mpl, save_pdf, fmt_rrr,
 )
+import sci_style  # noqa: E402  (style path inserted by q3_common)
 
 warnings.filterwarnings("ignore")
 ensure_dirs()
@@ -449,13 +450,15 @@ def make_figure(d, resp_v, resp_h, resp_a, eff, pred, fitdf):
                      capprops=dict(color=INK2, linewidth=0.9),
                      boxprops=dict(edgecolor=INK2, linewidth=0.9))
     for i, patch in enumerate(bp["boxes"]):
-        patch.set_facecolor(CONTROL_GRAY if groups[i] == "control" else PALETTE[0])
-        patch.set_alpha(0.55)
+        patch.set_facecolor(sci_style.FILLS["control"] if groups[i] == "control"
+                            else sci_style.FILLS["flat"])
+        patch.set_alpha(1.0)
     rng = np.random.default_rng(SEED)
     for i, g in enumerate(groups):
         y = resp_v.loc[resp_v["CallType4"] == g, "VocalNcalls"].to_numpy(float)
         axA.scatter(i + rng.uniform(-0.13, 0.13, len(y)), y, s=9,
-                    color=CONTROL_GRAY if g == "control" else PALETTE[0],
+                    color=sci_style.COLORS["control"] if g == "control"
+                    else sci_style.COLORS["flat"],
                     alpha=0.55, linewidths=0, zorder=3)
     pv = pred[pred["model"] == "vocal_nb_all"].set_index("call_type")
     for i, g in enumerate(groups):
@@ -465,13 +468,16 @@ def make_figure(d, resp_v, resp_h, resp_a, eff, pred, fitdf):
     axA.set_xticks(np.arange(len(groups)))
     axA.set_xticklabels([f"{glabels[g]}\nn={int(pv.loc[g,'n'])}" for g in groups])
     axA.set_ylabel("Vocal calls (count)")
-    axA.set_title("(A) VocalNcalls among responders", loc="left")
-    axA.grid(axis="y", alpha=0.30)
+    axA.set_title("VocalNcalls among responders", loc="left")
+    axA.grid(axis="y", alpha=0.6)
     axA.set_axisbelow(True)
+    sci_style.panel_label(axA, "A")
+    sci_style.soften(axA)
     from matplotlib.lines import Line2D
     from matplotlib.patches import Patch
     axA.legend(handles=[
-        Patch(facecolor=PALETTE[0], alpha=0.55, edgecolor=INK2, label="Observed IQR"),
+        Patch(facecolor=sci_style.FILLS["flat"], edgecolor=INK2,
+              label="Observed IQR"),
         Line2D([], [], marker="D", color=INK, linestyle="", markersize=5,
                label="NB predicted mean"),
     ], frameon=False, loc="upper right")
@@ -508,12 +514,14 @@ def make_figure(d, resp_v, resp_h, resp_a, eff, pred, fitdf):
     axB.set_yticks(ypos)
     axB.set_yticklabels([labels[t] for t, *_ in rows], fontsize=8)
     axB.set_xlabel("Incidence-rate ratio (log scale)")
-    axB.set_title("(B) VocalNcalls: negative binomial\n"
+    axB.set_title("VocalNcalls: negative binomial\n"
                   "first five rows: all responders vs control; last two: call-only",
                   loc="left", fontsize=10)
-    axB.grid(axis="x", alpha=0.30)
+    axB.grid(axis="x", alpha=0.6)
     axB.set_axisbelow(True)
     axB.set_xlim(0.1, 70)
+    sci_style.panel_label(axB, "B")
+    sci_style.soften(axB)
 
     # (C) Duration distributions
     axC = fig.add_subplot(gs[1, 0])
@@ -533,8 +541,9 @@ def make_figure(d, resp_v, resp_h, resp_a, eff, pred, fitdf):
                              whiskerprops=dict(color=INK2, linewidth=0.8),
                              capprops=dict(color=INK2, linewidth=0.8),
                              boxprops=dict(edgecolor=INK2, linewidth=0.8))
-            bp["boxes"][0].set_facecolor(col)
-            bp["boxes"][0].set_alpha(0.55)
+            bp["boxes"][0].set_facecolor(sci_style.FILLS["mod"] if col == PALETTE[1]
+                                         else sci_style.FILLS["flat"])
+            bp["boxes"][0].set_alpha(1.0)
             axC.scatter(i + dx + rng.uniform(-0.05, 0.05, len(y)), y, s=6,
                         color=col, alpha=0.5, linewidths=0, zorder=3)
     axC.axhline(60, color=INK2, linewidth=0.8)
@@ -548,9 +557,11 @@ def make_figure(d, resp_v, resp_h, resp_a, eff, pred, fitdf):
     axC.set_ylabel("Duration (s)")
     axC.set_ylim(0, 68)
     axC.set_xlim(-0.6, 3.5)
-    axC.set_title("(C) Response durations (H = heads-up, A = approach)", loc="left")
-    axC.grid(axis="y", alpha=0.30)
+    axC.set_title("Response durations (H = heads-up, A = approach)", loc="left")
+    axC.grid(axis="y", alpha=0.6)
     axC.set_axisbelow(True)
+    sci_style.panel_label(axC, "C")
+    sci_style.soften(axC)
 
     # (D) Duration multiplier forest
     axD = fig.add_subplot(gs[1, 1])
@@ -584,10 +595,12 @@ def make_figure(d, resp_v, resp_h, resp_a, eff, pred, fitdf):
     axD.set_yticks(ypos)
     axD.set_yticklabels([t for t, *_ in rows], fontsize=7.8)
     axD.set_xlabel("Multiplicative effect on the mean (log scale)")
-    axD.set_title("(D) Duration models (HU = heads-up, AP = approach)", loc="left")
-    axD.grid(axis="x", alpha=0.30)
+    axD.set_title("Duration models (HU = heads-up, AP = approach)", loc="left")
+    axD.grid(axis="x", alpha=0.6)
     axD.set_axisbelow(True)
     axD.set_xlim(0.4, 22)
+    sci_style.panel_label(axD, "D")
+    sci_style.soften(axD)
 
     save_pdf(fig, "F_intensity.pdf")
     plt.close(fig)

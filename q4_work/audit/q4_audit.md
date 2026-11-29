@@ -89,7 +89,10 @@ radius ranking and magnitude, false.
 
 - `q4_index.py:47-48` reads `q3_presp.csv` and keeps `context == "all"`.
   All 21 `p_resp` cells equal the `context="all"` source values after rounding
-  (max diff 5.0e-5 from exact source, 0.0 after 4 dp).
+  (max diff 5.0e-5 from exact source, 0.0 after 4 dp). The paper writes
+  `P_resp(d,c)` but never states that the reported c is the context-free pooled
+  "all" model; `2026APMCM_C_Q1Q3/README.md:307` already flags that this must be
+  said explicitly.
 - That source is Q3 v1 on the 4-256 m grid. `q3_response.py:178-186` predicts
   `ResponseYesNo` with `Npenguins` fixed at 8, so P is a group-level
   any-response probability for a group of eight, not an individual probability.
@@ -431,9 +434,10 @@ m4. Committed F8.pdf is not byte/geometry reproducible from the tracked code
 (17,781 vs 56,736 bytes; MediaBox 568.3x352.6 vs 576x360; content identical).
 `2026APMCM_C_Q1Q3/figures/F8.pdf`; `manifest.csv:48`.
 
-m5. "The nine combinations" (`06_q4.tex:42-43`) does not match the 12-combination
-CSV (3 thresholds x 4 decay levels including baseline). Cosmetic, but should be
-made consistent.
+m5. "The nine combinations" (`06_q4.tex:42-43`) excludes the three baseline
+decay-0 cells that the CSV also reports (3 thresholds x 4 decay levels = 12
+rows), including the only E=0.6 crossings (mod 34.1, tv 51.5 m). Cosmetic, but
+the text and table scope should be made consistent.
 
 m6. `sec:q2` is unresolved in the Q1Q3 package because `04_q2.tex` lives only
 in `q2_work/q2_final/tex/`. Integration issue.

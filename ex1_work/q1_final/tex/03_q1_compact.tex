@@ -78,11 +78,11 @@ interval, and agreement with the best S2 model, plus the out-of-fold Brier
 score and expected calibration error (ECE). The crosswalk uses Q2's logistic
 fidelity $F(d)$ and Q3's playback response probability $P(d)$
 ($\texttt{context = "all"}$); $E(d)=F(d)P(d)$ is the Q4 index. We rebuild both
-curves on 4--256 m and obtain the $E=0.5$ radius by PCHIP interpolation plus
-Brent root finding; the reconstruction matches \texttt{q4\_index.csv} and
-\texttt{q4\_radius.csv} (maximum absolute difference $4.8978\times10^{-5}$ for
-$F$ cells and $4.9913\times10^{-5}$ for $E$ cells). Q2 and
-Q3 use official labels, not Q1 outputs.\par}
+curves on 4--256 m and obtain a PCHIP reconstruction of the $E=0.5$ radius;
+the reconstruction matches \texttt{q4\_index.csv} (maximum absolute difference
+$4.8978\times10^{-5}$ for $F$ cells and $4.9913\times10^{-5}$ for $E$ cells).
+The R6 radii themselves are the Q4 v2 equal-weight Fisher-$z$ point estimates,
+not the PCHIP values. Q2 and Q3 use official labels, not Q1 outputs.\par}
 
 \subsection{Results}
 
@@ -285,13 +285,18 @@ has $F=0.676$, modulated 0.571 and flat 0.358. Response probability is highest f
 distance (0.776 versus 0.725 and 0.664 at 64 m) and decays most slowly. The
 product $E$ is ordered two-voice $>$ modulated $>$ flat from 32 m onward:
 0.595, 0.560 and 0.419 at 64 m; 0.502, 0.392 and 0.222 at 128 m. The $E=0.5$
-radii are 39.70, 89.12 and 128.84 m. The ranking reverses on fidelity: at
-$F=0.5$ the order is modulated (144.6 m) $>$ two-voice (131.8 m) $>$ flat
-(92.5 m), while at $E=0.5$ it is two-voice (128.8 m) $>$ modulated (89.1 m)
-$>$ flat (39.7 m). This must be read with Q2's uncertainty: Q2's bootstrap gives a median two-voice minus modulated
-difference of $+26.42$ m, $P(\text{tv}>\text{mod})=0.735$, and a 95\% interval
-of $-77.8$ to $+139.4$ m that crosses zero, while two-voice's upper endpoint
-is right-censored at 256 m (63 of 290 replicate curves never reach 0.5). The
+point radii are 39.83, 91.98 and 128.06 m (Q4 v2, equal weights). The ranking
+reverses on fidelity: at $F=0.5$ the point estimates are modulated (144.65 m)
+$>$ two-voice (131.77 m) $>$ flat (92.46 m), while at $E=0.5$ they are
+two-voice (128.06 m) $>$ modulated (91.98 m) $>$ flat (39.83 m). This is a
+point-estimate tendency, not a resolved ordering. Q2 v2's same-estimator 95\%
+CIs are 90.52--94.50 m (flat), 140.39--149.17 m (modulated) and
+131.68--131.86 m (two-voice), but the $k$-profile and model-form ranges extend
+two-voice to 204.09 and 173.05 m. The old 256 m right-censoring claim is
+withdrawn: no observed 256 m fidelity exceeds 0.5 (two-voice $n=210$, mean
+0.279, maximum 0.419), and the 63 refits previously called censored all lack a
+256 m observation. Weight sensitivity moves the $E$ radii to
+47.09/100.39/128.91 m (Q1-information) and 18.79/66.50/92.65 m (entropy). The
 reversal is suggestive, not definitive.
 
 Playback counts give approach rates of 0/139 (control), 8.33\% (flat), 24.24\%
@@ -334,7 +339,7 @@ and Q3 the contribution is testable links: whether \hasP{} predicts fidelity
 loss better than numeric pulse rate, whether \hasF{} explains the high, slowly
 decaying response probability of two-voice, and why effectiveness reverses the
 fidelity ranking. The conservation-relevant radius is about 40 m for flat or
-129 m for two-voice.
+128 m for two-voice (Q4 v2 point estimates; weight- and model-form-dependent).
 
 \subsection{Limitations}
 
@@ -351,10 +356,12 @@ The beat evidence rests on 20 calls, a slope interval that includes zero,
 $R^2=0.073$, and two measurement tools whose precision is not reported; the
 audio validation adds one exemplar per type. In the S2 DFA, Wilks' $\lambda=0$
 because \hasF{} has zero within-class variance, so the permutation $p$ is the
-valid test. Finally, the source paper is version 1 of a preprint awaiting peer review, the
-Q2 two-voice endpoint is right-censored at 256 m, Q3's response probability is
-marginalised over context, $E=F\cdot P$ is an index rather than a fitted
-probability, and the 500 Hz threshold is a priori.
+valid test. Finally, the source paper is version 1 of a preprint awaiting peer review; the
+earlier Q2 two-voice 256 m right-censoring claim is withdrawn (no observed
+256 m fidelity exceeds 0.5; two-voice $n=210$, mean 0.279, maximum 0.419), Q3's
+response probability is marginalised over context and its direct distance odds
+ratios are null, $E=F\cdot P$ is an index rather than a fitted probability, and
+the 500 Hz threshold is a priori.
 
 \subsection{Conclusions}
 

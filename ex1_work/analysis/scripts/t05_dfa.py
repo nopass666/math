@@ -281,10 +281,10 @@ def main() -> int:
     # biplot
     # ------------------------------------------------------------------
     fig, axes = plt.subplots(1, 2, figsize=(12.2, 5.0))
-    for ax, key, title in zip(
+    for pi, (ax, key, title) in enumerate(zip(
             axes, ["dfa_std_S1", "dfa_std_S2"],
-            ["(a) S1: six continuous measures",
-             "(b) S2: continuous + structural flags"]):
+            ["S1: six continuous measures",
+             "S2: continuous + structural flags"])):
         X = XMAP[key]
         Z = StandardScaler().fit_transform(X)
         # The standard SVD LDA on S2 is rank 1: has_F02 has zero within-class
@@ -305,7 +305,7 @@ def main() -> int:
                           for k in range(2)] for j in range(Z.shape[1])])
         for t in c.CLASSES:
             mask = y_str == t
-            ax.scatter(scores[mask, 0], scores[mask, 1], s=26,
+            ax.scatter(scores[mask, 0], scores[mask, 1], s=18,
                        color=c.COLORS[t], marker=c.MARKERS[t],
                        edgecolor="white", linewidth=0.35, alpha=0.88,
                        label=f"{t} (n={mask.sum()})")
@@ -314,12 +314,13 @@ def main() -> int:
         s2 = 0.85 * np.max(np.abs(scores[:, 1])) / max(np.max(np.abs(load[:, 1])), 1e-9)
         for j, name in enumerate(names):
             ax.annotate("", xy=(load[j, 0] * s1, load[j, 1] * s2), xytext=(0, 0),
-                        arrowprops=dict(arrowstyle="->", color="0.25",
+                        arrowprops=dict(arrowstyle="->", color=c.sci_style.MUTED,
                                         linewidth=0.9))
             ax.text(load[j, 0] * s1 * 1.10, load[j, 1] * s2 * 1.08, name,
-                    fontsize=7.5, color="0.15", ha="center", va="center")
-        ax.axhline(0, color="0.85", linewidth=0.7, zorder=0)
-        ax.axvline(0, color="0.85", linewidth=0.7, zorder=0)
+                    fontsize=7.5, color=c.sci_style.TEXT,
+                    ha="center", va="center")
+        ax.axhline(0, color=c.sci_style.GRID, linewidth=0.7, zorder=0)
+        ax.axvline(0, color=c.sci_style.GRID, linewidth=0.7, zorder=0)
         acc = float(np.mean(observed[key] == y_str))
         w = c.wilks_lambda(Z, y)
         ax.set_xlabel(f"LD1 ({lda.explained_variance_ratio_[0]*100:.1f}% of "
@@ -331,13 +332,15 @@ def main() -> int:
         ax.set_ylim(ylo - 0.05 * (yhi - ylo), yhi + 0.14 * (yhi - ylo))
         if plot_note:
             ax.text(0.5, 0.012, plot_note, transform=ax.transAxes,
-                    ha="center", fontsize=7, color="0.40")
+                    ha="center", fontsize=7, color=c.sci_style.MUTED)
         ax.legend(fontsize=7.5,
                   loc=("lower right" if key == "dfa_std_S2" else "best"))
-        ax.grid(alpha=0.18)
+        ax.grid(alpha=0.35)
+        c.soften(ax)
+        c.panel_label(ax, chr(97 + pi))
 
     fig.suptitle("Discriminant biplots: continuous measures alone (S1) versus "
-                 "the structural code (S2)", fontsize=11)
+                 "the structural code (S2)", fontsize=10)
     fig.tight_layout(rect=(0, 0, 1, 0.93))
     c.savefig(fig, "F_dfa_biplot.pdf")
     plt.close(fig)

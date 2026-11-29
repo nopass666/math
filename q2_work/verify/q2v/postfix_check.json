@@ -1,0 +1,291 @@
+{
+  "selected": {
+    "flat": {
+      "k_low": 0.0162218878322063,
+      "k_high": 0.0449109606429925,
+      "k_high_unbounded": false,
+      "k_profile_interval": "0.016 to 0.045",
+      "k_raw_numeric": 0.0224323124297305,
+      "d50_m": 74.75917384263826
+    },
+    "mod": {
+      "k_low": 0.0082274912111942,
+      "k_high": 49.99999999999999,
+      "k_high_unbounded": true,
+      "k_profile_interval": "0.0082 to >50",
+      "k_raw_numeric": 0.0278297695212171,
+      "d50_m": 135.83554704801162
+    },
+    "tv": {
+      "k_low": 0.00620040332901,
+      "k_high": 49.99999999999999,
+      "k_high_unbounded": true,
+      "k_profile_interval": "0.0062 to >50",
+      "k_raw_numeric": 0.4402793371867229,
+      "d50_m": 131.3359949780732
+    }
+  },
+  "profile_summary": {
+    "flat": {
+      "k_high": 0.0449109606429925,
+      "unbounded": false,
+      "n_grid_inside": 19
+    },
+    "mod": {
+      "k_high": 49.99999999999999,
+      "unbounded": true,
+      "n_grid_inside": 155
+    },
+    "tv": {
+      "k_high": 49.99999999999999,
+      "unbounded": true,
+      "n_grid_inside": 160
+    }
+  },
+  "mod_profile_rows": [
+    {
+      "k_grid": 4.148700895706621,
+      "sse": 0.0070711811681149,
+      "inside": true,
+      "params": {
+        "L": 0.2512542833408695,
+        "U": 0.8135590029688091,
+        "d50": 128.0615780941104,
+        "k": 4.148700895706621
+      }
+    },
+    {
+      "k_grid": 4.390172877618189,
+      "sse": 0.0070711811681145,
+      "inside": true,
+      "params": {
+        "L": 0.2512542858972062,
+        "U": 0.8135590036288897,
+        "d50": 128.05819110894322,
+        "k": 4.390172877618189
+      }
+    },
+    {
+      "k_grid": 49.99999999999999,
+      "sse": 0.0070711811778957,
+      "inside": true,
+      "params": {
+        "L": 0.25125537107147533,
+        "U": 0.8135592838276559,
+        "d50": 128.00510882030713,
+        "k": 7.38905609893065
+      }
+    }
+  ],
+  "mod_profile_max_adjacent_sse_jump": 0.008249897023928698,
+  "mod_profile_max_sse": 0.1991016040723986,
+  "mod_profile_min_sse": 0.005430988812468,
+  "criterion_mod": 0.0237660070433603,
+  "tv_k50": {
+    "sse": 0.0071856097831393,
+    "inside": true,
+    "params": {
+      "L": 0.2792297503380385,
+      "U": 0.7672041875058401,
+      "d50": 128.02937533707225,
+      "k": 7.38905609893065
+    }
+  },
+  "profile_ranges": {
+    "flat|0.5": {
+      "low": 84.68265762545438,
+      "high": 106.80929178164553,
+      "n_fits": 19
+    },
+    "flat|0.6": {
+      "low": 70.63413513147214,
+      "high": 79.49933158189623,
+      "n_fits": 19
+    },
+    "flat|0.7": {
+      "low": 48.8746879918919,
+      "high": 54.79537562853986,
+      "n_fits": 19
+    },
+    "mod|0.5": {
+      "low": 128.03644728338753,
+      "high": 180.07940994295203,
+      "n_fits": 155
+    },
+    "mod|0.6": {
+      "low": 121.02456086835402,
+      "high": 130.79766675618038,
+      "n_fits": 155
+    },
+    "mod|0.7": {
+      "low": 77.09566428557159,
+      "high": 127.8470795842841,
+      "n_fits": 155
+    },
+    "tv|0.5": {
+      "low": 128.05520956329983,
+      "high": 204.0864571050171,
+      "n_fits": 160
+    },
+    "tv|0.6": {
+      "low": 127.941203129448,
+      "high": 164.29412981487962,
+      "n_fits": 160
+    },
+    "tv|0.7": {
+      "low": 67.43440120928486,
+      "high": 127.94995305461325,
+      "n_fits": 160
+    }
+  },
+  "distance_table_vs_profile_ranges_mismatch": [],
+  "acoustic_conditioning": {
+    "linked": {
+      "point_k_branch": 162
+    },
+    "joint": {
+      "point_k_branch; k-profile uncertainty is not fully propagated by the joint bootstrap, see q2_behavior_distance_k_sensitivity.csv": 108
+    }
+  },
+  "withdrawn": {
+    "vocal_presentation": {
+      "withdrawn": 27,
+      "not_estimable_within_call_model": 27
+    },
+    "n_presentation_withdrawn": 27
+  },
+  "k_sensitivity": {
+    "shape": [
+      27,
+      17
+    ],
+    "groups": {
+      "approach|call_indicator_F_group": 9,
+      "head_up|call_indicator_F_group": 9,
+      "vocal|call_indicator_F_group": 9
+    },
+    "n_censored_range_high": 5,
+    "n_censored_range_low": 0,
+    "head_up_mod_05": [
+      {
+        "behavior": "head_up",
+        "model": "call_indicator_F_group",
+        "call_type": "mod",
+        "group_size": 8,
+        "relative_response_criterion": 0.5,
+        "point_distance_m": 193.4223833032434,
+        "k_low_distance_m": 149.585891741074,
+        "k_high_distance_m": NaN,
+        "range_low_m": 149.585891741074,
+        "range_high_m": 193.4223833032434,
+        "point_status": "estimated",
+        "k_low_status": "estimated",
+        "k_high_status": "below_acoustic_floor",
+        "range_low_censored": false,
+        "range_high_censored": true,
+        "point_near_probability": 0.4639298216241756,
+        "note": "Acoustic k-profile sensitivity only: behavior model refitted with fixed-k curves at k_low and k=50 (grid upper bound) for unbounded mod/tv; joint-bootstrap sampling is not included."
+      }
+    ],
+    "head_up_tv_05": [
+      {
+        "behavior": "head_up",
+        "model": "call_indicator_F_group",
+        "call_type": "tv",
+        "group_size": 8,
+        "relative_response_criterion": 0.5,
+        "point_distance_m": 140.19535112531264,
+        "k_low_distance_m": 177.71975304917402,
+        "k_high_distance_m": NaN,
+        "range_low_m": 140.19535112531264,
+        "range_high_m": 177.71975304917402,
+        "point_status": "estimated",
+        "k_low_status": "estimated",
+        "k_high_status": "below_acoustic_floor",
+        "range_low_censored": false,
+        "range_high_censored": true,
+        "point_near_probability": 0.4313596753468457,
+        "note": "Acoustic k-profile sensitivity only: behavior model refitted with fixed-k curves at k_low and k=50 (grid upper bound) for unbounded mod/tv; joint-bootstrap sampling is not included."
+      }
+    ]
+  },
+  "notes_flags": {
+    "both_mod_and_tv_unbounded": true,
+    "old_mod_bounded_phrase_present": false,
+    "not_fully_propagated": true,
+    "finite_range_lower_bound": true,
+    "m2_cluster_bic_caveat": true,
+    "m9_anchor_justification": true
+  },
+  "upstream_dependency": {
+    "q2_yazeli_path_in_code": false,
+    "upstream_model_count_check_function": false,
+    "old_upstream_count_csv_exists": false,
+    "claim_status": "16 distinct models; self-contained claim (no upstream CSV dependency)"
+  },
+  "distance_table_point_ci": [
+    {
+      "call_type": "flat",
+      "threshold": 0.5,
+      "point_distance_m": 92.45929861798253,
+      "ci_low_m": 90.51816768806864,
+      "ci_high_m": 94.5003275092096
+    },
+    {
+      "call_type": "flat",
+      "threshold": 0.6,
+      "point_distance_m": 70.902304464937,
+      "ci_low_m": 69.1210811294203,
+      "ci_high_m": 72.79296545300072
+    },
+    {
+      "call_type": "flat",
+      "threshold": 0.7,
+      "point_distance_m": 48.87557770291605,
+      "ci_low_m": 47.11807317516651,
+      "ci_high_m": 50.70351593986281
+    },
+    {
+      "call_type": "mod",
+      "threshold": 0.5,
+      "point_distance_m": 144.64978262121758,
+      "ci_low_m": 140.3902365502039,
+      "ci_high_m": 149.17213823600108
+    },
+    {
+      "call_type": "mod",
+      "threshold": 0.6,
+      "point_distance_m": 121.02937576996118,
+      "ci_low_m": 118.01654757967236,
+      "ci_high_m": 124.17085051266145
+    },
+    {
+      "call_type": "mod",
+      "threshold": 0.7,
+      "point_distance_m": 93.5884458686182,
+      "ci_low_m": 89.69287518130908,
+      "ci_high_m": 97.51634439318296
+    },
+    {
+      "call_type": "tv",
+      "threshold": 0.5,
+      "point_distance_m": 131.7695613960392,
+      "ci_low_m": 131.68041822553585,
+      "ci_high_m": 131.86294272120466
+    },
+    {
+      "call_type": "tv",
+      "threshold": 0.6,
+      "point_distance_m": 129.85623077553552,
+      "ci_low_m": 129.72880451625176,
+      "ci_high_m": 129.98605826729076
+    },
+    {
+      "call_type": "tv",
+      "threshold": 0.7,
+      "point_distance_m": 127.16965871354896,
+      "ci_low_m": 126.99070451523986,
+      "ci_high_m": 127.3440366211754
+    }
+  ]
+}

@@ -129,14 +129,17 @@ def main() -> int:
         ax.hist(vals, bins=bins, density=True, histtype="step", linewidth=1.6,
                 color=c.COLORS[t], linestyle=c.LINESTYLES[t],
                 label=f"{t} (n={len(vals)})")
-    ax.axvline(c.LOW_FPEAK_HZ, color="0.25", linewidth=1.0, linestyle="--")
+    ax.axvline(c.LOW_FPEAK_HZ, color=c.sci_style.MUTED, linewidth=1.0,
+               linestyle="--")
     ax.text(c.LOW_FPEAK_HZ + 12, ax.get_ylim()[1] * 0.92,
-            "500 Hz", fontsize=8, color="0.25")
+            "500 Hz", fontsize=8, color=c.sci_style.MUTED)
     ax.set_xlabel("Fpeak (Hz)")
     ax.set_ylabel("Density")
-    ax.set_title("(a) Fpeak is bimodal in every call type")
+    ax.set_title("Fpeak is bimodal in every call type")
     ax.legend(fontsize=8, loc="upper right")
-    ax.grid(axis="y", alpha=0.25)
+    ax.grid(axis="y", alpha=0.5)
+    c.soften(ax)
+    c.panel_label(ax, "a")
 
     # (b) low-mode proportions with Wilson CIs
     ax = axes[1]
@@ -146,46 +149,57 @@ def main() -> int:
         yerr = np.array([[row["pct_low"] - row["pct_low_ci_low"]],
                          [row["pct_low_ci_high"] - row["pct_low"]]])
         ax.bar(i, row["pct_low"], width=0.58, color=c.COLORS[t],
-               edgecolor="black", linewidth=0.5, yerr=yerr, capsize=3)
-        ax.text(i, row["pct_low"] + 2.0,
-                f"{row['n_low']}/{row['n']}", ha="center", fontsize=8)
+               edgecolor="white", linewidth=0.6, yerr=yerr, capsize=2,
+               error_kw={"ecolor": c.sci_style.TEXT, "elinewidth": 1.0,
+                         "capthick": 1.0})
+        ax.text(i + 0.10, row["pct_low"] + 2.0,
+                f"{row['n_low']}/{row['n']}", ha="left", fontsize=8,
+                color=c.sci_style.TEXT)
     ax.set_xticks(x)
     ax.set_xticklabels([f"{t}" for t in types])
     ax.set_ylabel("Calls in low-Fpeak mode (%)")
     ax.set_ylim(0, 60)
-    ax.set_title("(b) Mixture proportion differs (Fisher exact)")
-    ax.grid(axis="y", alpha=0.25)
+    ax.set_title("Mixture proportion differs (Fisher exact)")
+    ax.grid(axis="y", alpha=0.5)
     # bracket annotations for the two significant Fisher tests
     ann = [("flat", "mod", fisher_rows[0]["p_raw"], 46, 50),
            ("flat", "tv", fisher_rows[1]["p_raw"], 54, 56)]
     for a, b, p, y, h in ann:
         ia, ib = types.index(a), types.index(b)
-        ax.plot([ia, ia, ib, ib], [y - h * 0.35, y, y, y - h * 0.35],
-                color="0.2", linewidth=0.8)
-        ax.text((ia + ib) / 2, y + 1.0, f"p={p:.3f}", ha="center", fontsize=7.5)
+        # legs sit just outside the bar edges so they do not cross the n labels
+        xa, xb = ia - 0.30, ib + 0.30
+        ax.plot([xa, xa, xb, xb], [y - h * 0.35, y, y, y - h * 0.35],
+                color=c.sci_style.MUTED, linewidth=0.8)
+        ax.text((ia + ib) / 2, y + 1.0, f"p={p:.3f}", ha="center", fontsize=7.5,
+                color=c.sci_style.MUTED)
+    c.soften(ax)
+    c.panel_label(ax, "b")
 
     # (c) Fpeak vs F01, with the +-5% fundamental band
     ax = axes[2]
     f01 = np.linspace(200, 360, 200)
     ax.fill_between(f01, f01 * (1 - c.FUNDAMENTAL_TOL),
-                    f01 * (1 + c.FUNDAMENTAL_TOL), color="0.85",
-                    label="Fpeak = F01 +-5%")
+                    f01 * (1 + c.FUNDAMENTAL_TOL), color=c.FILLS["flat"],
+                    alpha=0.45, linewidth=0, label="Fpeak = F01 +-5%")
     for t in types:
         sub = df[df["CallType"] == t]
-        ax.scatter(sub["F01"], sub["Fpeak"], s=22, color=c.COLORS[t],
+        ax.scatter(sub["F01"], sub["Fpeak"], s=16, color=c.COLORS[t],
                    marker=c.MARKERS[t], edgecolor="white", linewidth=0.3,
                    alpha=0.85, label=t)
-    ax.plot(f01, f01, color="0.4", linewidth=0.8, linestyle="--")
+    ax.plot(f01, f01, color=c.sci_style.MUTED, linewidth=0.8,
+            linestyle="--")
     ax.set_xlabel("F01 (Hz)")
     ax.set_ylabel("Fpeak (Hz)")
     ax.set_xlim(200, 360)
     ax.set_ylim(150, 1350)
-    ax.set_title("(c) 21/108 peaks collapse onto F01")
+    ax.set_title("21/108 peaks collapse onto F01")
     ax.legend(fontsize=7.5, loc="upper left")
-    ax.grid(alpha=0.2)
+    ax.grid(alpha=0.35)
+    c.soften(ax)
+    c.panel_label(ax, "c")
 
     fig.suptitle("Fpeak mixture: the flat-vs-modulated difference is a "
-                 "proportion effect, not a location shift", fontsize=11)
+                 "proportion effect, not a location shift", fontsize=10)
     fig.tight_layout(rect=(0, 0, 1, 0.94))
     c.savefig(fig, "F_fpeak_mixture.pdf")
     plt.close(fig)

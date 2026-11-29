@@ -29,11 +29,18 @@ DATA_PATH = (REPO_ROOT / "2026APMCM_C_Q1Q3" / "data" / "raw"
              / "Data01_AfricanPenguins_seasurface_calls_acoustics.csv")
 FIG_DIR = ANALYSIS_DIR / "figures"
 
+# Unified "Sea Salt Coral" figure style (paper_work/style/sci_style.py).
+STYLE_DIR = REPO_ROOT / "paper_work" / "style"
+if str(STYLE_DIR) not in sys.path:
+    sys.path.insert(0, str(STYLE_DIR))
+import sci_style  # noqa: E402  (needs STYLE_DIR on sys.path first)
+
 # ---------------------------------------------------------------------------
 # fixed design constants
 # ---------------------------------------------------------------------------
 CLASSES = ["flat", "mod", "tv"]
-COLORS = {"flat": "#1f77b4", "mod": "#ff7f0e", "tv": "#2ca02c"}
+COLORS = dict(sci_style.COLORS)
+FILLS = dict(sci_style.FILLS)
 MARKERS = {"flat": "o", "mod": "s", "tv": "^"}
 LINESTYLES = {"flat": "-", "mod": "--", "tv": ":"}
 SEED = 0                 # model-level randomness (scikit-learn random_state)
@@ -414,7 +421,7 @@ def write_csv(df: pd.DataFrame, name: str) -> Path:
 def savefig(fig, name: str) -> Path:
     FIG_DIR.mkdir(parents=True, exist_ok=True)
     path = FIG_DIR / name
-    fig.savefig(path, format="pdf", bbox_inches="tight")
+    fig.savefig(path, format="pdf", **sci_style.SAVEFIG)
     print(f"[write] {path}")
     return path
 
@@ -423,19 +430,17 @@ def apply_style():
     import matplotlib
     matplotlib.use("Agg")
     import matplotlib.pyplot as plt
-    plt.rcParams.update({
-        "font.family": "DejaVu Sans",
-        "pdf.fonttype": 42,
-        "ps.fonttype": 42,
-        "font.size": 9,
-        "axes.titlesize": 10,
-        "axes.labelsize": 9,
-        "axes.spines.top": False,
-        "axes.spines.right": False,
-        "legend.frameon": False,
-        "figure.dpi": 150,
-    })
+    sci_style.apply_style()
+    plt.rcParams.update({"figure.dpi": 150})
     return plt
+
+
+def panel_label(ax, letter: str, x: float = -0.12, y: float = 1.05) -> None:
+    sci_style.panel_label(ax, letter, x=x, y=y)
+
+
+def soften(ax) -> None:
+    sci_style.soften(ax)
 
 
 def fmt_p(p) -> str:

@@ -35,6 +35,7 @@ Outputs (q3_work/analysis/):
 from __future__ import annotations
 
 import argparse
+import sys
 import warnings
 from pathlib import Path
 
@@ -63,12 +64,18 @@ SEED_BOOT_TRK = 20261204
 B_PERM = 20000
 B_BOOT = 5000
 
-BLUE = "#257de0"
-ORANGE = "#f47230"
-AQUA = "#00b894"
-GREY = "#6b6b6b"
-INK = "#191919"
-BLUE_RAMP = ["#cce3fd", "#9dc8f7", "#6aabf1", "#338ced", "#2370cd", "#1757ac", "#0e3d7e"]
+# Unified "Sea Salt Coral" figure style (paper_work/style/sci_style.py).
+STYLE_DIR = ROOT / "paper_work" / "style"
+if str(STYLE_DIR) not in sys.path:
+    sys.path.insert(0, str(STYLE_DIR))
+import sci_style  # noqa: E402
+
+BLUE = sci_style.COLORS["flat"]
+ORANGE = sci_style.COLORS["mod"]
+AQUA = sci_style.COLORS["tv"]
+GREY = sci_style.MUTED
+INK = sci_style.TEXT
+BLUE_RAMP = sci_style.SEQ_BLUE
 
 
 # ---------------------------------------------------------------------------
@@ -796,42 +803,16 @@ def setup_mpl():
     matplotlib.use("Agg")
     import matplotlib.pyplot as plt
 
-    plt.rcParams.update(
-        {
-            "font.family": "DejaVu Sans",
-            "pdf.fonttype": 42,
-            "ps.fonttype": 42,
-            "font.size": 9,
-            "axes.titlesize": 10,
-            "axes.labelsize": 9,
-            "xtick.labelsize": 8,
-            "ytick.labelsize": 8,
-            "legend.fontsize": 7.5,
-            "legend.frameon": False,
-            "axes.spines.top": False,
-            "axes.spines.right": False,
-            "axes.grid": True,
-            "grid.alpha": 0.25,
-            "grid.linewidth": 0.6,
-            "axes.axisbelow": True,
-            "axes.edgecolor": "#4d4d4d",
-            "text.color": INK,
-            "axes.labelcolor": INK,
-            "xtick.color": "#4d4d4d",
-            "ytick.color": "#4d4d4d",
-        }
-    )
+    sci_style.apply_style()
     return plt
 
 
 def make_figure(vr, cont, null):
-    from matplotlib.colors import LinearSegmentedColormap
-
     plt = setup_mpl()
     import matplotlib.gridspec as gridspec
 
     v = vr.set_index("estimand")
-    cmap = LinearSegmentedColormap.from_list("seq_blue", BLUE_RAMP)
+    cmap = sci_style.sequential_cmap()
 
     fig = plt.figure(figsize=(10.8, 7.8))
     gs = gridspec.GridSpec(
@@ -869,8 +850,11 @@ def make_figure(vr, cont, null):
     axA.set_yticklabels([f"{s} (n={int(nrow[i])})" for i, s in enumerate(TYPES)])
     axA.set_xlabel("First response call type (VR1)")
     axA.set_ylabel("Playback stimulus type")
-    axA.set_title("(a) Stimulus $\\times$ first response call\n(cell shading = row %; counts and % printed)")
+    axA.set_title("Stimulus $\\times$ first response call\n"
+                  "(cell shading = row %; counts and % printed)")
     axA.grid(False)
+    sci_style.panel_label(axA, "a")
+    sci_style.soften(axA)
 
     # ---- (b) matching rates ------------------------------------------------
     groups = []
@@ -883,7 +867,8 @@ def make_figure(vr, cont, null):
     for i, (lab, nn, row) in enumerate(groups):
         yy = y[i]
         base = float(row["null_mean"])
-        axB.plot([base, row["value"]], [yy, yy], color="#b9b9b9", lw=0.9, zorder=1)
+        axB.plot([base, row["value"]], [yy, yy], color=sci_style.SPINE,
+                 lw=0.9, zorder=1)
         axB.plot(base, yy, marker="D", ms=4.4, mfc="white", mec=GREY,
                  mew=1.0, ls="none", zorder=2,
                  label="chance baseline" if i == 0 else None)
@@ -908,13 +893,17 @@ def make_figure(vr, cont, null):
     ])
     axB.set_xlim(0.0, 1.0)
     axB.set_xlabel("Trial-level matching rate (strict)")
-    axB.set_title("(b) Matching rate vs its group-specific chance baseline")
+    axB.set_title("Matching rate vs its group-specific chance baseline")
     axB.legend(loc="lower left", handletextpad=0.4, borderaxespad=0.2)
     axB.grid(axis="y", visible=False)
+    axB.grid(axis="x", alpha=0.6)
+    sci_style.panel_label(axB, "b")
+    sci_style.soften(axB)
 
     # ---- (c) permutation null ---------------------------------------------
     nulls = null[null["test"] == "match_strict_rate_sharpnull"]["statistic"].to_numpy()
-    axC.hist(nulls, bins=48, color=BLUE_RAMP[1], edgecolor="white", linewidth=0.5)
+    axC.hist(nulls, bins=48, color=sci_style.FILLS["flat"], edgecolor="white",
+             linewidth=0.5)
     obs = float(v.loc["match_rate_trial_strict", "value"])
     pval = float(v.loc["test_match_strict_vs_chance", "p_value"])
     axC.axvline(obs, color=ORANGE, lw=2.0, label=f"observed = {obs:.3f}")
@@ -930,18 +919,21 @@ def make_figure(vr, cont, null):
     axC.set_xlabel("Overall matching rate under shuffled stimulus labels")
     axC.set_ylabel("Permutation draws")
     axC.set_title(
-        f"(c) Chance baseline: {len(nulls):,} label permutations "
+        f"Chance baseline: {len(nulls):,} label permutations "
         "(response sets and call counts held fixed)"
     )
     axC.legend(loc="upper left", handletextpad=0.4, borderaxespad=0.3)
     axC.grid(axis="x", visible=False)
+    axC.grid(axis="y", alpha=0.6)
+    sci_style.panel_label(axC, "c")
+    sci_style.soften(axC)
 
     fig.suptitle(
         "Response-call types: sparse data, no differential matching by stimulus type",
         fontsize=10.5, color=INK, y=0.985,
     )
-    fig.savefig(FIG / "F_vr.pdf", format="pdf", bbox_inches="tight",
-                metadata={"Creator": "matplotlib"})
+    fig.savefig(FIG / "F_vr.pdf", format="pdf",
+                metadata={"Creator": "matplotlib"}, **sci_style.SAVEFIG)
     plt.close(fig)
     print("[fig] wrote", FIG / "F_vr.pdf")
 

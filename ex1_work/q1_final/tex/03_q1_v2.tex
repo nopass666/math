@@ -109,15 +109,17 @@ report the multiclass Brier score, Brier skill, log loss, expected calibration
 error (ECE) and maximum calibration error (MCE). Leave-one-date-out
 cross-validation holds out all calls from one date.
 
-The crosswalk uses Q2's four-parameter logistic fidelity $F(d)$ and Q3's
+The crosswalk uses Q2 v2's four-parameter logistic fidelity $F(d)$ and Q3's
 playback response probability $P(d)$ for \texttt{context = "all"}; their
 product $E(d)=F(d)P(d)$ is the Q4 index. We rebuild both curves on the seven
-distances from 4 to 256 m and obtain the $E=0.5$ radius by PCHIP interpolation
-plus Brent root finding. The reconstruction matches \texttt{q4\_index.csv} and
+distances from 4 to 256 m and obtain a PCHIP reconstruction of the $E=0.5$
+radius; this reconstruction matches \texttt{q4\_index.csv} and the earlier
 \texttt{q4\_radius.csv} cell by cell (maximum absolute difference
-$4.9\times10^{-5}$; radii agree at Q4's one-decimal precision). Q2 and Q3 use
-the official labels, not Q1 outputs; the crosswalk supplies candidate
-variables and explicit tests.
+$4.9\times10^{-5}$). The R6 radii reported here are the Q4 v2 point estimates
+from an equal-weight Fisher-$z$ composite solved continuously on 5--200 m;
+Q4 v2 supplies a joint upper envelope and an unidentified lower bound, not
+confidence intervals. Q2 and Q3 use the official labels, not Q1 outputs; the
+crosswalk supplies candidate variables and explicit tests.
 
 \subsection{Results}
 
@@ -400,16 +402,21 @@ two-voice still has $F=0.676$, modulated 0.571 and flat 0.358. Response probabil
 distance (0.776 versus 0.725 and 0.664 at 64 m) and decays most slowly. The
 product $E$ is ordered two-voice $>$ modulated $>$ flat from 32 m onward:
 0.595, 0.560 and 0.419 at 64 m; 0.502, 0.392 and 0.222 at 128 m. The $E=0.5$
-radii are 39.70, 89.12 and 128.84 m (Table~\ref{tab:q1cross},
+radii are the Q4 v2 equal-weight Fisher-$z$ point estimates: 39.83 m (flat),
+91.98 m (modulated) and 128.06 m (two-voice) (Table~\ref{tab:q1cross},
 Fig.~\ref{fig:cross}).
 
 \begin{table}[!htbp]
 \centering
 \caption{Fidelity $F(d)$, playback response probability $P(d)$ and effectiveness
-$E(d)=F(d)P(d)$ at three distances, with the $E=0.5$ radius. Curves were rebuilt
-from the Q2 logistic and Q3 response table and validated against
-\texttt{q4\_index.csv} and \texttt{q4\_radius.csv} (maximum absolute difference
-$4.8978\times10^{-5}$ for $F$ cells and $4.9913\times10^{-5}$ for $E$ cells).}
+$E(d)=F(d)P(d)$ at three distances, with the $E=0.5$ radius. F, P and E cells
+were rebuilt from the Q2 logistic and Q3 response table and validated against
+\texttt{q4\_index.csv} (maximum absolute difference $4.8978\times10^{-5}$ for
+$F$ cells and $4.9913\times10^{-5}$ for $E$ cells). Radii are Q4 v2
+equal-weight Fisher-$z$ point estimates solved continuously on 5--200 m; the
+Q1 PCHIP reconstruction on the 4--256 m grid gives 39.70, 89.12 and 128.84 m.
+Q4 v2's F/P upper envelope is 73.6/140.1/175.2 m and its lower envelope never
+reaches 0.5, so the range is an envelope, not a confidence interval.}
 \label{tab:q1cross}
 \scriptsize
 \setlength{\tabcolsep}{2.8pt}
@@ -417,9 +424,9 @@ $4.8978\times10^{-5}$ for $F$ cells and $4.9913\times10^{-5}$ for $E$ cells).}
 \toprule
 Type & $F_{64}$ & $F_{128}$ & $F_{256}$ & $P_{64}$ & $P_{128}$ & $P_{256}$ & $E_{64}$ & $E_{128}$ & $E_{256}$ & Radius (m) \\
 \midrule
-flat & 0.6321 & 0.3582 & 0.1780 & 0.6635 & 0.6203 & 0.5319 & 0.4194 & 0.2222 & 0.0946 & 39.70 \\
-modulated & 0.7717 & 0.5709 & 0.2510 & 0.7253 & 0.6859 & 0.5924 & 0.5597 & 0.3916 & 0.1487 & 89.12 \\
-two-voice & 0.7672 & 0.6759 & 0.2792 & 0.7760 & 0.7420 & 0.6531 & 0.5954 & 0.5015 & 0.1824 & 128.84 \\
+flat & 0.6321 & 0.3582 & 0.1780 & 0.6635 & 0.6203 & 0.5319 & 0.4194 & 0.2222 & 0.0946 & 39.83 \\
+modulated & 0.7717 & 0.5709 & 0.2510 & 0.7253 & 0.6859 & 0.5924 & 0.5597 & 0.3916 & 0.1487 & 91.98 \\
+two-voice & 0.7672 & 0.6759 & 0.2792 & 0.7760 & 0.7420 & 0.6531 & 0.5954 & 0.5015 & 0.1824 & 128.06 \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -430,26 +437,47 @@ two-voice & 0.7672 & 0.6759 & 0.2792 & 0.7760 & 0.7420 & 0.6531 & 0.5954 & 0.501
 \caption{Quantitative crosswalk from call type to transmission. (a) Fidelity
 $F(d)$; (b) playback response probability $P(d)$ for \texttt{context = "all"};
 (c) effectiveness $E(d)=F(d)P(d)$ with the $E=0.5$ threshold. Curves were
-rebuilt from the Q2 and Q3 source tables and match the Q4 index and radius
-files cell by cell.}
+rebuilt from the Q2 and Q3 source tables and match the Q4 index cells; the
+$E=0.5$ radii quoted in the text are Q4 v2 point estimates.}
 \label{fig:cross}
 \end{figure}
 
-The ranking contains an instructive reversal. On Q2's fidelity threshold
-$F=0.5$, the order is modulated (144.6 m) $>$ two-voice (131.8 m) $>$ flat
-(92.5 m); on Q4's effectiveness radius $E=0.5$, it is two-voice (128.8 m) $>$
-modulated (89.1 m) $>$ flat (39.7 m). The geometry explains it: $E=0.5$
-requires $F=0.5/P\approx0.67$--$0.74$, on the shoulder of the fidelity curve,
-so multiplying by $P$ moves modulated's contour far inward while two-voice's
-plateau-then-cliff curve moves by only about 3 m. The $E$ curves cross at
-27.76 m. This ordering must be read with Q2's own uncertainty: Q2's bootstrap
-gives a median two-voice minus modulated difference of $+26.42$ m,
-$P(\text{tv}>\text{mod})=0.735$, and a 95\% interval of $-77.8$ to $+139.4$ m
-that crosses zero, while two-voice's upper endpoint is right-censored at
-256 m (63 of 290 replicate curves never reach 0.5). The Q2 point ordering is
-therefore not robust, and the Q4 reversal is consistent with Q2's uncertainty
-rather than a contradiction; we describe it as suggestive. Q2 and Q3 use
-official labels, and the crosswalk supplies candidate variables and tests.
+The ranking contains an instructive reversal, but it is a point-estimate
+tendency rather than a resolved ordering. On Q2 v2's fidelity threshold
+$F=0.5$, the point estimates are modulated (144.65 m; same-estimator 95\% CI
+140.39--149.17) $>$ two-voice (131.77 m; 131.68--131.86) $>$ flat (92.46 m;
+90.52--94.50). On Q4 v2's effectiveness radius $E=0.5$, they are two-voice
+(128.06 m) $>$ modulated (91.98 m) $>$ flat (39.83 m). The geometry explains
+the reversal: $E=0.5$ requires $F=0.5/P\approx0.67$--$0.74$, on the shoulder
+of the fidelity curve, so multiplying by $P$ moves modulated's contour inward
+by about 53 m while two-voice's plateau-then-cliff curve moves by only about
+4 m. The $E$ curves cross at 27.76 m.
+
+This ordering must be read with the corrected Q2 v2 uncertainty. The narrow
+two-voice interval is the sampling uncertainty of the mean curve; the
+steepness is not identified, with a $k$-profile range of 128.06--204.09 m and
+a model-form range of 131.76--173.05 m (modulated: 128.04--180.08 and
+144.65--158.34; flat: 84.68--106.81 and 89.41--92.45). These ranges are
+sensitivity profiles, not confidence intervals. The old replicate
+bootstrap---median two-voice minus modulated $+26.42$ m,
+$P(\text{tv}>\text{mod})=0.735$, an interval crossing zero, and a 256 m
+right-censored upper endpoint---is superseded: no observed 256 m fidelity
+exceeds 0.5 (two-voice $n=210$, mean 0.279, maximum 0.419), and the 63 refits
+previously called censored all lack a 256 m observation. The Q2 point ordering
+mod $>$ tv is therefore a tendency, not an established result; it is neither
+confirmed by the narrow same-estimator intervals nor overturned by the
+withdrawn censoring argument. The Q4 point ordering tv $>$ mod $>$ flat is
+likewise weight- and model-form-dependent: equal weights give
+39.83/91.98/128.06 m, Q1-information weights 47.09/100.39/128.91 m, and
+entropy weights 18.79/66.50/92.65 m (entropy cuts flat by 53\% and two-voice
+by 28\%). The Q4 v2 joint F/P upper envelope is 73.63/140.07/175.23 m and the
+lower envelope never reaches 0.5, so the range is an envelope, not a
+confidence interval. Under a 20\% correlation decay all three point radii fall
+below 0.5 (modulated misses by 0.00107), the P-upper radii are
+36.50/82.08/126.77 m and the joint upper radii are 42.41/127.80/127.92 m, so
+``all not crossed'' is not uncertainty-robust. We describe the reversal as
+suggestive. Q2 and Q3 use official labels, and the crosswalk supplies
+candidate variables and tests.
 
 Playback data provide a functional counterpart. Raw counts show approach rates
 of 0/139 for the control, 4/48 = 8.33\% for flat, 8/33 = 24.24\% for modulated
@@ -516,7 +544,8 @@ two-voice has the highest and slowest-decaying response probability. The
 effectiveness reversal shows that fidelity-optimal and communication-optimal
 are different targets. For conservation, the relevant radius depends on the
 function being protected: about 40 m for flat if the most vulnerable type sets
-the constraint, about 129 m for two-voice if recruitment is the target.
+the constraint, about 128 m for two-voice if recruitment is the target (Q4 v2
+point estimates; the ordering is weight- and model-form-dependent).
 
 \subsection{Limitations}
 
@@ -545,9 +574,18 @@ check. Calibration intervals are wide (Brier 95\% CI 0.0566--0.1932), and the
 MCE is driven by a four-call bin. Permutation $p$-values have resolution
 0.001, and the S1 ExtraTrees value uses a logistic-regression null as an
 approximation. Finally, the source paper is version 1 of a preprint awaiting
-peer review, the Q2 two-voice endpoint is right-censored at 256 m, Q3's
-response probability is marginalised over context, $E=F\cdot P$ is an index
-rather than a fitted probability, and the 500 Hz threshold is a priori.
+peer review; Q3's response probability is marginalised over context and its
+direct distance odds ratios are null (any 0.997, vocal 1.005, heads-up 0.989,
+approach 0.988), with no call-type differences; Q2's behaviour-linked
+distances are withdrawn or labelled model-dependent; and $E=F\cdot P$ is an
+index rather than a fitted probability. The earlier claim that the two-voice
+endpoint is right-censored at 256 m is withdrawn: no observed 256 m fidelity
+exceeds 0.5 (two-voice $n=210$, mean 0.279, maximum 0.419), and the 63 refits
+previously called censored all lack a 256 m observation. The Q4 v2 radii
+(39.83/91.98/128.06 m) carry a joint upper envelope of 73.63/140.07/175.23 m
+and no identified lower bound, not a confidence interval; under weighting they
+range from 18.79/66.50/92.65 m (entropy) to 47.09/100.39/128.91 m
+(Q1-information). The 500 Hz threshold is a priori.
 
 \subsection{Conclusions}
 
@@ -586,7 +624,8 @@ of 45.37\% and 44.44\%. S2 permutation $p=0.000999$; S1 ExtraTrees is $+12.0$
 points above majority ($p=0.0076$) while S1 logistic regression is at chance
 ($p=0.4006$); leave-one-date-out accuracy is 91.67\% (99/108). Functionally,
 contact is shared by all three types and recruitment is carried mainly by
-modulated and two-voice; the $E=0.5$ radii are 39.7, 89.1 and 128.8 m, but
-Q2's own bootstrap does not resolve the modulated versus two-voice order, so
-the reversal is suggestive only.
+modulated and two-voice; the $E=0.5$ point radii are 39.83, 91.98 and
+128.06 m (Q4 v2, equal weights), but the ordering is a point-estimate tendency
+sensitive to weighting and model form, and the Q4 v2 range is an envelope
+rather than a confidence interval, so the reversal is suggestive only.
 \end{enumerate}

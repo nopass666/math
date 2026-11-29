@@ -252,18 +252,23 @@ def main() -> int:
     vals = np.array([perm_ll_mean[f] for f in feats])
     errs = np.array([perm_ll_sd[f] for f in feats])
     order = np.argsort(vals)
-    group_colors = {"source": "#4C72B0", "filter": "#55A868",
-                    "temporal": "#C44E52", "structure": "#8172B2"}
+    group_colors = {"source": c.COLORS["flat"], "filter": c.COLORS["tv"],
+                    "temporal": c.COLORS["mod"],
+                    "structure": c.sci_style.COLORS["violet"]}
     cols = [group_colors[c.FEATURE_GROUP[feats[i]]] for i in order]
     ax.barh(np.arange(len(feats)), vals[order], xerr=errs[order],
-            color=cols, edgecolor="black", linewidth=0.4, capsize=2)
+            color=cols, edgecolor="white", linewidth=0.6, capsize=2,
+            error_kw={"ecolor": c.sci_style.TEXT, "elinewidth": 1.0,
+                      "capthick": 1.0})
     ax.set_yticks(np.arange(len(feats)))
     ax.set_yticklabels([feats[i] for i in order], fontsize=8)
     ax.set_xlabel("Increase in held-out log loss when permuted")
-    ax.set_title("(a) RF permutation importance\n(single 75/25 fit)")
-    ax.grid(axis="x", alpha=0.25)
+    ax.set_title("RF permutation importance\n(single 75/25 fit)")
+    ax.grid(axis="x", alpha=0.5)
     handles = [plt.Rectangle((0, 0), 1, 1, color=v) for v in group_colors.values()]
-    ax.legend(handles, group_colors.keys(), fontsize=7, loc="lower right")
+    ax.legend(handles, group_colors.keys(), fontsize=8, loc="lower right")
+    c.soften(ax)
+    c.panel_label(ax, "a")
 
     # (b) PIC analogue
     ax = axes[1]
@@ -272,21 +277,24 @@ def main() -> int:
     order = np.argsort(pic_vals)
     cols = [group_colors[c.FEATURE_GROUP[pic_feats[i]]] for i in order]
     ax.barh(np.arange(len(pic_feats)), np.array(pic_vals)[order],
-            color=cols, edgecolor="black", linewidth=0.4)
-    ax.axvline(1.0, color="0.3", linestyle="--", linewidth=0.9)
-    ax.text(1.02, 0.2, "PIC = 1", fontsize=7, color="0.3")
+            color=cols, edgecolor="white", linewidth=0.6)
+    ax.axvline(1.0, color=c.sci_style.MUTED, linestyle="--", linewidth=0.9)
+    ax.text(1.02, 0.2, "PIC = 1", fontsize=7, color=c.sci_style.MUTED)
     ax.set_yticks(np.arange(len(pic_feats)))
     ax.set_yticklabels([pic_feats[i] for i in order], fontsize=8)
     ax.set_xlabel("PIC analogue (between-type CV / within-type CV)")
-    ax.set_title("(b) Discriminability index\n(F02 undefined outside tv)")
-    ax.grid(axis="x", alpha=0.25)
+    ax.set_title("Discriminability index\n(F02 undefined outside tv)")
+    ax.grid(axis="x", alpha=0.5)
+    c.soften(ax)
+    c.panel_label(ax, "b")
 
     # (c) standardised coefficients heatmap (S2 model)
     ax = axes[2]
     mat = np.array([[coef_s2[t][FEATURES_MODEL.index(f)] for t in c.CLASSES]
                     for f in FEATURES_MODEL])
     vmax = np.max(np.abs(mat))
-    im = ax.imshow(mat, cmap="RdBu_r", vmin=-vmax, vmax=vmax, aspect="auto")
+    im = ax.imshow(mat, cmap=c.sci_style.diverging_cmap(), vmin=-vmax,
+                   vmax=vmax, aspect="auto")
     ax.set_xticks(range(3))
     ax.set_xticklabels(["flat", "mod", "tv"])
     ax.set_yticks(range(len(FEATURES_MODEL)))
@@ -296,12 +304,18 @@ def main() -> int:
             ax.text(j, i, f"{mat[i, j]:+.2f}", ha="center", va="center",
                     fontsize=7, color="black" if abs(mat[i, j]) < 0.6 * vmax
                     else "white")
-    ax.set_title("(c) Standardised multinomial\nlogit coefficients (S2)")
-    fig.colorbar(im, ax=ax, fraction=0.046, pad=0.03, label="log-odds per SD")
+    ax.set_title("Standardised multinomial\nlogit coefficients (S2)")
+    ax.grid(False)
+    cb = fig.colorbar(im, ax=ax, fraction=0.046, pad=0.03,
+                      label="log-odds per SD")
+    cb.ax.tick_params(labelsize=8, width=0.8, length=3)
+    cb.outline.set_linewidth(0.6)
+    cb.outline.set_edgecolor(c.sci_style.SPINE)
+    c.panel_label(ax, "c")
 
     fig.suptitle("What separates the three call types: structural flags "
                  "dominate; F01 retains independent source information",
-                 fontsize=11)
+                 fontsize=10)
     fig.tight_layout(rect=(0, 0, 1, 0.93))
     c.savefig(fig, "F_importance.pdf")
     plt.close(fig)

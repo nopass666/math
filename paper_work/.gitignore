@@ -1,0 +1,7 @@
+# 论文工作目录发布规则
+intro/tex/review/
+**/__pycache__/
+*.aux
+*.log
+*.toc
+*.out

@@ -1,0 +1,11 @@
+file,mtime,size_bytes,sha256_16,rows
+q2_work/model_v2/q2_distance_table_v2.csv,2026-11-30 00:36:29,8973,44fbc80bca7a58d3,9
+q2_work/model_v2/q2_selected_parameters_v2.csv,2026-11-30 00:36:24,938,4a59ebec43cf0582,3
+q2_work/model_v2/q2_model_form_distances_v2.csv,2026-11-30 00:36:29,5000,3f7793cb43c30463,15
+q2_work/model_v2/q2_profile_k_detail.csv,2026-11-30 00:36:24,99193,f2139adee26f2e40,540
+q2_work/model_v2/q2_profile_distance_ranges.csv,2026-11-30 00:36:24,1001,5af79834b9f8059b,9
+q2_work/model_v2/q2_composite_v2.csv,2026-11-30 00:30:40,210136,8d13e1c1c1a14695,6300
+q3_work/fix/q3_presp_v2.csv,2026-11-29 23:14:31,13727,06b2ab1a4d918c30,156
+q2 yazeli/q2_analysis/q2_weight_schemes.csv,2026-11-29 14:32:05,265,a16e9963ca4d17ee,3
+q2 yazeli/q2_analysis/q2_sensitivity_parameters.csv,2026-11-29 14:32:05,3245,1e565b42adeb9f73,24
+q2 yazeli/q2_analysis/q2_sensitivity_distances.csv,2026-11-29 14:32:05,2831,1ddd1f625fcbe7c8,72

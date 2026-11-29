@@ -15,6 +15,18 @@ All numbers below are written by `scripts/build_crosswalk.py` into the CSV files
 in this folder; none are hand-entered. `scripts/make_figure.py` writes the
 figure. Both scripts are deterministic (no random seed is needed).
 
+> **Revision 2026-11-30 (Q2 v2 / Q4 v2).** Q2 v2 withdraws the old
+> "two-voice right-censored at 256 m" claim: no observed 256 m fidelity
+> exceeds 0.5 (flat/mod/tv $n$ = 290/300/210, means 0.176/0.251/0.279, maxima
+> 0.317/0.386/0.419), and the 63 refits previously called censored all lack a
+> 256 m observation. Q2 v2 replaces the old replicate-bootstrap interval with
+> a same-estimator CI plus $k$-profile and model-form ranges. Q4 v2 uses an
+> equal-weight Fisher-$z$ composite and continuous solves on 5--200 m, giving
+> $E=0.5$ point radii 39.83/91.98/128.06 m, a joint F/P upper envelope
+> 73.63/140.07/175.23 m, and no identified lower bound. The numeric CSVs in
+> this folder are not rewritten: their F/P/E values rest on the unchanged Q2
+> point estimates. See `README_revision.md`.
+
 ## 0. Provenance and scope
 
 | Input | Role |
@@ -45,7 +57,7 @@ the primary source, `q3_presp.csv`, where it is exact.
 | P(d) vs `q4_index.p_resp` (4 dp file) | 21 | 4.991936234932659e-05 | 4-dp storage limit | 21/21 exact after rounding to 4 dp |
 | E(d)=F*P vs `q4_index.index` | 21 | 4.991281388642965e-05 | < 1e-3 | PASS; 21/21 exact after rounding to 4 dp |
 | Q2 threshold distances solve F(d)=threshold | 9 | 2.4428563985090523e-04 | < 1e-3 | PASS |
-| E=0.5 radius vs `q4_radius.csv` | 3 | 0.0 at 1 dp (0.0397 m at full precision) | exact at Q4 output precision | PASS (39.7 / 89.1 / 128.8 m) |
+| E=0.5 radius vs earlier `q4_radius.csv` (legacy Q4) | 3 | 0.0 at 1 dp (0.0397 m at full precision) | exact at Q4 output precision | PASS (39.7 / 89.1 / 128.8 m); Q4 v2 radii use a different estimator, see §3.1 |
 
 Context check: `q3_presp.csv` has 84 rows over contexts
 `after, all, commuting, searching`; all 21 `q4_index.p_resp` cells equal the
@@ -66,12 +78,13 @@ panels. Values at 64/128/256 m (from `q1_crosswalk.csv`):
 The near-field rank is mod > tv > flat for F, but tv > mod > flat for P at every
 distance. E is tv > mod > flat from 32 m onward.
 
-## 3. Effective communication radius at E thresholds
+## 3. Effective communication radius at E thresholds (Q1 PCHIP reconstruction)
 
 Primary method: PCHIP interpolation of the 7-point E(d) grid plus Brent root
-finding — the same method as Q4. Linear interpolation on the E(d) grid is
-reported as a sensitivity check. `not crossed` means E never reaches the
-threshold on 4–256 m.
+finding. Linear interpolation on the E(d) grid is reported as a sensitivity
+check. `not crossed` means E never reaches the threshold on 4–256 m. These are
+Q1's internal reconstruction values against the earlier Q4 radius file; R6
+uses the Q4 v2 point estimates in §3.1.
 
 | Type | E=0.5 (PCHIP) | E=0.5 (linear) | E=0.6 (PCHIP) | E=0.6 (linear) | E=0.7 |
 |---|---:|---:|---:|---:|---:|
@@ -79,29 +92,52 @@ threshold on 4–256 m.
 | mod | **89.12 m** | 86.73 m | **34.04 m** | 33.61 m | not crossed |
 | tv | **128.84 m** | 128.61 m | **51.61 m** | 48.80 m | not crossed |
 
-Q4 reference at E=0.5: flat 39.7, mod 89.1, tv 128.8 m (all reproduced).
+Earlier Q4 reference at E=0.5: flat 39.7, mod 89.1, tv 128.8 m (all reproduced
+from the legacy radius file). Q4 v2 values are in §3.1.
 Max E on the grid: flat 0.5971, mod 0.6243, tv 0.6119, so **E=0.7 is unreachable
 for all three types and E=0.6 is unreachable for flat**. Only E=0.5 gives a
 radius for every call type.
 
 Method sensitivity at E=0.5 is 0.36 m (flat), 2.40 m (mod), 0.23 m (tv).
-At E=0.6, the Q4 scenario table reports mod 34.1 and tv 51.5 m, 0.1 m away from
-the PCHIP values here because `q4_scen.csv` interpolates `round(F,4) * round(P,4)`
-separately rather than the rounded product `round(F*P,4)`; this is a minor
-internal Q4 method difference, not a data disagreement.
+At E=0.6, the earlier Q4 scenario table reports mod 34.1 and tv 51.5 m, 0.1 m
+away from the PCHIP values here because it interpolates `round(F,4) *
+round(P,4)` separately rather than the rounded product `round(F*P,4)`; this is
+a minor legacy Q4 method difference, not a data disagreement.
+
+### 3.1 Q4 v2 revision (used in R6)
+
+Q4 v2 uses the equal-weight Fisher-$z$ composite and continuous solves on
+5--200 m with the Q3 v2 response surface. Point radii at $E=0.5$ are flat
+**39.83 m**, mod **91.98 m** and tv **128.06 m**. The joint F/P upper envelope
+is **73.63/140.07/175.23 m**; the joint lower envelope never reaches 0.5 on
+the support, so `radius_low` is undefined rather than zero. The range is an
+outer envelope, not a joint 95 % CI (F and P are independent data sources).
+
+Weight sensitivity at $E=0.5$ (Q2's canonical schemes, full table in
+`q4_sensitivity.csv`): equal weights 39.83/91.98/128.06 m; Q1-information
+weights 47.09/100.39/128.91 m; entropy weights 18.79/66.50/92.65 m. Entropy
+cuts the flat radius by 53 % and the tv radius by 28 %. At 20 % correlation
+decay all three point radii fall below 0.5 (mod misses by 0.00107); P-upper
+radii are 36.50/82.08/126.77 m and joint F/P upper radii are
+42.41/127.80/127.92 m, so "all not crossed" is not uncertainty-robust.
+
+Sources: `q4_work/analysis/q4_radius_v2.csv`, `q4_sensitivity.csv`,
+`q4_scen_e_v2.csv`.
 
 ## 4. Ranking and the mod/tv rank flip
 
-| Type | Q2 F=0.5 distance (m) | Q2 rank | Q4 E=0.5 radius (m) | Q4 rank | Change (Q4 − Q2) |
+| Type | Q2 F=0.5 distance (m) | Q2 rank | Q4 v2 E=0.5 radius (m) | Q4 rank | Change (Q4 − Q2) |
 |---|---:|---:|---:|---:|---:|
-| flat | 92.455 | 3 | 39.70 | 3 | 0 |
-| mod | 144.645 | 1 | 89.12 | 2 | +1 |
-| tv | 131.765 | 2 | 128.84 | 1 | −1 |
+| flat | 92.455 | 3 | 39.83 | 3 | 0 |
+| mod | 144.645 | 1 | 91.98 | 2 | +1 |
+| tv | 131.765 | 2 | 128.06 | 1 | −1 |
 
-- **Q2 fidelity-only ordering (threshold 0.5): mod > tv > flat.**
-- **Q4 effectiveness ordering (E = 0.5): tv > mod > flat.**
+- **Q2 v2 fidelity-only point ordering (threshold 0.5): mod > tv > flat.**
+- **Q4 v2 effectiveness point ordering (E = 0.5): tv > mod > flat.**
 - **Flip: mod and tv swap ranks 1 and 2; flat stays third.** The flip is stated
-  in `q1_ranking.csv` (`q2_order`, `q4_order`, `rank_flip`).
+  in `q1_ranking.csv` (`q2_order`, `q4_order`, `rank_flip`); that CSV retains
+  the earlier Q4 radius values (39.70/89.12/128.84 m). Both orderings are
+  point-estimate tendencies, not resolved results.
 
 ### Why the flip happens
 
@@ -113,10 +149,10 @@ internal Q4 method difference, not a data disagreement.
 2. **The E=0.5 contour sits on the shoulder of F, where the two curves have
    different shapes.** E=0.5 requires F = 0.5/P, i.e. roughly 0.67–0.74 on the
    crossing shoulder, not F=0.5. Mod's shallow logistic (k=0.0278,
-   d50=135.8 m) covers ~55.5 m between F=0.714 (89.1 m, where E=0.5) and F=0.5
+   d50=135.8 m) covers ~52.7 m between F≈0.705 (92.0 m, where E=0.5) and F=0.5
    (144.6 m), so multiplying by P moves its contour far inward. tv's curve
-   (k=0.440, d50=131.3 m) is a plateau then a cliff: F=0.676 at 128 m and F=0.5
-   at 131.8 m, so its 0.5 contour moves inward by only ~2.9 m (131.8→128.8 m).
+   (k=0.44, d50=131.3 m) is a plateau then a cliff: F=0.676 at 128 m and F=0.5
+   at 131.8 m, so its 0.5 contour moves inward by only ~3.7 m (131.8→128.1 m).
    The fidelity-only radius therefore rewards mod's gradual tail, while the E
    radius rewards tv's plateau.
 3. **The E curves cross early.** E(mod) − E(tv) changes sign at **27.76 m**
@@ -131,17 +167,26 @@ probability is highest and its P decline is slowest, and because its F stays on
 the plateau out to ~128 m. Robustness on E is therefore not the same as
 robustness on spectral fidelity alone.
 
-### Q2 internal tension (important)
+### Q2 v2 uncertainty (revised; supersedes the old replicate bootstrap)
 
-`q2_distance_table.csv` point estimates give mod 144.6 > tv 131.8 m at
-threshold 0.5, but `q2_ranking.csv`, built from replicate-level bootstrap
-distances, gives median(tv − mod) = **+26.42 m** with P(tv > mod) = 0.735 and a
-95 % interval of −77.8 to +139.4 m. The 12.9 m point-estimate advantage of mod
-lies well inside that interval, and tv's bootstrap upper endpoint is censored
-at 256 m (63 of 290 fitted repeat curves never reach 0.5 within the grid;
-`n_upper_censored=63`, `ci_high_censored=True`). The Q2 mod > tv ordering is
-therefore **not robust**, and the Q4 flip to tv > mod is consistent with Q2's
-own uncertainty rather than a contradiction of the Q2 data.
+Q2 v2 gives F=0.5 point estimates flat 92.46 m [90.52, 94.50], mod 144.65 m
+[140.39, 149.17] and tv 131.77 m [131.68, 131.86], where the intervals are
+same-estimator percentile bootstraps of the weighted distance-mean logistic4
+fit (2,000 draws). The $k$-profile ranges are flat 84.68–106.81, mod
+128.04–180.08 and tv 128.06–204.09 m; the model-form ranges are flat
+89.41–92.45, mod 144.65–158.34 and tv 131.76–173.05 m. These ranges are
+sensitivity profiles, not confidence intervals: the narrow tv interval is the
+sampling uncertainty of the mean curve, while the tv steepness is not
+identified.
+
+The Q2 point ordering mod > tv is therefore a **point-estimate tendency**, not
+a resolved result. The old replicate-bootstrap statement (median tv−mod
++26.42 m, P(tv>mod)=0.735, 95 % interval −77.8 to +139.4 m) is superseded, as
+is the 256 m right-censoring: no observed 256 m fidelity exceeds 0.5 (tv
+n=210, mean 0.279, max 0.419), and the 63 refits previously called censored
+all lack a 256 m observation. The Q4 flip to tv > mod is likewise a
+weight- and model-form-dependent point-estimate tendency, not a contradiction
+of Q2's data.
 
 ## 5. Information function: contact shared, recruitment for mod/tv
 
@@ -190,16 +235,19 @@ curve (meta p.13), not Aubin 2000.
 
 - **flat** is the least robust on both F and E: no AM/FM structure, fastest
   spectral decay (F 0.632→0.178 between 64 and 256 m), lowest P, and E=0.5 at
-  only 39.7 m. The meta-paper's independent degradation result — flat loses 50 %
+  only 39.83 m. The meta-paper's independent degradation result — flat loses 50 %
   correlation at 64–128 m, whereas mod/tv do so at 128–256 m (p.13, refs_digest
   §1.4) — points the same way.
 - **mod** holds fidelity best in the near field (U=0.845) but its shallow decay
-  and faster P decline collapse E early (E=0.5 at 89.1 m).
+  and faster P decline collapse E early (E=0.5 at 91.98 m).
 - **tv** has the lowest fidelity plateau but the highest and most slowly
   declining P, and its plateau-then-cliff F keeps F≈0.68 at 128 m; it therefore
-  has the largest E radius (128.8 m at E=0.5).
+  has the largest E point radius (128.06 m at E=0.5).
 
-Ordering for transmission robustness (E-based): **tv > mod > flat**.
+Ordering for transmission robustness (E-based point estimates):
+**tv > mod > flat**, with weight and model-form sensitivity (equal-weight
+39.83/91.98/128.06 m; entropy 18.79/66.50/92.65 m). The Q4 v2 range is an
+envelope, not a CI.
 
 ## 7. Key acoustic measures passed downstream (R7)
 
@@ -233,17 +281,22 @@ kept. R7 refines that list to `has_F02`, `has_pulse`, `Fpeak`, plus `F01` and
 1. **Meta-paper status.** Thiebault et al. 2026 is version 1, peer review
    awaiting (refs_digest §12 row 10). All literature numbers above are from
    that version.
-2. **Q2 tv censoring.** tv's Q2 uncertainty interval is right-censored at 256 m:
-   63 of 290 bootstrap fits never cross 0.5 within 4–256 m, and the 95 % upper
-   endpoint is 256 m (`ci_high_censored=True`). The tv ordering should be
-   reported with this censoring flag. In `q2_distance_table.csv`,
-   `right_censored=False` refers to the point-estimate fit (131.8 m), while
-   `ci_high_censored=True` refers to the bootstrap upper endpoint; the two
-   flags describe different things and must be read together.
+2. **Q2 v2 uncertainty; old censoring withdrawn.** The earlier "tv
+   right-censored at 256 m" statement is withdrawn: no observed 256 m fidelity
+   exceeds 0.5 (tv n=210, mean 0.279, max 0.419), and the 63 refits previously
+   called censored all lack a 256 m observation. Q2 v2 reports a same-estimator
+   95 % CI (tv 131.68–131.86 m) plus k-profile (128.06–204.09 m) and
+   model-form (131.76–173.05 m) ranges. The latter are sensitivity profiles,
+   not CIs; mod vs tv remains a point-estimate tendency.
 3. **Q3 context marginalisation.** P(d) uses `context = "all"`, a model without
    a Context term (marginalised over after/commuting/searching) at
    `Npenguins = 8`. Q4 uses the same column; this crosswalk is internally
-   consistent but the P values are not context-specific.
+   consistent but the P values are not context-specific. Q3's direct distance
+   odds ratios are null (0.9969 any, 1.005 vocal, 0.9893 heads-up, 0.9881
+   approach) and call types do not differ (mod vs flat OR 1.17, p=0.73; tv vs
+   flat OR 1.52, p=0.33), so P(d) is a fitted response surface, not an
+   established distance effect. Q2's behaviour-linked distances are withdrawn
+   or model-dependent.
 4. **Q2 parameters use the official type labels**, not Q1 classifier
    predictions: Q2 fits the degradation experiment's `flat/mod/tv` files
    directly. Classification error from Q1 is not propagated into F or E.
@@ -258,12 +311,12 @@ kept. R7 refines that list to `has_F02`, `has_pulse`, `Fpeak`, plus `F01` and
 7. **q4_index.csv is rounded to 4 decimals.** The P < 1e-6 criterion is met
    against `q3_presp.csv` exactly; against `q4_index.csv` the best possible
    agreement is 5e-5, and the check is 21/21 exact at 4 dp.
-8. **Q2 internal ranking tension.** See §4: the point-estimate mod > tv
-   ordering is not supported by Q2's own replicate-level bootstrap
-   (`q2_ranking.csv` median tv−mod = +26.42 m, P(tv>mod)=0.735). Treat mod vs tv
-   as unresolved in Q2 alone; the Q4 E ordering is consistent with the
-   bootstrap direction but also inherits Q3 model uncertainty, which is not
-   propagated here.
+8. **Q2 v2 mod/tv ordering.** See §4: the point-estimate mod > tv ordering
+   is a tendency, not resolved. The same-estimator CIs are narrow, but the
+   k-profile and model-form ranges overlap and the tv steepness is not
+   identified; the old replicate bootstrap and 256 m censoring are
+   superseded. The Q4 E ordering is also weight- and model-form-dependent,
+   and its range is an envelope, not a CI.
 9. **Sample mismatch.** Q1 descriptors use Data01 (108 recorded calls:
    44/40/24). Q2 and Q3 use the playback/degradation experiments, whose
    stimulus counts differ (Data02 call trials: 48/33/58). The crosswalk maps

@@ -11,6 +11,7 @@
 from __future__ import annotations
 
 import re
+import sys
 from pathlib import Path
 
 import numpy as np
@@ -29,6 +30,12 @@ FIG = OUT / "figures"
 LOGS = OUT / "logs"
 SEED = 20261126
 
+# Unified "Sea Salt Coral" figure style (single source of truth).
+STYLE_DIR = ROOT / "paper_work" / "style"
+if str(STYLE_DIR) not in sys.path:
+    sys.path.insert(0, str(STYLE_DIR))
+import sci_style  # noqa: E402
+
 COMBOS = ["C000", "C100", "C010", "C001", "C110", "C101", "C011", "C111"]
 COMBO_LABELS = {
     "C000": "No response",
@@ -42,13 +49,16 @@ COMBO_LABELS = {
 }
 CALLTYPE_LEVELS = ["control", "flat", "mod", "tv"]
 
-# Validated categorical palette (dataviz skill reference instance, light mode)
-PALETTE = ["#257de0", "#f47230", "#00b894", "#f2a600",
-           "#ee7fac", "#008a17", "#6a4ce2", "#ec4647"]
-INK = "#191919"
-INK2 = "#5f5f5f"
-GRID = "#d9d9d9"
-CONTROL_GRAY = "#8c8c8c"
+# Unified "Sea Salt Coral" palette (paper_work/style/sci_style.py).
+# Slot order: flat, mod, tv, control, accent, violet, then pastel fills.
+PALETTE = [sci_style.COLORS["flat"], sci_style.COLORS["mod"],
+           sci_style.COLORS["tv"], sci_style.COLORS["control"],
+           sci_style.COLORS["accent"], sci_style.COLORS["violet"],
+           sci_style.FILLS["flat"], sci_style.FILLS["mod"]]
+INK = sci_style.TEXT
+INK2 = sci_style.MUTED
+GRID = sci_style.GRID
+CONTROL_GRAY = sci_style.COLORS["control"]
 
 
 def ensure_dirs():
@@ -394,34 +404,14 @@ def setup_mpl():
     matplotlib.use("Agg")
     import matplotlib.pyplot as plt
 
-    plt.rcParams.update({
-        "font.family": "DejaVu Sans",
-        "pdf.fonttype": 42,
-        "ps.fonttype": 42,
-        "font.size": 9,
-        "axes.titlesize": 11,
-        "axes.labelsize": 9.5,
-        "xtick.labelsize": 8.5,
-        "ytick.labelsize": 8.5,
-        "legend.fontsize": 8,
-        "axes.edgecolor": "#5f5f5f",
-        "axes.linewidth": 0.8,
-        "axes.spines.top": False,
-        "axes.spines.right": False,
-        "grid.color": GRID,
-        "grid.linewidth": 0.6,
-        "grid.alpha": 0.7,
-        "figure.dpi": 150,
-        "savefig.dpi": 300,
-        "axes.unicode_minus": False,
-    })
+    sci_style.apply_style()
     return plt
 
 
 def save_pdf(fig, name):
     ensure_dirs()
     path = FIG / name
-    fig.savefig(path, format="pdf", bbox_inches="tight")
+    fig.savefig(path, format="pdf", **sci_style.SAVEFIG)
     return path
 
 

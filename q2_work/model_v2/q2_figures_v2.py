@@ -26,48 +26,43 @@ from matplotlib.patches import Patch  # noqa: E402
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import q2_v2_common as common  # noqa: E402
 
+REPO = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(REPO / "paper_work" / "style"))
+import sci_style  # noqa: E402
+
+sci_style.apply_style()
+
 OUT = common.PACKAGE_DIR
 FIG = common.FIGURE_DIR
 
-# Validated categorical slots (light mode; all-pairs PASS; direct labels give
-# the contrast relief required for orange/aqua on a white surface).
+# Unified "Sea Salt Coral" mapping: call families keep their fixed slots, and
+# the three behaviour rows reuse the same three slots.
 SERIES = {
-    "flat": "#257de0",
-    "mod": "#f47230",
-    "tv": "#00b894",
-    "vocal": "#257de0",
-    "head_up": "#f47230",
-    "approach": "#00b894",
+    "flat": sci_style.COLORS["flat"],
+    "mod": sci_style.COLORS["mod"],
+    "tv": sci_style.COLORS["tv"],
+    "vocal": sci_style.COLORS["flat"],
+    "head_up": sci_style.COLORS["mod"],
+    "approach": sci_style.COLORS["tv"],
 }
-INK = "#191919"
-MUTED = "#666666"
-GRID = "#e5e7eb"
-BAND = "#9dc8f7"
-SURFACE = "#ffffff"
-
-plt.rcParams.update(
-    {
-        "font.family": "DejaVu Sans",
-        "font.size": 8.5,
-        "axes.edgecolor": MUTED,
-        "axes.labelcolor": INK,
-        "xtick.color": MUTED,
-        "ytick.color": MUTED,
-        "axes.titlesize": 9.5,
-        "axes.titleweight": "bold",
-        "legend.fontsize": 7.5,
-        "pdf.fonttype": 42,
-        "ps.fonttype": 42,
-    }
-)
+FILL = {
+    "flat": sci_style.FILLS["flat"],
+    "mod": sci_style.FILLS["mod"],
+    "tv": sci_style.FILLS["tv"],
+    "control": sci_style.FILLS["control"],
+}
+INK = sci_style.TEXT
+MUTED = sci_style.MUTED
+GRID = sci_style.GRID
+BAND = sci_style.FILLS["flat"]
+SURFACE = sci_style.SURFACE
 
 
 def panel_axes(ax):
-    ax.spines["top"].set_visible(False)
-    ax.spines["right"].set_visible(False)
-    ax.grid(True, color=GRID, linewidth=0.6, zorder=0)
+    """Recessive frame and soft grid from the shared style."""
+    sci_style.soften(ax)
+    ax.grid(True)
     ax.set_axisbelow(True)
-    ax.tick_params(length=2.5, width=0.6)
 
 
 def figure_f5():
@@ -100,7 +95,7 @@ def figure_f5():
                 curves.min(axis=0),
                 curves.max(axis=0),
                 color=BAND,
-                alpha=0.28,
+                alpha=0.35,
                 linewidth=0,
                 zorder=1,
                 label="k-profile 95% range",
@@ -116,7 +111,7 @@ def figure_f5():
             grid,
             common.fidelity_from_params(p, grid),
             color=color,
-            linewidth=2.0,
+            linewidth=1.6,
             zorder=3,
             label="logistic4 fit",
         )
@@ -125,10 +120,10 @@ def figure_f5():
             observed["mean"].to_numpy(float),
             yerr=observed["std"].to_numpy(float),
             fmt="o",
-            markersize=4.2,
+            markersize=4.0,
             color=color,
             ecolor=color,
-            elinewidth=0.9,
+            elinewidth=1.0,
             capsize=2,
             markeredgecolor=SURFACE,
             markeredgewidth=0.8,
@@ -165,6 +160,7 @@ def figure_f5():
         ax.set_xticks([4, 16, 64, 256])
         ax.set_xticklabels(["4", "16", "64", "256"])
         ax.set_title({"flat": "Flat", "mod": "Modulated", "tv": "Two-voice"}[call_type])
+        sci_style.panel_label(ax, {"flat": "a", "mod": "b", "tv": "c"}[call_type])
         ax.set_xlabel("Distance (m, log scale)")
         if call_type == "flat":
             ax.set_ylabel("Composite acoustic fidelity F(d)")
@@ -177,7 +173,7 @@ def figure_f5():
                 transform=ax.transAxes,
             )
     handles = [
-        Line2D([0], [0], color=INK, linewidth=2.0, label="logistic4 primary fit"),
+        Line2D([0], [0], color=INK, linewidth=1.6, label="logistic4 primary fit"),
         Line2D([0], [0], marker="o", color="none", markerfacecolor=INK,
                markeredgecolor=SURFACE, markersize=4.5, label="distance mean ± SD"),
         Line2D([0], [0], marker="D", color="none", markerfacecolor=INK,
@@ -196,12 +192,11 @@ def figure_f5():
     fig.suptitle(
         "Composite fidelity and the four-parameter logistic (primary acoustic model)",
         y=0.995,
-        fontsize=10.5,
-        fontweight="bold",
+        fontsize=10,
         color=INK,
     )
     fig.tight_layout(rect=(0, 0.06, 1, 0.97))
-    fig.savefig(FIG / "F5_v2.pdf", bbox_inches="tight")
+    fig.savefig(FIG / "F5_v2.pdf", **sci_style.SAVEFIG)
     plt.close(fig)
 
 
@@ -233,8 +228,8 @@ def figure_f6():
         ax.plot(
             [row["model_form_low_m"], row["model_form_high_m"]],
             [yy, yy],
-            color=color,
-            alpha=0.24,
+            color=FILL[call_type],
+            alpha=0.9,
             linewidth=8.0,
             solid_capstyle="butt",
             zorder=1,
@@ -243,7 +238,7 @@ def figure_f6():
             [row["profile_distance_low_m"], row["profile_distance_high_m"]],
             [yy, yy],
             color=MUTED,
-            linewidth=1.1,
+            linewidth=1.0,
             zorder=2,
         )
         for bound in (row["profile_distance_low_m"], row["profile_distance_high_m"]):
@@ -288,8 +283,7 @@ def figure_f6():
         0.02,
         0.955,
         "Effective distance: same-estimator CI, k-profile range and model-form range",
-        fontsize=10.5,
-        fontweight="bold",
+        fontsize=10,
         color=INK,
         ha="left",
     )
@@ -305,9 +299,9 @@ def figure_f6():
     handles = [
         Line2D([0], [0], marker="o", color=INK, linewidth=3.4, markersize=6,
                label="point + same-estimator 95% CI"),
-        Line2D([0], [0], color=MUTED, linewidth=1.1, marker="|", markersize=6,
+        Line2D([0], [0], color=MUTED, linewidth=1.0, marker="|", markersize=6,
                label="k-profile 95% distance range"),
-        Patch(facecolor=MUTED, alpha=0.25, label="model-form range (incl. anchored logistic3)"),
+        Patch(facecolor=FILL["control"], label="model-form range (incl. anchored logistic3)"),
     ]
     ax.legend(
         handles=handles,
@@ -328,7 +322,7 @@ def figure_f6():
         color=MUTED,
         ha="left",
     )
-    fig.savefig(FIG / "F6_v2.pdf", bbox_inches="tight")
+    fig.savefig(FIG / "F6_v2.pdf", **sci_style.SAVEFIG)
     plt.close(fig)
 
 
@@ -381,7 +375,7 @@ def figure_behavior():
                 [or_low, or_high],
                 [yy, yy],
                 color=color,
-                linewidth=2.0,
+                linewidth=1.6,
                 zorder=3,
             )
             ax.plot(
@@ -396,7 +390,7 @@ def figure_behavior():
                 [or_estimate],
                 [yy],
                 marker=marker_map[model],
-                markersize=5.5,
+                markersize=4.0,
                 markerfacecolor=color if filled else SURFACE,
                 markeredgecolor=color,
                 markeredgewidth=1.0,
@@ -424,7 +418,8 @@ def figure_behavior():
     ax.set_yticks([y_base[b] for b in behaviors])
     ax.set_yticklabels(["Vocal", "Heads-up", "Approach"])
     ax.set_xlabel("Call-vs-control odds ratio (log scale; ticks are OR)")
-    ax.set_title("A. Identified call-vs-control contrast", loc="left")
+    ax.set_title("Identified call-vs-control contrast", loc="left")
+    sci_style.panel_label(ax, "a")
 
     # Panel B: within-call fidelity slope.
     ax = axes[1]
@@ -449,7 +444,7 @@ def figure_behavior():
                 [row["ci_low_expid"], row["ci_high_expid"]],
                 [yy, yy],
                 color=color,
-                linewidth=2.0,
+                linewidth=1.6,
                 zorder=3,
             )
             ax.plot(
@@ -464,7 +459,7 @@ def figure_behavior():
                 [row["estimate"]],
                 [yy],
                 marker="o" if filled else "D",
-                markersize=5.5,
+                markersize=4.0,
                 markerfacecolor=color if filled else SURFACE,
                 markeredgecolor=color,
                 markeredgewidth=1.0,
@@ -487,31 +482,31 @@ def figure_behavior():
     ax.set_yticks([y_base[b] for b in behaviors])
     ax.set_yticklabels(["Vocal", "Heads-up", "Approach"])
     ax.set_xlabel("Within-call fidelity slope β$_F$ (log-odds per unit F)")
-    ax.set_title("B. Within-call fidelity association", loc="left")
+    ax.set_title("Within-call fidelity association", loc="left")
+    sci_style.panel_label(ax, "b")
 
     fig.text(
         0.02,
         0.955,
         "Behavior layer: what is identified after separating call-vs-control from fidelity",
-        fontsize=10.5,
-        fontweight="bold",
+        fontsize=10,
         color=INK,
         ha="left",
     )
     fig.text(
         0.10,
         0.045,
-        "A: filled = call indicator + group (no F); open = call indicator + F + group. "
+        "a: filled = call indicator + group (no F); open = call indicator + F + group. "
         "Thick bar = expID cluster 95% CI; dashed = playback-track cluster 95% CI. "
         "Approach controls are all zero (structural separation), so its finite ridge OR is not identified.\n"
-        "B: filled = call-only model (139 trials); open = call-indicator + F + group. "
+        "b: filled = call-only model (139 trials); open = call-indicator + F + group. "
         "Vocal is negative and non-significant; heads-up/approach are weak positive tendencies, not proven fidelity effects.",
         fontsize=6.4,
         color=MUTED,
         ha="left",
         va="bottom",
     )
-    fig.savefig(FIG / "F_behavior_effects.pdf", bbox_inches="tight")
+    fig.savefig(FIG / "F_behavior_effects.pdf", **sci_style.SAVEFIG)
     plt.close(fig)
 
 

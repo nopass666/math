@@ -52,6 +52,10 @@ from scipy.io import wavfile
 from scipy.signal import butter, find_peaks, hilbert, sosfiltfilt, spectrogram, welch
 from scipy.stats import spearmanr
 
+REPO = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(REPO / "paper_work" / "style"))
+import sci_style  # noqa: E402  (needs the style directory on sys.path)
+
 # --------------------------------------------------------------------------
 # Constants (documented in audio_notes.md)
 # --------------------------------------------------------------------------
@@ -507,36 +511,33 @@ def percentile_in(values: np.ndarray, value: float) -> float:
 # --------------------------------------------------------------------------
 
 def configure_matplotlib() -> None:
+    sci_style.apply_style()
     plt.rcParams.update({
-        "font.family": "DejaVu Sans",
         "font.size": FONT_SIZE,
         "axes.titlesize": TITLE_SIZE,
         "axes.labelsize": FONT_SIZE,
         "xtick.labelsize": FONT_SIZE,
         "ytick.labelsize": FONT_SIZE,
         "legend.fontsize": FONT_SIZE,
-        "pdf.fonttype": 42,
-        "ps.fonttype": 42,
-        "axes.linewidth": 1.0,
-        "grid.linewidth": 0.6,
-        "lines.linewidth": 1.0,
         "figure.dpi": 120,
         "savefig.dpi": 300,
     })
 
 
 def style_axis(ax, grid: bool = True) -> None:
-    ax.tick_params(direction="out", length=3.0, width=0.8, labelsize=FONT_SIZE)
-    for spine in ax.spines.values():
-        spine.set_linewidth(1.0)
+    sci_style.soften(ax)
+    ax.tick_params(labelsize=FONT_SIZE)
     if grid:
-        ax.grid(True, which="major", color="0.82", linewidth=0.6, alpha=0.8, zorder=0)
+        ax.grid(True, which="major", color=sci_style.GRID, linewidth=0.6,
+                alpha=0.8, zorder=0)
 
 
-def _ref_line(ax, y: float, color: str, ls: str, label: str) -> Line2D:
+def _ref_line(ax, y: float, color: str, ls: str, label: str,
+              halo: str = "white") -> Line2D:
     line, = ax.plot([0.0, 1.0], [y, y], transform=ax.get_yaxis_transform(),
-                    color=color, linestyle=ls, linewidth=1.2, label=label, zorder=6)
-    line.set_path_effects([pe.Stroke(linewidth=3.0, foreground="black", alpha=0.85), pe.Normal()])
+                    color=color, linestyle=ls, linewidth=1.4, label=label, zorder=6)
+    line.set_path_effects([pe.Stroke(linewidth=3.0, foreground=halo, alpha=0.95),
+                           pe.Normal()])
     return line
 
 
@@ -559,24 +560,25 @@ def make_examples_figure(signals: dict, d01: dict, outpath: Path) -> None:
     for row, (key, label) in enumerate(CALL_ORDER):
         sig = signals[key]
         x, sr, t = sig["x"], sig["sr"], sig["t"]
+        col = sci_style.COLORS[DATA01_CODE[key]]
         axw = fig.add_subplot(gs[row, 0])
         axs = fig.add_subplot(gs[row, 1])
 
         # Waveform ---------------------------------------------------------
-        axw.plot(t, x, color="#243B6B", linewidth=1.0, alpha=0.85,
+        axw.plot(t, x, color=col, linewidth=1.0, alpha=0.90,
                  label="Waveform", zorder=3)
-        axw.plot(sig["rms_t"], sig["rms"], color="#D95F02", linewidth=1.4,
-                 label="RMS (10 ms)", zorder=4)
+        axw.plot(sig["rms_t"], sig["rms"], color=sci_style.COLORS["accent"],
+                 linewidth=1.6, label="RMS (10 ms)", zorder=4)
         ymax = 1.08 * max(float(np.max(np.abs(x))), 1.0)
         axw.set_xlim(0.0, sig["duration"])
         axw.set_ylim(-ymax, ymax)
         axw.set_xlabel("Time (s)")
         axw.set_ylabel("Amplitude (int16 LSB)")
-        axw.set_title(f"({chr(97 + 2 * row)}) {label}: waveform",
-                      loc="left", fontweight="bold")
+        axw.set_title(f"{label}: waveform", loc="left")
         style_axis(axw)
+        sci_style.panel_label(axw, chr(97 + 2 * row), x=-0.14, y=1.03)
         if row == 0:
-            axw.legend(loc="upper right", framealpha=0.9, fontsize=FONT_SIZE,
+            axw.legend(loc="upper right", frameon=False, fontsize=FONT_SIZE,
                        handlelength=1.8, borderpad=0.3, labelspacing=0.25)
 
         # Spectrogram ------------------------------------------------------
@@ -586,41 +588,52 @@ def make_examples_figure(signals: dict, d01: dict, outpath: Path) -> None:
             detrend="constant", scaling="spectrum", mode="psd",
         )
         Sdb = 10.0 * np.log10(np.maximum(S, 1e-30) / np.max(S))
-        im = axs.pcolormesh(tt, f, Sdb, shading="auto", cmap="magma",
+        im = axs.pcolormesh(tt, f, Sdb, shading="auto",
+                            cmap=sci_style.sequential_cmap(),
                             vmin=SPEC_DB_FLOOR, vmax=0.0, rasterized=True)
         axs.set_ylim(0.0, SPEC_FMAX_HZ)
         axs.set_xlim(0.0, sig["duration"])
         axs.set_xlabel("Time (s)")
         axs.set_ylabel("Frequency (Hz)", labelpad=2.0)
         axs.yaxis.set_major_locator(MultipleLocator(500.0))
-        axs.set_title(f"({chr(98 + 2 * row)}) {label}: spectrogram",
-                      loc="left", fontweight="bold")
+        axs.set_title(f"{label}: spectrogram", loc="left")
         style_axis(axs, grid=False)
         axs.tick_params(labelsize=FONT_SIZE)
+        sci_style.panel_label(axs, chr(98 + 2 * row), x=-0.14, y=1.03)
 
         refs = d01[key]
         handles = [
-            _ref_line(axs, refs["f01_med"], "#00E5FF", "--",
-                      f"F01 {_fmt_hz(refs['f01_med'])} Hz"),
+            _ref_line(axs, refs["f01_med"], sci_style.COLORS["accent"], "--",
+                      f"F01 {_fmt_hz(refs['f01_med'])} Hz", halo="white"),
             _ref_line(axs, refs["fpeak_med"], "white", "--",
-                      f"Fpeak {_fmt_hz(refs['fpeak_med'])} Hz"),
+                      f"Fpeak {_fmt_hz(refs['fpeak_med'])} Hz", halo="black"),
         ]
         if key == "two-voice" and np.isfinite(refs["f02_med"]):
             handles.append(
-                _ref_line(axs, refs["f02_med"], "#7CFC00", ":",
-                          f"F02 {_fmt_hz(refs['f02_med'])} Hz")
+                _ref_line(axs, refs["f02_med"], sci_style.COLORS["violet"], ":",
+                          f"F02 {_fmt_hz(refs['f02_med'])} Hz", halo="white")
             )
-        axs.legend(handles=handles, loc="upper right", title="Data01 medians",
-                   title_fontsize=FONT_SIZE, fontsize=FONT_SIZE, framealpha=0.88,
-                   borderpad=0.28, labelspacing=0.22, handlelength=1.8)
+        leg = axs.legend(handles=handles, loc="upper right",
+                         title="Data01 medians", title_fontsize=FONT_SIZE,
+                         fontsize=FONT_SIZE, frameon=False, borderpad=0.28,
+                         labelspacing=0.22, handlelength=1.8)
+        for txt in leg.get_texts():
+            txt.set_path_effects([pe.withStroke(linewidth=2.4,
+                                                foreground="white",
+                                                alpha=0.95)])
+        for hl in leg.get_lines():
+            hl.set_path_effects([pe.withStroke(linewidth=3.0,
+                                               foreground="white",
+                                               alpha=0.95), pe.Normal()])
 
     cax = fig.add_subplot(gs[:, 2])
     cb = fig.colorbar(im, cax=cax)
     cb.set_label("Power (dB re panel maximum)", fontsize=FONT_SIZE)
     cb.ax.tick_params(labelsize=FONT_SIZE, width=0.8, length=3)
-    cb.outline.set_linewidth(0.8)
+    cb.outline.set_linewidth(0.6)
+    cb.outline.set_edgecolor(sci_style.SPINE)
 
-    fig.savefig(outpath, metadata=PDF_META)
+    fig.savefig(outpath, metadata=PDF_META, **sci_style.SAVEFIG)
     plt.close(fig)
 
 
@@ -639,6 +652,7 @@ def make_spectra_figure(signals: dict, d01: dict, outpath: Path) -> None:
         sig = signals[key]
         rec = sig["record"]
         est = rec["estimate"]
+        col = sci_style.COLORS[DATA01_CODE[key]]
         ax_sp = fig.add_subplot(gs[row, 0])
         ax_en = fig.add_subplot(gs[row, 1])
 
@@ -649,7 +663,7 @@ def make_spectra_figure(signals: dict, d01: dict, outpath: Path) -> None:
         amax = float(np.max(amp[band])) if np.any(band) else float(np.max(amp))
         adb = 20.0 * np.log10(np.maximum(amp, 1e-30) / max(amax, 1e-30))
         keep = fr <= SPEC_FMAX_HZ
-        ax_sp.plot(fr[keep], adb[keep], color="#243B6B", linewidth=1.0)
+        ax_sp.plot(fr[keep], adb[keep], color=col, linewidth=0.9)
         ax_sp.set_xlim(0.0, SPEC_FMAX_HZ)
         ax_sp.set_ylim(-60.0, 5.0)
         ax_sp.xaxis.set_major_locator(MultipleLocator(500.0))
@@ -664,33 +678,34 @@ def make_spectra_figure(signals: dict, d01: dict, outpath: Path) -> None:
             val_txt = f"F0 {f0:.1f}, Fpeak {fpeak:.1f} Hz"
         ax_sp.set_xlabel("Frequency (Hz)\n" + val_txt)
         ax_sp.set_ylabel("Amplitude (dB re maximum)")
-        ax_sp.set_title(f"({chr(97 + 2 * row)}) {label}: spectrum",
-                        loc="left", fontweight="bold")
+        ax_sp.set_title(f"{label}: spectrum", loc="left")
         style_axis(ax_sp)
+        sci_style.panel_label(ax_sp, chr(97 + 2 * row), x=-0.14, y=1.03)
 
         # Envelope ---------------------------------------------------------
         env = sig["env"]
         env_norm = env / max(float(np.max(env)), 1e-30)
         t = sig["t"]
         t0, t1 = sig["window"]
-        ax_en.axvspan(t0, t1, color="0.55", alpha=0.18, linewidth=0,
-                      label="analysis window", zorder=1)
-        ax_en.plot(t, env_norm, color="#C44E00", linewidth=1.2,
+        ax_en.axvspan(t0, t1, color=sci_style.TEMPLATE["gray_light"],
+                      alpha=0.65, linewidth=0, label="analysis window", zorder=1)
+        ax_en.plot(t, env_norm, color=col, linewidth=1.6,
                    label=f"Hilbert envelope (LP {ENV_LP_HZ:g} Hz)", zorder=3)
         if key != "flat":
             m = (t >= t0) & (t <= t1)
             pks = sig["peak_indices"]
             ax_en.plot(t[m][pks], env_norm[m][pks], linestyle="none", marker="o",
-                       markersize=3.2, markerfacecolor="black", markeredgecolor="white",
+                       markersize=3.8, markerfacecolor=sci_style.TEXT,
+                       markeredgecolor="white",
                        markeredgewidth=0.5, label=f"detected pulse peaks (n={len(pks)})",
                        zorder=5)
         ax_en.set_xlim(0.0, sig["duration"])
         ax_en.set_ylim(0.0, 1.10)
         ax_en.set_xlabel("Time (s)")
         ax_en.set_ylabel("Normalized envelope (a.u.)")
-        ax_en.set_title(f"({chr(98 + 2 * row)}) {label}: envelope",
-                        loc="left", fontweight="bold")
+        ax_en.set_title(f"{label}: envelope", loc="left")
         style_axis(ax_en)
+        sci_style.panel_label(ax_en, chr(98 + 2 * row), x=-0.14, y=1.03)
 
         if key == "flat":
             note = "No pulse train\n(PulseRate = NA in Data01)"
@@ -700,11 +715,11 @@ def make_spectra_figure(signals: dict, d01: dict, outpath: Path) -> None:
         ax_en.text(0.02, 0.04, note, transform=ax_en.transAxes, ha="left", va="bottom",
                    fontsize=FONT_SIZE, linespacing=1.15,
                    bbox=dict(boxstyle="round,pad=0.25", facecolor="white",
-                             edgecolor="0.7", alpha=0.86), zorder=6)
-        ax_en.legend(loc="upper right", framealpha=0.9, fontsize=FONT_SIZE,
+                             edgecolor=sci_style.SPINE, alpha=0.90), zorder=6)
+        ax_en.legend(loc="upper right", frameon=False, fontsize=FONT_SIZE,
                      handlelength=1.6, borderpad=0.28, labelspacing=0.22)
 
-    fig.savefig(outpath, metadata=PDF_META)
+    fig.savefig(outpath, metadata=PDF_META, **sci_style.SAVEFIG)
     plt.close(fig)
 
 

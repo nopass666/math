@@ -34,6 +34,7 @@ from q3_common import (
     fit_mnlogit, firth_inference, coef_index, wald_single, wald_joint, bh,
     sample_coef, softmax_ref, clean_term, setup_mpl, save_pdf, fmt_rrr,
 )
+import sci_style  # noqa: E402  (style path inserted by q3_common)
 
 warnings.filterwarnings("ignore")
 ensure_dirs()
@@ -1164,6 +1165,19 @@ def make_figure():
     groups = ["control", "flat", "mod", "tv"]
     g_labels = {"control": "Control", "flat": "Flat", "mod": "Modulated",
                 "tv": "Two-voice"}
+    # Sea Salt Coral encoding for the eight response profiles: no response =
+    # neutral control, single behaviours = saturated data colours, two-way
+    # profiles = matching pastel fills, all three = the validated violet slot.
+    combo_colors = [
+        sci_style.COLORS["control"],   # C000 No response
+        sci_style.COLORS["flat"],      # C100 Heads-up only
+        sci_style.COLORS["mod"],       # C010 Vocal only
+        sci_style.COLORS["tv"],        # C001 Approach only
+        sci_style.FILLS["flat"],       # C110 Heads-up + vocal
+        sci_style.FILLS["tv"],         # C101 Heads-up + approach
+        sci_style.FILLS["mod"],        # C011 Vocal + approach
+        sci_style.COLORS["violet"],    # C111 All three
+    ]
     fig = plt.figure(figsize=(13.2, 10.8))
     gs = fig.add_gridspec(2, 2, height_ratios=[1.05, 1.0], hspace=0.42,
                           wspace=0.32, left=0.08, right=0.985, top=0.93,
@@ -1185,7 +1199,7 @@ def make_figure():
                 vals.append(float(pred[(pred["prob_type"] == "marginal_standardized") &
                                        (pred["call_type"] == g) & (pred["combo"] == combo)]["observed_prob"].iloc[0]))
         axA.bar(np.arange(len(groups)), vals, bottom=bottom, width=0.68,
-                color=PALETTE[j], edgecolor="white", linewidth=0.9,
+                color=combo_colors[j], edgecolor="white", linewidth=0.9,
                 label=COMBO_LABELS[combo])
         bottom += np.array(vals)
     axA.set_xticks(np.arange(len(groups)))
@@ -1197,9 +1211,11 @@ def make_figure():
                  color=INK2)
     axA.set_ylim(0, 1.08)
     axA.set_ylabel("Probability")
-    axA.set_title("(A) Observed combination distribution", loc="left")
-    axA.grid(axis="y", alpha=0.35)
+    axA.set_title("Observed combination distribution", loc="left")
+    axA.grid(axis="y", alpha=0.6)
     axA.set_axisbelow(True)
+    sci_style.panel_label(axA, "A")
+    sci_style.soften(axA)
 
     # (B) predicted stacked distribution
     axB = fig.add_subplot(gs[0, 1])
@@ -1209,15 +1225,17 @@ def make_figure():
                             (pred["call_type"] == g) & (pred["combo"] == combo)]["prob"].iloc[0])
                 for g in groups]
         axB.bar(np.arange(len(groups)), vals, bottom=bottom, width=0.68,
-                color=PALETTE[j], edgecolor="white", linewidth=0.9)
+                color=combo_colors[j], edgecolor="white", linewidth=0.9)
         bottom += np.array(vals)
     axB.set_xticks(np.arange(len(groups)))
     axB.set_xticklabels([g_labels[g] for g in groups])
     axB.set_ylim(0, 1.08)
     axB.set_ylabel("Probability")
-    axB.set_title("(B) Firth multinomial-logit prediction", loc="left")
-    axB.grid(axis="y", alpha=0.35)
+    axB.set_title("Firth multinomial-logit prediction", loc="left")
+    axB.grid(axis="y", alpha=0.6)
     axB.set_axisbelow(True)
+    sci_style.panel_label(axB, "B")
+    sci_style.soften(axB)
 
     # (C) forest: average call vs control
     axC = fig.add_subplot(gs[1, 0])
@@ -1227,7 +1245,7 @@ def make_figure():
         row = model[(model["term"] == "call_vs_control_avg") &
                     (model["combo"] == combo)].iloc[0]
         structural = combo in STRUCTURAL_ZERO
-        col = PALETTE[0]
+        col = sci_style.COLORS["accent"]
         axC.plot([row["ci_low"], row["ci_high"]], [y, y], color=col,
                  linewidth=1.6, solid_capstyle="round", alpha=0.9)
         axC.plot(row["rrr"], y, marker="s" if structural else "o",
@@ -1237,15 +1255,17 @@ def make_figure():
         axC.text(430, y, f"{fmt_rrr(row['rrr'])} [{fmt_rrr(row['ci_low'])}, "
                          f"{fmt_rrr(row['ci_high'])}]",
                  va="center", ha="left", fontsize=7.4, color=INK)
-    axC.axvline(1.0, color=INK, linewidth=0.8, zorder=1)
+    axC.axvline(1.0, color=sci_style.MUTED, linewidth=0.8, zorder=1)
     axC.set_xscale("log")
     axC.set_yticks(ypos)
     axC.set_yticklabels([COMBO_LABELS[c] for c in combos_c], fontsize=8.5)
     axC.set_xlabel("Relative risk ratio vs no response (log scale)")
-    axC.set_title("(C) Call vs control, average over call types", loc="left")
-    axC.grid(axis="x", alpha=0.35)
+    axC.set_title("Call vs control, average over call types", loc="left")
+    axC.grid(axis="x", alpha=0.6)
     axC.set_axisbelow(True)
     axC.set_xlim(0.4, 3200)
+    sci_style.panel_label(axC, "C")
+    sci_style.soften(axC)
     axC.text(0.0, -0.24,
              "filled = identified; open = sample zero (0/139)\n"
              "exact 95% upper bound 2.62%; Firth-penalised, not identified",
@@ -1255,23 +1275,25 @@ def make_figure():
     axD = fig.add_subplot(gs[1, 1])
     off = 0.16
     for y, combo in zip(ypos, combos_c):
-        for dx, term, col, mk in [(-off, "mod_vs_flat", PALETTE[0], "o"),
-                                  (off, "tv_vs_flat", PALETTE[1], "s")]:
+        for dx, term, col, mk in [(-off, "mod_vs_flat", sci_style.COLORS["mod"], "o"),
+                                  (off, "tv_vs_flat", sci_style.COLORS["tv"], "s")]:
             row = model[(model["term"] == term) & (model["combo"] == combo)].iloc[0]
             axD.plot([row["ci_low"], row["ci_high"]], [y + dx, y + dx],
                      color=col, linewidth=1.4, solid_capstyle="round", alpha=0.9)
             axD.plot(row["rrr"], y + dx, marker=mk, markersize=5.5,
                      markerfacecolor=col, markeredgecolor="white",
                      markeredgewidth=0.6, zorder=3)
-    axD.axvline(1.0, color=INK, linewidth=0.8, zorder=1)
+    axD.axvline(1.0, color=sci_style.MUTED, linewidth=0.8, zorder=1)
     axD.set_xscale("log")
     axD.set_yticks(ypos)
     axD.set_yticklabels([COMBO_LABELS[c] for c in combos_c], fontsize=8.5)
     axD.set_xlabel("Relative risk ratio vs flat call (log scale)")
-    axD.set_title("(D) CallType contrasts within call trials", loc="left")
-    axD.grid(axis="x", alpha=0.35)
+    axD.set_title("CallType contrasts within call trials", loc="left")
+    axD.grid(axis="x", alpha=0.6)
     axD.set_axisbelow(True)
     axD.set_xlim(0.1, 120)
+    sci_style.panel_label(axD, "D")
+    sci_style.soften(axD)
     # annotate the BH-significant mod-vs-flat contrast
     row_sig = model[(model["term"] == "mod_vs_flat") & (model["combo"] == "C011")].iloc[0]
     y_sig = ypos[list(combos_c).index("C011")]
@@ -1281,14 +1303,14 @@ def make_figure():
              fontsize=7.0, color=INK, va="center", ha="left")
     from matplotlib.lines import Line2D
     axD.legend(handles=[
-        Line2D([], [], marker="o", color=PALETTE[0], linestyle="-",
+        Line2D([], [], marker="o", color=sci_style.COLORS["mod"], linestyle="-",
                markersize=5, label="Modulated vs flat"),
-        Line2D([], [], marker="s", color=PALETTE[1], linestyle="-",
+        Line2D([], [], marker="s", color=sci_style.COLORS["tv"], linestyle="-",
                markersize=5, label="Two-voice vs flat"),
     ], frameon=False, loc="upper center", bbox_to_anchor=(0.5, -0.13), ncol=2)
 
     # shared legend for combos
-    handles = [plt.Rectangle((0, 0), 1, 1, facecolor=PALETTE[j], edgecolor="white")
+    handles = [plt.Rectangle((0, 0), 1, 1, facecolor=combo_colors[j], edgecolor="white")
                for j in range(8)]
     labels = [COMBO_LABELS[c] for c in COMBOS]
     fig.legend(handles, labels, loc="lower center", ncol=4, frameon=False,

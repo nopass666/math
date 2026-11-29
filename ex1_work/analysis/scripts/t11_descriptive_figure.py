@@ -46,7 +46,7 @@ def main() -> int:
     fig, axes = plt.subplots(2, 4, figsize=(12.6, 7.4))
     axes = axes.ravel()
 
-    for ax, measure in zip(axes, c.MEASURES8):
+    for pi, (ax, measure) in enumerate(zip(axes, c.MEASURES8)):
         for i, t in enumerate(c.CLASSES):
             sub = df[df["CallType"] == t]
             vals = sub[measure].dropna().to_numpy(dtype=float)
@@ -56,29 +56,30 @@ def main() -> int:
                     [vals], positions=[i], widths=0.72,
                     showmeans=False, showmedians=False, showextrema=False)
                 for body in parts["bodies"]:
-                    body.set_facecolor(c.COLORS[t])
+                    body.set_facecolor(c.FILLS[t])
                     body.set_edgecolor(c.COLORS[t])
-                    body.set_alpha(0.30)
+                    body.set_alpha(0.90)
                     body.set_linewidth(0.8)
                 bp = ax.boxplot(
                     [vals], positions=[i], widths=0.16, patch_artist=True,
                     showfliers=False, whis=(5, 95),
-                    medianprops={"color": "black", "linewidth": 1.1},
-                    boxprops={"facecolor": "white", "edgecolor": "black",
-                              "linewidth": 0.8},
-                    whiskerprops={"color": "black", "linewidth": 0.8},
-                    capprops={"color": "black", "linewidth": 0.8})
+                    medianprops={"color": c.sci_style.TEXT, "linewidth": 1.2},
+                    boxprops={"facecolor": "white",
+                              "edgecolor": c.sci_style.TEXT,
+                              "linewidth": 0.7},
+                    whiskerprops={"color": c.sci_style.TEXT, "linewidth": 0.7},
+                    capprops={"color": c.sci_style.TEXT, "linewidth": 0.7})
                 for patch in bp["boxes"]:
                     patch.set_zorder(3)
                 jitter = rng.uniform(-0.16, 0.16, size=n)
-                ax.scatter(i + jitter, vals, s=9, marker=c.MARKERS[t],
-                           color=c.COLORS[t], alpha=0.65, linewidths=0.3,
+                ax.scatter(i + jitter, vals, s=12, marker=c.MARKERS[t],
+                           color=c.COLORS[t], alpha=0.70, linewidths=0.3,
                            edgecolors="white", zorder=4)
             else:
                 note = STRUCTURAL_NOTE.get((measure, t), f"n = {n}")
                 ax.text(i, 0.5, note, transform=ax.get_xaxis_transform(),
                         ha="center", va="center", fontsize=7.2,
-                        color="#555555", style="italic")
+                        color=c.sci_style.MUTED, style="italic")
 
         counts = [int((df["CallType"] == t).sum()) for t in c.CLASSES]
         ax.set_xticks([0, 1, 2])
@@ -86,17 +87,19 @@ def main() -> int:
                            fontsize=8)
         ax.set_title(measure, fontsize=10, pad=4)
         ax.set_ylabel(UNITS[measure], fontsize=8.5)
-        ax.grid(axis="y", color="#dddddd", linewidth=0.5, zorder=0)
+        ax.grid(axis="y", color=c.sci_style.GRID, linewidth=0.6, zorder=0)
         ax.set_axisbelow(True)
         ax.set_xlim(-0.55, 2.55)
+        c.soften(ax)
+        c.panel_label(ax, chr(97 + pi), x=-0.14, y=1.015)
 
-    handles = [plt.Line2D([], [], marker="o", linestyle="", markersize=6,
+    handles = [plt.Line2D([], [], marker="o", linestyle="", markersize=5,
                           color=c.COLORS[t], label=t) for t in c.CLASSES]
     fig.legend(handles=handles, loc="upper center", ncol=3, frameon=False,
                bbox_to_anchor=(0.5, 0.975), fontsize=9)
     fig.suptitle(
         "Eight acoustic measures by call type (N = 108: 44 flat, 40 modulated, "
-        "24 two-voice)", y=1.015, fontsize=11)
+        "24 two-voice)", y=1.015, fontsize=10)
     fig.tight_layout(rect=(0, 0, 1, 0.94))
 
     c.savefig(fig, "F_descriptive.pdf")

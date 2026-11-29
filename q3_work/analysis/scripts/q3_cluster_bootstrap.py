@@ -32,6 +32,7 @@ Fixed seeds; every plotted number is read back from the CSV.
 from __future__ import annotations
 
 import argparse
+import sys
 import warnings
 from pathlib import Path
 
@@ -68,12 +69,16 @@ FORMULA = (
     "C(Context, Treatment(reference='after')) + Distance + Npenguins"
 )
 
-# Validated categorical palette (dataviz skill, light mode):
-# blue #257de0 / orange #f47230, both single- and all-pair safe.
-BLUE = "#257de0"
-ORANGE = "#f47230"
-GREY = "#6b6b6b"
-INK = "#191919"
+# Unified "Sea Salt Coral" figure style (paper_work/style/sci_style.py).
+STYLE_DIR = ROOT / "paper_work" / "style"
+if str(STYLE_DIR) not in sys.path:
+    sys.path.insert(0, str(STYLE_DIR))
+import sci_style  # noqa: E402
+
+BLUE = sci_style.COLORS["flat"]
+ORANGE = sci_style.COLORS["mod"]
+GREY = sci_style.MUTED
+INK = sci_style.TEXT
 
 
 # ---------------------------------------------------------------------------
@@ -375,31 +380,7 @@ def setup_mpl():
     matplotlib.use("Agg")
     import matplotlib.pyplot as plt
 
-    plt.rcParams.update(
-        {
-            "font.family": "DejaVu Sans",
-            "pdf.fonttype": 42,
-            "ps.fonttype": 42,
-            "font.size": 9,
-            "axes.titlesize": 10,
-            "axes.labelsize": 9,
-            "xtick.labelsize": 8,
-            "ytick.labelsize": 8,
-            "legend.fontsize": 7.5,
-            "legend.frameon": False,
-            "axes.spines.top": False,
-            "axes.spines.right": False,
-            "axes.grid": True,
-            "grid.alpha": 0.25,
-            "grid.linewidth": 0.6,
-            "axes.axisbelow": True,
-            "axes.edgecolor": "#4d4d4d",
-            "text.color": INK,
-            "axes.labelcolor": INK,
-            "xtick.color": "#4d4d4d",
-            "ytick.color": "#4d4d4d",
-        }
-    )
+    sci_style.apply_style()
     return plt
 
 
@@ -452,9 +433,12 @@ def make_figure(sens):
     axA.set_yticklabels([lab for _, lab in est])
     axA.set_xlim(-0.02, 0.80)
     axA.set_xlabel("Response-rate difference (call $-$ control)")
-    axA.set_title("(a) Response-rate differences: expID vs track cluster")
+    axA.set_title("Response-rate differences: expID vs track cluster")
     axA.legend(loc="lower right", handletextpad=0.4, borderaxespad=0.2)
     axA.grid(axis="y", visible=False)
+    axA.grid(axis="x", alpha=0.6)
+    sci_style.panel_label(axA, "a")
+    sci_style.soften(axA)
 
     # ---- (b) pooled Type OR ------------------------------------------------
     r = s.loc["pooled_type_or_any"]
@@ -487,8 +471,11 @@ def make_figure(sens):
     axB.set_yticklabels([lab for lab, *_ in rows])
     axB.set_ylim(-0.7, 3.7)
     axB.set_xlabel("Odds ratio, call vs control (log scale)")
-    axB.set_title("(b) Pooled Type OR (any response)")
+    axB.set_title("Pooled Type OR (any response)")
     axB.grid(axis="y", visible=False)
+    axB.grid(axis="x", alpha=0.6)
+    sci_style.panel_label(axB, "b")
+    sci_style.soften(axB)
 
     # ---- (c) design effect -------------------------------------------------
     order = [
@@ -528,15 +515,18 @@ def make_figure(sens):
     axC.set_yticklabels([lab for _, lab in order])
     axC.set_ylim(-0.6, len(order) - 0.4)
     axC.set_xlabel("Design effect = Var$_{track}$ / Var$_{expID}$  (log scale)")
-    axC.set_title("(c) Design effect and effective number of tracks")
+    axC.set_title("Design effect and effective number of tracks")
     axC.grid(axis="y", visible=False)
+    axC.grid(axis="x", alpha=0.6)
+    sci_style.panel_label(axC, "c")
+    sci_style.soften(axC)
 
     fig.suptitle(
         "Track-level clustering is modest, but the control arm has no track ID",
         fontsize=10.5, color=INK, y=0.985,
     )
     fig.savefig(FIG / "F_cluster_sensitivity.pdf", format="pdf",
-                bbox_inches="tight", metadata={"Creator": "matplotlib"})
+                metadata={"Creator": "matplotlib"}, **sci_style.SAVEFIG)
     plt.close(fig)
     print("[fig] wrote", FIG / "F_cluster_sensitivity.pdf")
 

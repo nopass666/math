@@ -5,20 +5,35 @@ playback support.
 Run with:
     C:/ProgramData/Anaconda3/python.exe q4_work/analysis/build_q4_v2.py
 
-All outputs go to q4_work/analysis/.  No tracked file is modified.
+All outputs go to q4_work/analysis/.  No tracked file is modified.  All paths
+are derived from this file's location, so the script works from any cwd.
 
-Inputs (read-only):
+Semantic corrections (Q4-A audit)
+--------------------------------
+* The problem's 0.5/0.6/0.7 levels are **recognition thresholds on F**, not
+  thresholds on the effectiveness index E.  E=0.5 is kept as the effectiveness
+  radius; recognition radii are reported separately for F=0.5/0.6/0.7.
+* F weighting: equal-weight Fisher-z is the actual primary (Q2 v2).  The two
+  Q2 sensitivity schemes are reported explicitly: Q1-information (weighted
+  Fisher-z) and entropy (weighted geometric mean).  No invariance claim.
+* R = N*P is an all-or-none upper bound (P is a group-level any-response
+  probability).  Expected individuals are reported as N*q*P with q scenario
+  values, plus an independent-bird conversion q = 1-(1-P)^(1/N).
+* P is used only on 5-200 m, flagged by the Q3 v2 `in_support` column.
+
+Inputs (read-only)
+------------------
     q2_work/model_v2/q2_distance_table_v2.csv
     q2_work/model_v2/q2_selected_parameters_v2.csv
     q2_work/model_v2/q2_model_form_distances_v2.csv
     q2_work/model_v2/q2_profile_k_detail.csv
     q2_work/model_v2/q2_composite_v2.csv
     q3_work/fix/q3_presp_v2.csv
-    ex1_work/analysis/q1_information.csv
-    2026APMCM_C_Q1Q3/data/derived/q2_fit.csv, q3_presp.csv (old Q4 inputs,
-        comparison only)
-    2026APMCM_C_Q1Q3/data/raw/Data03-11_*.csv (family-level acoustic
-        correlations, for the weighting sensitivity)
+    q2 yazeli/q2_analysis/q2_weight_schemes.csv          (canonical weights)
+    q2 yazeli/q2_analysis/q2_sensitivity_parameters.csv  (old sensitivity fits)
+    q2 yazeli/q2_analysis/q2_sensitivity_distances.csv   (old sensitivity radii)
+    2026APMCM_C_Q1Q3/data_derived/q2_fit.csv, q3_presp.csv, q4_radius.csv
+    2026APMCM_C_Q1Q3/data/raw/Data03-11_*.csv             (family correlations)
 
 Method summary
 --------------
@@ -26,11 +41,12 @@ E(d,c) = F(d) * P(d,c), an index (not a probability).
 F(d)   = Q2 v2 logistic4 point curve, F = L + (U-L)/(1+exp(k(d-d50))).
 F band = pointwise min/max over (i) every k-profile refit inside the 95%
          profile and (ii) the distinct model forms logistic4, hill4, weibull4,
-         logistic3_anchor.  This is a plausibility envelope, not a CI.
+         logistic3_anchor.  Plausibility envelope, not a CI.
 P(d)   = Q3 v2 context="all" response probability (context-free logit,
          Npenguins=8); P_low/P_high = its 2.5/97.5 percentile bootstrap CI.
 E band = F_low*P_low to F_high*P_high, an outer envelope, not a joint CI.
-Radius = largest root of E(d)=threshold on 5<=d<=200 m.
+Radius = largest root on 5<=d<=200 m (some pointwise P CI bounds are not
+         monotone, so the largest crossing is used).
 
 Fixed seed: 20261128 + sum(ord(call_type + "logistic4")) for the weighted
 logistic fits, identical to Q2 v2.  No Monte Carlo is run here; the Q3 CI is
@@ -39,6 +55,7 @@ read from q3_presp_v2.csv.
 
 from __future__ import annotations
 
+import hashlib
 import json
 import math
 import sys
@@ -60,13 +77,17 @@ HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
 Q2 = ROOT / "q2_work" / "model_v2"
 Q3 = ROOT / "q3_work" / "fix"
-EX1 = ROOT / "ex1_work" / "analysis"
+Q2OLD = ROOT / "q2 yazeli" / "q2_analysis"
 DERIVED = ROOT / "2026APMCM_C_Q1Q3" / "data_derived"
 FIG = HERE / "figures"
 FIG.mkdir(parents=True, exist_ok=True)
 
 sys.path.insert(0, str(Q2))
 import q2_v2_common as q2common  # corrected Q2 v2 helpers
+
+# Unified "Sea Salt Coral" figure style (single source: paper_work/style).
+sys.path.insert(0, str(ROOT / "paper_work" / "style"))
+import sci_style  # noqa: E402
 
 CALLS = ["flat", "mod", "tv"]
 CALL_LABEL = {"flat": "Flat call", "mod": "Modulated call", "tv": "Two-voice call"}
@@ -76,10 +97,11 @@ N_VALUES = [3, 8, 15]
 Q_VALUES = [0.3, 0.5, 0.7, 1.0]
 DISTANCES = np.array([5, 10, 20, 30, 40, 50, 60, 70, 80, 100, 120, 150, 200], dtype=float)
 
-COLOR = {"flat": "#257de0", "mod": "#f47230", "tv": "#00b894"}
-INK = "#191919"
-INK2 = "#666666"
-GRID = "#dddddd"
+COLOR = {ct: sci_style.COLORS[ct] for ct in CALLS}
+FILL = {ct: sci_style.FILLS[ct] for ct in CALLS}
+INK = sci_style.TEXT
+INK2 = sci_style.MUTED
+REF = sci_style.COLORS["control"]  # reference / old-fit marks
 
 # ---------------------------------------------------------------------------
 # helpers
@@ -158,7 +180,7 @@ def envelope(candidates, d):
 
 
 def roots_on_support(g, grid):
-    """All sign-change roots of g on grid, largest last."""
+    """All sign-change roots of g on grid, ascending."""
     v = np.asarray(g(grid), dtype=float)
     idx = np.where(np.sign(v[:-1]) * np.sign(v[1:]) < 0.0)[0]
     roots = []
@@ -171,19 +193,19 @@ def roots_on_support(g, grid):
     return sorted(roots)
 
 
-def effective_radius(g, grid):
-    """Largest crossing on the support (index is decreasing by construction)."""
+def largest_root(g, grid):
     rr = roots_on_support(g, grid)
     return rr[-1] if rr else np.nan
 
 
-def radius_status(radius, e_at_5, e_at_200, threshold):
+def radius_status(radius, value_start, value_end, threshold,
+                  beyond_label="beyond_200m"):
     if np.isfinite(radius):
         return "crossed"
-    if e_at_5 < threshold:
+    if value_start < threshold:
         return "not_crossed"
-    if e_at_200 > threshold:
-        return "beyond_200m"
+    if value_end > threshold:
+        return beyond_label
     return "not_crossed"
 
 
@@ -198,7 +220,13 @@ def md_table(header, rows):
 def fmt(x, nd=2):
     if x is None or (isinstance(x, float) and not np.isfinite(x)):
         return "—"
-    return f"{x:.{nd}f}"
+    try:
+        v = float(x)
+    except Exception:
+        return str(x)
+    if not np.isfinite(v):
+        return "—"
+    return f"{v:.{nd}f}"
 
 
 # ---------------------------------------------------------------------------
@@ -209,13 +237,68 @@ q2forms = pd.read_csv(Q2 / "q2_model_form_distances_v2.csv")
 q2prof = pd.read_csv(Q2 / "q2_profile_k_detail.csv")
 q2dist = pd.read_csv(Q2 / "q2_distance_table_v2.csv")
 q2comp_ref = pd.read_csv(Q2 / "q2_composite_v2.csv")
-q3all = pd.read_csv(Q3 / "q3_presp_v2.csv")
-assert set(q3all["context"]) == {"after", "commuting", "searching", "all"}
-q3all = q3all[q3all["context"] == "all"].copy()
+q3raw = pd.read_csv(Q3 / "q3_presp_v2.csv")
+assert set(q3raw["context"]) == {"after", "commuting", "searching", "all"}
+q3all = q3raw[q3raw["context"] == "all"].copy()
 for ct in CALLS:
     q = q3all[q3all["call_type"] == ct].sort_values("distance_m")
     assert np.allclose(q["distance_m"].to_numpy(), DISTANCES), ct
     assert q["in_support"].astype(str).str.lower().eq("true").all()
+    assert (q["distance_m"].between(5, 200)).all()
+
+# canonical Q2 weighting schemes (used only for sensitivity)
+weight_schemes = pd.read_csv(Q2OLD / "q2_weight_schemes.csv").set_index("family")
+assert list(weight_schemes.index) == list(q2common.FAMILY_ORDER)
+W_EQUAL = weight_schemes["equal"].to_numpy(dtype=float)
+W_Q1 = weight_schemes["q1_information"].to_numpy(dtype=float)
+W_ENT = weight_schemes["entropy"].to_numpy(dtype=float)
+W_SCHEMES = {
+    "equal": {"weights": W_EQUAL, "mode": "fisher",
+              "source": "Q2 v2 primary: equal-weight Fisher-z"},
+    "q1_information": {"weights": W_Q1, "mode": "fisher",
+                       "source": "Q2 sensitivity q1_information: weighted Fisher-z"},
+    "entropy": {"weights": W_ENT, "mode": "geometric",
+                "source": "Q2 sensitivity entropy: weighted geometric mean"},
+}
+
+# ---------------------------------------------------------------------------
+# input snapshot (Q2 v2 files were regenerated at 00:36 during this build)
+# ---------------------------------------------------------------------------
+def sha16(path: Path) -> str:
+    h = hashlib.sha256()
+    with open(path, "rb") as fh:
+        for chunk in iter(lambda: fh.read(1 << 20), b""):
+            h.update(chunk)
+    return h.hexdigest()[:16]
+
+
+snapshot_files = [
+    Q2 / "q2_distance_table_v2.csv",
+    Q2 / "q2_selected_parameters_v2.csv",
+    Q2 / "q2_model_form_distances_v2.csv",
+    Q2 / "q2_profile_k_detail.csv",
+    Q2 / "q2_profile_distance_ranges.csv",
+    Q2 / "q2_composite_v2.csv",
+    Q3 / "q3_presp_v2.csv",
+    Q2OLD / "q2_weight_schemes.csv",
+    Q2OLD / "q2_sensitivity_parameters.csv",
+    Q2OLD / "q2_sensitivity_distances.csv",
+]
+snapshot_rows = []
+for p in snapshot_files:
+    stat = p.stat()
+    n_rows = ""
+    if p.suffix == ".csv":
+        n_rows = str(len(pd.read_csv(p)))
+    snapshot_rows.append({
+        "file": str(p.relative_to(ROOT)).replace("\\", "/"),
+        "mtime": pd.Timestamp(stat.st_mtime, unit="s", tz="Asia/Shanghai").strftime("%Y-%m-%d %H:%M:%S"),
+        "size_bytes": int(stat.st_size),
+        "sha256_16": sha16(p),
+        "rows": n_rows,
+    })
+snapshot_df = pd.DataFrame(snapshot_rows)
+snapshot_df.to_csv(HERE / "q4_input_snapshot.csv", index=False)
 
 # ---------------------------------------------------------------------------
 # per-call-type curves and P functions
@@ -236,13 +319,41 @@ for ct in CALLS:
         "table": q,
     }
 
-GRID = np.linspace(5.0, 200.0, 20001)
-
+GRID = np.linspace(5.0, 200.0, 20001)       # playback/P support
+GRID_F = np.linspace(4.0, 256.0, 25201)     # Q2 acoustic (F) support
 F_GRID = {}
 for ct in CALLS:
     fpt = f_logistic4(PRIMARY[ct], GRID)
     flo, fhi = envelope(CANDIDATES[ct], GRID)
     F_GRID[ct] = {"pt": fpt, "low": flo, "high": fhi}
+
+# old Q2/Q3 inputs, used only to reproduce the audit's old-grid numbers
+old_q2 = pd.read_csv(DERIVED / "q2_fit.csv")
+q3old = pd.read_csv(DERIVED / "q3_presp.csv")
+q3old_all = q3old[q3old["context"] == "all"]
+OLD_GRID = np.linspace(4.0, 256.0, 25201)
+
+
+def old_grid_p_high_radius(ct, factor, threshold):
+    """Audit reproduction: old 7-node PCHIP of factor*F_point*P_high, 4-256 m."""
+    r = old_q2[old_q2["call_type"] == ct].iloc[0]
+    q = q3old_all[q3old_all["call_type"] == ct].sort_values("distance_m")
+    p = {"L": float(r["L"]), "U": float(r["U"]),
+         "d50": float(r["d50"]), "k": float(r["k"])}
+    e = factor * f_logistic4(p, q["distance_m"].to_numpy()) * q["ci_high"].to_numpy()
+    pch = PchipInterpolator(q["distance_m"].to_numpy(), e)
+    return largest_root(lambda d: pch(d) - threshold, OLD_GRID)
+
+
+def make_curve_func(ct):
+    fpt = lambda d: np.interp(d, GRID, F_GRID[ct]["pt"])
+    flo = lambda d: np.interp(d, GRID, F_GRID[ct]["low"])
+    fhi = lambda d: np.interp(d, GRID, F_GRID[ct]["high"])
+    p = P_FUN[ct]["point"]
+    plo = P_FUN[ct]["low"]
+    phi = P_FUN[ct]["high"]
+    return fpt, flo, fhi, p, plo, phi
+
 
 # ---------------------------------------------------------------------------
 # 1. index table on 5-200 m
@@ -279,104 +390,239 @@ assert (index_df["E_low"] <= index_df["E"] + 1e-12).all()
 assert (index_df["E"] <= index_df["E_high"] + 1e-12).all()
 
 # ---------------------------------------------------------------------------
-# 2. effective radius with uncertainty
+# 2. effectiveness radius: E=0.5 primary, E=0.6/0.7 supplementary
 # ---------------------------------------------------------------------------
-def make_curve_func(ct):
-    flo = lambda d: np.interp(d, GRID, F_GRID[ct]["low"])
-    fhi = lambda d: np.interp(d, GRID, F_GRID[ct]["high"])
-    fpt = lambda d: np.interp(d, GRID, F_GRID[ct]["pt"])
-    p = P_FUN[ct]["point"]
-    plo = P_FUN[ct]["low"]
-    phi = P_FUN[ct]["high"]
-    return fpt, flo, fhi, p, plo, phi
-
-
 radius_rows = []
 for ct in CALLS:
     fpt, flo, fhi, p, plo, phi = make_curve_func(ct)
     for t in THRESHOLDS:
-        r_pt = effective_radius(lambda d: fpt(d) * p(d) - t, GRID)
-        r_lo = effective_radius(lambda d: flo(d) * plo(d) - t, GRID)
-        r_hi = effective_radius(lambda d: fhi(d) * phi(d) - t, GRID)
-        r_f_lo = effective_radius(lambda d: flo(d) * p(d) - t, GRID)
-        r_f_hi = effective_radius(lambda d: fhi(d) * p(d) - t, GRID)
-        r_p_lo = effective_radius(lambda d: fpt(d) * plo(d) - t, GRID)
-        r_p_hi = effective_radius(lambda d: fpt(d) * phi(d) - t, GRID)
+        r_pt = largest_root(lambda d: fpt(d) * p(d) - t, GRID)
+        r_lo = largest_root(lambda d: flo(d) * plo(d) - t, GRID)
+        r_hi = largest_root(lambda d: fhi(d) * phi(d) - t, GRID)
+        r_f_lo = largest_root(lambda d: flo(d) * p(d) - t, GRID)
+        r_f_hi = largest_root(lambda d: fhi(d) * p(d) - t, GRID)
+        r_p_lo = largest_root(lambda d: fpt(d) * plo(d) - t, GRID)
+        r_p_hi = largest_root(lambda d: fpt(d) * phi(d) - t, GRID)
         e5_pt = float(fpt(5.0)) * float(p(5.0))
         e5_lo = float(flo(5.0)) * float(plo(5.0))
         e5_hi = float(fhi(5.0)) * float(phi(5.0))
         e200_pt = float(fpt(200.0)) * float(p(200.0))
         e200_lo = float(flo(200.0)) * float(plo(200.0))
         e200_hi = float(fhi(200.0)) * float(phi(200.0))
+        note = ("E=0.5 is the effectiveness radius used in the report; "
+                "0.6/0.7 are supplementary E levels and are usually unreachable.")
         radius_rows.append({
             "threshold": t, "call_type": ct,
             "radius": r_pt, "radius_low": r_lo, "radius_high": r_hi,
             "status": radius_status(r_pt, e5_pt, e200_pt, t),
+            "threshold_basis": "E_effectiveness",
             "radius_low_status": radius_status(r_lo, e5_lo, e200_lo, t),
             "radius_high_status": radius_status(r_hi, e5_hi, e200_hi, t),
             "radius_f_low": r_f_lo, "radius_f_high": r_f_hi,
             "radius_p_low": r_p_lo, "radius_p_high": r_p_hi,
+            "radius_p_high_oldgrid": old_grid_p_high_radius(ct, 1.0, t),
             "e_at_5m": e5_pt, "e_low_at_5m": e5_lo, "e_high_at_5m": e5_hi,
             "e_at_200m": e200_pt,
             "n_f_candidates": len(CANDIDATES[ct]),
+            "note": note,
         })
 radius_df = pd.DataFrame(radius_rows)
 radius_df.to_csv(HERE / "q4_radius_v2.csv", index=False)
 
 # ---------------------------------------------------------------------------
-# 3. expected responders
+# 3. recognition radius on F = 0.5 / 0.6 / 0.7
 # ---------------------------------------------------------------------------
+def candidate_crossings(ct, threshold, grid=GRID_F):
+    out = []
+    for c in CANDIDATES[ct]:
+        r = largest_root(
+            lambda d, cc=c: f_curve(cc["model"], cc["params"], d) - threshold, grid)
+        if np.isfinite(r):
+            out.append((r, c["source"]))
+    return out
+
+
+rec_rows = []
+for ct in CALLS:
+    q2row = q2dist[q2dist["call_type"] == ct].set_index("threshold")
+    for t in THRESHOLDS:
+        r0 = q2row.loc[t]
+        rr = candidate_crossings(ct, t)
+        rvals = [x[0] for x in rr]
+        lo_r, lo_src = min(rr, key=lambda x: x[0])
+        hi_r, hi_src = max(rr, key=lambda x: x[0])
+        # validate the curve envelope against Q2 v2's own profile/model-form table
+        ref_lo = min(float(r0["profile_distance_low_m"]), float(r0["model_form_low_m"]))
+        ref_hi = max(float(r0["profile_distance_high_m"]), float(r0["model_form_high_m"]))
+        # independent brentq solve vs Q2's own table; 5 cm tolerance
+        assert abs(lo_r - ref_lo) < 0.05, (ct, t, lo_r, ref_lo)
+        assert abs(hi_r - ref_hi) < 0.05, (ct, t, hi_r, ref_hi)
+        assert abs(float(r0["point_distance_m"]) -
+                   largest_root(lambda d: f_logistic4(PRIMARY[ct], d) - t, GRID_F)) < 1e-6
+        rec_rows.append({
+            "threshold": t, "call_type": ct,
+            "radius": float(r0["point_distance_m"]),
+            "radius_low": float(lo_r), "radius_high": float(hi_r),
+            "status": "crossed",
+            "ci_low": float(r0["ci_low_m"]), "ci_high": float(r0["ci_high_m"]),
+            "ci_type": "same-estimator percentile bootstrap of the weighted fit",
+            "profile_low": float(r0["profile_distance_low_m"]),
+            "profile_high": float(r0["profile_distance_high_m"]),
+            "model_form_low": float(r0["model_form_low_m"]),
+            "model_form_high": float(r0["model_form_high_m"]),
+            "n_f_candidates": len(rr),
+            "low_driver": lo_src, "high_driver": hi_src,
+            "basis": "F_recognition",
+        })
+recognition_df = pd.DataFrame(rec_rows)
+recognition_df.to_csv(HERE / "q4_recognition_v2.csv", index=False)
+
+# ---------------------------------------------------------------------------
+# 4. expected responders: grid + effective-radius rows
+# ---------------------------------------------------------------------------
+def responder_row(ct, distance, n, q, p, plo, phi, at_d_star, q_basis, interpretation):
+    return {
+        "call_type": ct, "distance": float(distance), "N": int(n), "q": float(q),
+        "P": float(p), "expected": float(n * q * p),
+        "expected_low": float(n * q * plo), "expected_high": float(n * q * phi),
+        "at_d_star": bool(at_d_star), "q_basis": q_basis,
+        "interpretation": interpretation, "formula": "N*q*P",
+    }
+
+
 resp_rows = []
 for ct in CALLS:
     q = P_FUN[ct]["table"]
     for _, x in q.iterrows():
         for n in N_VALUES:
             for qq in Q_VALUES:
-                resp_rows.append({
-                    "call_type": ct,
-                    "distance": float(x["distance_m"]),
-                    "N": n, "q": qq,
-                    "P": float(x["p_resp"]),
-                    "expected": float(n * qq * x["p_resp"]),
-                    "expected_low": float(n * qq * x["ci_low"]),
-                    "expected_high": float(n * qq * x["ci_high"]),
-                    "is_primary": bool(n == 8 and qq == 1.0),
-                })
-resp_df = pd.DataFrame(resp_rows, columns=[
-    "call_type", "distance", "N", "q", "P", "expected", "expected_low",
-    "expected_high", "is_primary"])
+                interp = ("all_or_none_upper_bound" if qq == 1.0
+                          else "scenario_proportion")
+                resp_rows.append(responder_row(
+                    ct, x["distance_m"], n, qq, x["p_resp"], x["ci_low"],
+                    x["ci_high"], False, "scenario", interp))
+
+# rows at the E=0.5 effectiveness radius d*
+d_star = {}
+for ct in CALLS:
+    r = radius_df[(radius_df["threshold"] == 0.5)
+                  & (radius_df["call_type"] == ct)].iloc[0]
+    d_star[ct] = float(r["radius"])
+    d = d_star[ct]
+    p = float(P_FUN[ct]["point"](d))
+    plo = float(P_FUN[ct]["low"](d))
+    phi = float(P_FUN[ct]["high"](d))
+    for n in N_VALUES:
+        for qq in Q_VALUES:
+            interp = ("all_or_none_upper_bound" if qq == 1.0
+                      else "scenario_proportion")
+            resp_rows.append(responder_row(
+                ct, d, n, qq, p, plo, phi, True, "scenario", interp))
+    # independent-bird conversion q = 1-(1-P)^(1/N), monotone in P
+    for n in N_VALUES:
+        q_alt = 1.0 - (1.0 - p) ** (1.0 / n)
+        q_lo = 1.0 - (1.0 - plo) ** (1.0 / n)
+        q_hi = 1.0 - (1.0 - phi) ** (1.0 / n)
+        resp_rows.append({
+            "call_type": ct, "distance": d, "N": int(n), "q": float(q_alt),
+            "P": p, "expected": float(n * q_alt),
+            "expected_low": float(n * q_lo), "expected_high": float(n * q_hi),
+            "at_d_star": True, "q_basis": "independent_bird",
+            "interpretation": "independent_bird_expected_count",
+            "formula": "N*q with q=1-(1-P)^(1/N)",
+        })
+resp_df = pd.DataFrame(resp_rows)
+resp_df["is_primary"] = (resp_df["at_d_star"] & (resp_df["N"] == 8)
+                         & (resp_df["q"] == 1.0) & (resp_df["q_basis"] == "scenario"))
+resp_df = resp_df[["call_type", "distance", "N", "q", "P", "expected",
+                   "expected_low", "expected_high", "at_d_star", "q_basis",
+                   "interpretation", "formula", "is_primary"]]
 resp_df.to_csv(HERE / "q4_responders_v2.csv", index=False)
+assert (resp_df["distance"].between(5, 200)).all()
 
 # ---------------------------------------------------------------------------
-# 4. threshold x correlation-decay scenarios
+# 5. recognition-threshold x correlation-decay scenarios (F thresholds)
 # ---------------------------------------------------------------------------
 scen_rows = []
 for ct in CALLS:
-    fpt, flo, fhi, p, plo, phi = make_curve_func(ct)
+    # F scenarios use the Q2 acoustic support 4-256 m, not the P support.
+    fpt = lambda d, pp=PRIMARY[ct]: f_logistic4(pp, d)
+    f_lo_grid, f_hi_grid = envelope(CANDIDATES[ct], GRID_F)
+    flo = lambda d: np.interp(d, GRID_F, f_lo_grid)
+    fhi = lambda d: np.interp(d, GRID_F, f_hi_grid)
     for t in THRESHOLDS:
         for dec in DECAYS:
             k = 1.0 - dec / 100.0
-            r_pt = effective_radius(lambda d: k * fpt(d) * p(d) - t, GRID)
-            r_lo = effective_radius(lambda d: k * flo(d) * plo(d) - t, GRID)
-            r_hi = effective_radius(lambda d: k * fhi(d) * phi(d) - t, GRID)
-            e5_pt = k * float(fpt(5.0)) * float(p(5.0))
-            e5_lo = k * float(flo(5.0)) * float(plo(5.0))
-            e5_hi = k * float(fhi(5.0)) * float(phi(5.0))
-            e200_pt = k * float(fpt(200.0)) * float(p(200.0))
-            e200_lo = k * float(flo(200.0)) * float(plo(200.0))
-            e200_hi = k * float(fhi(200.0)) * float(phi(200.0))
+            r_pt = largest_root(lambda d: k * fpt(d) - t, GRID_F)
+            rr = []
+            for c in CANDIDATES[ct]:
+                r = largest_root(
+                    lambda d, cc=c: k * f_curve(cc["model"], cc["params"], d) - t, GRID_F)
+                if np.isfinite(r):
+                    rr.append(r)
+            r_lo = min(rr) if rr else np.nan
+            r_hi = max(rr) if rr else np.nan
+            f4_pt = k * float(f_logistic4(PRIMARY[ct], 4.0))
+            f256_pt = k * float(f_logistic4(PRIMARY[ct], 256.0))
+            f4_lo = k * float(envelope(CANDIDATES[ct], np.array([4.0]))[0][0])
+            f256_lo = k * float(envelope(CANDIDATES[ct], np.array([256.0]))[0][0])
+            f4_hi = k * float(envelope(CANDIDATES[ct], np.array([4.0]))[1][0])
+            f256_hi = k * float(envelope(CANDIDATES[ct], np.array([256.0]))[1][0])
             scen_rows.append({
                 "threshold": t, "decay": dec, "call_type": ct,
                 "radius": r_pt, "low": r_lo, "high": r_hi,
-                "status": radius_status(r_pt, e5_pt, e200_pt, t),
-                "low_status": radius_status(r_lo, e5_lo, e200_lo, t),
-                "high_status": radius_status(r_hi, e5_hi, e200_hi, t),
+                "status": radius_status(r_pt, f4_pt, f256_pt, t,
+                                        beyond_label="beyond_256m"),
+                "low_status": radius_status(r_lo, f4_lo, f256_lo, t,
+                                            beyond_label="beyond_256m"),
+                "high_status": radius_status(r_hi, f4_hi, f256_hi, t,
+                                             beyond_label="beyond_256m"),
+                "basis": "F_recognition",
+                "scaled_threshold": t / k,
             })
 scen_df = pd.DataFrame(scen_rows)
 scen_df.to_csv(HERE / "q4_scen_v2.csv", index=False)
 
 # ---------------------------------------------------------------------------
-# 5. F-composite weighting sensitivity
+# 6. effectiveness E=0.5 under correlation decay
+# ---------------------------------------------------------------------------
+scen_e_rows = []
+for ct in CALLS:
+    fpt, flo, fhi, p, plo, phi = make_curve_func(ct)
+    for dec in DECAYS:
+        k = 1.0 - dec / 100.0
+        t = 0.5
+        r_pt = largest_root(lambda d: k * fpt(d) * p(d) - t, GRID)
+        r_lo = largest_root(lambda d: k * flo(d) * plo(d) - t, GRID)
+        r_hi = largest_root(lambda d: k * fhi(d) * phi(d) - t, GRID)
+        r_p_hi = largest_root(lambda d: k * fpt(d) * phi(d) - t, GRID)
+        r_p_lo = largest_root(lambda d: k * fpt(d) * plo(d) - t, GRID)
+        r_f_hi = largest_root(lambda d: k * fhi(d) * p(d) - t, GRID)
+        r_f_lo = largest_root(lambda d: k * flo(d) * p(d) - t, GRID)
+        e5 = k * float(fpt(5.0)) * float(p(5.0))
+        e5_lo = k * float(flo(5.0)) * float(plo(5.0))
+        e5_hi = k * float(fhi(5.0)) * float(phi(5.0))
+        e200 = k * float(fpt(200.0)) * float(p(200.0))
+        e200_lo = k * float(flo(200.0)) * float(plo(200.0))
+        e200_hi = k * float(fhi(200.0)) * float(phi(200.0))
+        scen_e_rows.append({
+            "decay": dec, "call_type": ct,
+            "radius": r_pt, "low": r_lo, "high": r_hi,
+            "status": radius_status(r_pt, e5, e200, t),
+            "low_status": radius_status(r_lo, e5_lo, e200_lo, t),
+            "high_status": radius_status(r_hi, e5_hi, e200_hi, t),
+            "radius_p_high": r_p_hi, "radius_p_low": r_p_lo,
+            "radius_p_high_oldgrid": old_grid_p_high_radius(ct, k, 0.5),
+            "radius_f_high": r_f_hi, "radius_f_low": r_f_lo,
+            "e_at_5m": e5, "e_low_at_5m": e5_lo, "e_high_at_5m": e5_hi,
+            "margin_to_0p5": 0.5 - e5,
+            "basis": "E_effectiveness",
+        })
+scen_e_df = pd.DataFrame(scen_e_rows)
+scen_e_df.to_csv(HERE / "q4_scen_e_v2.csv", index=False)
+
+# ---------------------------------------------------------------------------
+# 7. weighting sensitivity with the canonical Q2 schemes
 # ---------------------------------------------------------------------------
 FAMS = list(q2common.FAMILY_ORDER)
 
@@ -386,7 +632,7 @@ def family_arrays(ct):
             for f in FAMS}
 
 
-def weighted_composite(ct, weights):
+def weighted_composite(ct, weights, mode):
     fa = family_arrays(ct)
     shape = fa[FAMS[0]].shape
     w = np.asarray(weights, dtype=float)
@@ -394,14 +640,22 @@ def weighted_composite(ct, weights):
     out = np.full(shape, np.nan)
     for i in range(shape[0]):
         for j in range(shape[1]):
-            z, ww = [], []
+            vals, ww = [], []
             for fi, f in enumerate(FAMS):
                 x = fa[f][i, j]
                 if np.isfinite(x):
-                    z.append(float(np.arctanh(np.clip(x, 1e-6, 1 - 1e-6))))
+                    vals.append(float(x))
                     ww.append(w[fi])
-            if z:
+            if not vals:
+                continue
+            if mode == "fisher":
+                z = [float(np.arctanh(np.clip(v, 1e-6, 1 - 1e-6))) for v in vals]
                 out[i, j] = float(np.tanh(np.average(z, weights=ww)))
+            elif mode == "geometric":
+                logs = [math.log(float(np.clip(v, 1e-9, None))) for v in vals]
+                out[i, j] = float(np.exp(np.average(logs, weights=ww)))
+            else:
+                raise ValueError(mode)
     return out
 
 
@@ -412,294 +666,398 @@ def distance_means(arr):
     return q2common.DISTANCES.astype(float), y, cnt
 
 
-def entropy_weights(ct, level):
-    fa = family_arrays(ct)
-    entropies = []
-    for f in FAMS:
-        x = fa[f]
-        v = np.nanmean(x, axis=0) if level == "means" else x[np.isfinite(x)]
-        v = (v - np.nanmin(v)) / (np.nanmax(v) - np.nanmin(v))
-        p = v / v.sum()
-        n = len(v)
-        e = -sum(float(pi) * math.log(float(pi)) for pi in p if pi > 0) / math.log(n)
-        entropies.append(e)
-    d = 1.0 - np.asarray(entropies)
-    return d / d.sum(), np.asarray(entropies), n
+def fit_scheme(ct, weights, mode):
+    arr = weighted_composite(ct, weights, mode)
+    d, y, cnt = distance_means(arr)
+    theta0 = q2common.logistic4_theta(q2common.COMMITTED_PARAMETERS[ct])
+    seed = 20261128 + sum(map(ord, ct + "logistic4"))
+    theta, sse = q2common.fit_logistic4_wls(
+        d, y, cnt, seed, n_random_starts=18,
+        start_values=theta0, tie_break_theta=theta0)
+    return q2common.logistic4_params(theta), float(sse), arr
 
-
-# Q1-information weights: sum of Q1 mutual information over the continuous
-# features mapped to each correlation family, normalised.
-q1info = pd.read_csv(EX1 / "q1_information.csv").set_index("feature")["MI_nats"]
-Q1_GROUPS = {
-    "spectrogram": ["F01", "Fpeak"],          # source features
-    "amplitude": ["Q25", "Q50", "Q75"],       # spectral filter features
-    "envelope": ["Duration"],                 # temporal envelope feature
-}
-q1_raw = {f: float(sum(float(q1info[x]) for x in g)) for f, g in Q1_GROUPS.items()}
-q1_total = sum(q1_raw.values())
-Q1_WEIGHTS = {f: q1_raw[f] / q1_total for f in FAMS}
 
 # validate the equal-weight reconstruction against the shipped Q2 v2 composite
-equal_check = weighted_composite("flat", [1 / 3] * 3)  # shape check only
+equal_check = weighted_composite("flat", W_EQUAL, "fisher")
 ref = q2comp_ref[q2comp_ref["call_type"] == "flat"]
 ref_arr = ref.pivot(index="rep_id", columns="distance_m", values="fidelity").to_numpy()
 assert equal_check.shape == ref_arr.shape
 max_comp_diff = float(np.nanmax(np.abs(equal_check - ref_arr)))
 assert max_comp_diff < 1e-12
 
-scheme_specs = [
-    ("equal", {ct: [1 / 3] * 3 for ct in CALLS}),
-    ("q1_information", {ct: [Q1_WEIGHTS[f] for f in FAMS] for ct in CALLS}),
-    ("entropy_distance_means", {ct: entropy_weights(ct, "means")[0] for ct in CALLS}),
-    ("entropy_replicate_level", {ct: entropy_weights(ct, "all")[0] for ct in CALLS}),
-]
+# old Q2 sensitivity fits + old Q3 P, for comparison only
+q2old_sens = pd.read_csv(Q2OLD / "q2_sensitivity_parameters.csv")
+q2old_sens_dist = pd.read_csv(Q2OLD / "q2_sensitivity_distances.csv")
+old_scheme_name = {"equal": "equal_fisher",
+                   "q1_information": "info_fisher",
+                   "entropy": "entropy_geometric"}
+
+
+def old_scheme_params(scheme, ct):
+    name = old_scheme_name[scheme]
+    return json.loads(q2old_sens[(q2old_sens["scheme"] == name)
+                                 & (q2old_sens["call_type"] == ct)]
+                      .iloc[0]["parameters_json"])
+
+
+def old_e_radius(scheme, ct):
+    p = old_scheme_params(scheme, ct)
+    q = q3old_all[q3old_all["call_type"] == ct].sort_values("distance_m")
+    e = f_logistic4(p, q["distance_m"].to_numpy()) * q["p_resp"].to_numpy()
+    pch = PchipInterpolator(q["distance_m"].to_numpy(), e)
+    return float(brentq(lambda d: float(pch(d)) - 0.5, 4.0, 256.0))
+
 
 sens_rows = []
-weight_params = {}
-for scheme, wmap in scheme_specs:
+for scheme, spec in W_SCHEMES.items():
+    w = np.asarray(spec["weights"], dtype=float)
+    w = w / w.sum()
     for ct in CALLS:
-        w = np.asarray(wmap[ct], dtype=float)
-        w = w / w.sum()
-        arr = weighted_composite(ct, w)
-        d, y, cnt = distance_means(arr)
-        theta0 = q2common.logistic4_theta(q2common.COMMITTED_PARAMETERS[ct])
-        seed = 20261128 + sum(map(ord, ct + "logistic4"))
-        theta, sse = q2common.fit_logistic4_wls(
-            d, y, cnt, seed, n_random_starts=18,
-            start_values=theta0, tie_break_theta=theta0)
-        params = q2common.logistic4_params(theta)
-        weight_params[(scheme, ct)] = params
+        params, sse, arr = fit_scheme(ct, w, spec["mode"])
         if scheme == "equal":
             r = q2sel[q2sel["call_type"] == ct].iloc[0]
             diffs = [abs(params["L"] - r["L"]), abs(params["U"] - r["U"]),
                      abs(params["d50"] - r["d50_m"]), abs(params["k"] - r["k_raw_numeric"])]
             assert max(diffs) < 1e-6, (ct, diffs, params)
         p = P_FUN[ct]["point"]
+        # E=0.5 effectiveness radius
+        r_e = largest_root(lambda d: f_logistic4(params, d) * p(d) - 0.5, GRID)
+        e5 = float(f_logistic4(params, 5.0)) * float(p(5.0))
+        e200 = float(f_logistic4(params, 200.0)) * float(p(200.0))
+        r_e6 = largest_root(lambda d: f_logistic4(params, d) * p(d) - 0.6, GRID)
+        sens_rows.append({
+            "weight_scheme": scheme, "radius_type": "E_effectiveness",
+            "threshold": 0.5, "call_type": ct, "radius": r_e,
+            "status": radius_status(r_e, e5, e200, 0.5),
+            "w_spectrogram": float(w[0]), "w_amplitude": float(w[1]),
+            "w_envelope": float(w[2]), "mode": spec["mode"],
+            "L": params["L"], "U": params["U"], "d50_m": params["d50"],
+            "k": params["k"], "sse_weighted": sse,
+            "e_at_5m": e5, "e_at_200m": e200,
+            "e_0p6_radius": r_e6,
+            "e_0p6_status": radius_status(r_e6, e5, e200, 0.6),
+            "old_reference_radius": old_e_radius(scheme, ct),
+            "old_reference_source": "old Q2 sensitivity fit + old Q3 P, 4-256 m PCHIP grid",
+        })
+        # F recognition radii on the Q2 acoustic support 4-256 m
         for t in THRESHOLDS:
-            r_pt = effective_radius(
-                lambda dd, pp=params, tt=t: f_logistic4(pp, dd) * p(dd) - tt,
-                GRID)
-            e5 = float(f_logistic4(params, 5.0)) * float(p(5.0))
-            e200 = float(f_logistic4(params, 200.0)) * float(p(200.0))
+            r_f = largest_root(lambda d, tt=t: f_logistic4(params, d) - tt, GRID_F)
+            f5 = float(f_logistic4(params, 4.0))
+            f200 = float(f_logistic4(params, 256.0))
+            old_match = q2old_sens_dist[(q2old_sens_dist["scheme"] == old_scheme_name[scheme])
+                                        & (q2old_sens_dist["call_type"] == ct)
+                                        & (np.isclose(q2old_sens_dist["threshold"], t))]
+            old_ref = float(old_match["distance_m"].iloc[0]) if len(old_match) else np.nan
             sens_rows.append({
-                "weight_scheme": scheme, "threshold": t, "call_type": ct,
-                "radius": r_pt,
-                "status": radius_status(r_pt, e5, e200, t),
+                "weight_scheme": scheme, "radius_type": "F_recognition",
+                "threshold": t, "call_type": ct, "radius": r_f,
+                "status": radius_status(r_f, f5, f200, t,
+                                        beyond_label="beyond_256m"),
                 "w_spectrogram": float(w[0]), "w_amplitude": float(w[1]),
-                "w_envelope": float(w[2]),
+                "w_envelope": float(w[2]), "mode": spec["mode"],
                 "L": params["L"], "U": params["U"], "d50_m": params["d50"],
-                "k": params["k"], "sse_weighted": float(sse),
+                "k": params["k"], "sse_weighted": sse,
+                "old_reference_radius": old_ref,
+                "old_reference_source": "q2_sensitivity_distances.csv (old Q2 fit)",
             })
 sens_df = pd.DataFrame(sens_rows)
 sens_df.to_csv(HERE / "q4_sensitivity.csv", index=False)
 
 # ---------------------------------------------------------------------------
-# 6. old-Q4 comparison (reproduce the committed radii)
+# 8. old-Q4 comparison (reproduce the committed equal-weight radii)
 # ---------------------------------------------------------------------------
-old_q2 = pd.read_csv(DERIVED / "q2_fit.csv")
-old_q3 = pd.read_csv(DERIVED / "q3_presp.csv")
-old_radius = {}
-old_method = {}
+old_radius_method = {}
 for ct in CALLS:
     r = old_q2[old_q2["call_type"] == ct].iloc[0]
-    o = old_q3[(old_q3["context"] == "all") & (old_q3["call_type"] == ct)].sort_values("distance_m")
-
-    def old_f(d, r=r):
-        return r["L"] + (r["U"] - r["L"]) / (1 + np.exp(r["k"] * (d - r["d50"])))
-
-    e_old = old_f(o["distance_m"].to_numpy()) * o["p_resp"].to_numpy()
+    o = q3old_all[q3old_all["call_type"] == ct].sort_values("distance_m")
+    e_old = f_logistic4({"L": float(r["L"]), "U": float(r["U"]),
+                         "d50": float(r["d50"]), "k": float(r["k"])},
+                        o["distance_m"].to_numpy()) * o["p_resp"].to_numpy()
     pchip_old = PchipInterpolator(o["distance_m"].to_numpy(), e_old)
-    old_method[ct] = float(brentq(lambda d: float(pchip_old(d)) - 0.5, 4.0, 256.0))
+    old_radius_method[ct] = float(brentq(lambda d: float(pchip_old(d)) - 0.5, 4.0, 256.0))
 old_pub = {"flat": 39.7, "mod": 89.1, "tv": 128.8}
-assert all(abs(old_method[ct] - old_pub[ct]) < 0.05 for ct in CALLS)
+assert all(abs(old_radius_method[ct] - old_pub[ct]) < 0.05 for ct in CALLS)
+
+# old 4 m maximum index (outside the v2 support) for the 20% margin comparison
+old_e4 = {}
+for ct in CALLS:
+    r = old_q2[old_q2["call_type"] == ct].iloc[0]
+    o = q3old_all[q3old_all["call_type"] == ct].sort_values("distance_m")
+    f4 = float(f_logistic4({"L": float(r["L"]), "U": float(r["U"]),
+                            "d50": float(r["d50"]), "k": float(r["k"])}, 4.0))
+    p4 = float(o[o["distance_m"] == 4.0]["p_resp"].iloc[0])
+    old_e4[ct] = f4 * p4
 
 # ---------------------------------------------------------------------------
-# 7. figures
+# 9. figures
 # ---------------------------------------------------------------------------
-plt.rcParams.update({
-    "font.family": "DejaVu Sans",
-    "pdf.fonttype": 42,
-    "ps.fonttype": 42,
-    "svg.fonttype": "none",
-    "font.size": 9,
-    "axes.titlesize": 10,
-    "axes.labelsize": 9,
-    "legend.fontsize": 8,
-    "xtick.labelsize": 8,
-    "ytick.labelsize": 8,
-    "axes.spines.top": False,
-    "axes.spines.right": False,
-    "axes.edgecolor": INK2,
-    "axes.linewidth": 0.8,
-    "xtick.color": INK2,
-    "ytick.color": INK2,
-    "grid.color": "#dddddd",
-    "grid.linewidth": 0.6,
-})
+sci_style.apply_style()
 
 # ---- Figure 1: F and E versus distance -----------------------------------
 fig, axes = plt.subplots(2, 3, figsize=(7.2, 5.1), sharex=True)
 for col, ct in enumerate(CALLS):
     c = COLOR[ct]
     ax = axes[0, col]
+    sci_style.soften(ax)
     ax.fill_between(GRID, F_GRID[ct]["low"], F_GRID[ct]["high"],
-                    color=c, alpha=0.20, linewidth=0)
-    ax.plot(GRID, F_GRID[ct]["pt"], color=c, linewidth=1.8)
+                    color=FILL[ct], alpha=0.40, linewidth=0)
+    ax.plot(GRID, F_GRID[ct]["pt"], color=c, linewidth=1.6)
     ax.set_xlim(5, 200)
     ax.set_ylim(0, 1.03)
-    ax.set_title(CALL_LABEL[ct], color=INK)
-    ax.grid(True, axis="y", alpha=0.7)
+    ax.set_title(CALL_LABEL[ct])
+    ax.grid(True, axis="y")
+    ax.grid(False, axis="x")
     if col == 0:
         ax.set_ylabel("Signal fidelity F(d)")
+    sci_style.panel_label(ax, "abcdef"[col])
 
     ax = axes[1, col]
-    q = P_FUN[ct]["table"]
-    dnodes = q["distance_m"].to_numpy()
-    e_pt = f_logistic4(PRIMARY[ct], dnodes) * q["p_resp"].to_numpy()
-    e_lo = np.interp(dnodes, GRID, F_GRID[ct]["low"]) * q["ci_low"].to_numpy()
-    e_hi = np.interp(dnodes, GRID, F_GRID[ct]["high"]) * q["ci_high"].to_numpy()
-    ax.fill_between(GRID, np.interp(GRID, GRID, F_GRID[ct]["low"]) * P_FUN[ct]["low"](GRID),
-                    np.interp(GRID, GRID, F_GRID[ct]["high"]) * P_FUN[ct]["high"](GRID),
-                    color=c, alpha=0.20, linewidth=0)
-    ax.plot(GRID, F_GRID[ct]["pt"] * P_FUN[ct]["point"](GRID), color=c, linewidth=1.8)
-    for t in THRESHOLDS:
-        ax.axhline(t, color=INK2, linestyle=(0, (4, 3)), linewidth=0.8)
-        ax.text(198, t + 0.012, f"{t:.1f}", ha="right", va="bottom",
+    sci_style.soften(ax)
+    e_lo_curve = np.interp(GRID, GRID, F_GRID[ct]["low"]) * P_FUN[ct]["low"](GRID)
+    e_hi_curve = np.interp(GRID, GRID, F_GRID[ct]["high"]) * P_FUN[ct]["high"](GRID)
+    ax.fill_between(GRID, e_lo_curve, e_hi_curve, color=FILL[ct],
+                    alpha=0.40, linewidth=0)
+    ax.plot(GRID, F_GRID[ct]["pt"] * P_FUN[ct]["point"](GRID), color=c, linewidth=1.6)
+    for tt, lw, ls, alpha in [(0.5, 1.0, (0, (4, 3)), 1.0),
+                              (0.6, 0.8, (0, (1, 3)), 0.8),
+                              (0.7, 0.8, (0, (1, 3)), 0.8)]:
+        ax.axhline(tt, color=INK2, linestyle=ls, linewidth=lw, alpha=alpha)
+        ax.text(198, tt + 0.012, f"{tt:.1f}", ha="right", va="bottom",
                 color=INK2, fontsize=7)
     rr = radius_df[(radius_df["call_type"] == ct) & (radius_df["threshold"] == 0.5)].iloc[0]
     if np.isfinite(rr["radius"]):
-        ax.plot([rr["radius"]], [0.5], marker="o", color=c, markersize=5,
-                markeredgecolor="white", markeredgewidth=0.8, zorder=5)
+        ax.plot([rr["radius"]], [0.5], marker="o", color=c, markersize=4.5,
+                markeredgecolor=sci_style.SURFACE, markeredgewidth=0.8, zorder=5)
         ax.axvline(rr["radius"], color=c, linestyle=(0, (1, 2)), linewidth=0.8)
         ax.text(0.04, 0.06,
-                f"r(0.5) = {rr['radius']:.0f} m\nupper bound {rr['radius_high']:.0f} m\nlower bound not crossed",
-                transform=ax.transAxes, ha="left", va="bottom", color=INK2, fontsize=7)
+                f"E=0.5 radius {rr['radius']:.0f} m\nP-upper bound {rr['radius_p_high']:.0f} m\n"
+                f"F/P upper {rr['radius_high']:.0f} m\nlower bound not crossed",
+                transform=ax.transAxes, ha="left", va="bottom", color=INK2, fontsize=7,
+                bbox=dict(facecolor=sci_style.SURFACE, edgecolor="none",
+                          alpha=0.85, pad=1.5))
     ax.set_xlim(5, 200)
     ax.set_ylim(0, 0.95)
-    ax.grid(True, axis="y", alpha=0.7)
+    ax.grid(True, axis="y")
+    ax.grid(False, axis="x")
     if col == 0:
         ax.set_ylabel("Effectiveness index E(d) = F × P")
     ax.set_xlabel("Distance (m)")
+    sci_style.panel_label(ax, "def"[col])
 
 handles = [
-    Line2D([0], [0], color=INK2, linewidth=1.8, label="Q2 v2 logistic4 point curve (F)"),
-    Patch(facecolor="#bbbbbb", alpha=0.35,
+    Line2D([0], [0], color=INK2, linewidth=1.6, label="Q2 v2 logistic4 point curve (F)"),
+    Patch(facecolor=FILL["flat"], alpha=0.40, edgecolor="none",
           label="Envelope: F k-profile/model-form × P 95% CI"),
-    Line2D([0], [0], color=INK2, linewidth=0.8, linestyle=(0, (4, 3)),
-           label="E thresholds 0.5 / 0.6 / 0.7"),
+    Line2D([0], [0], color=INK2, linewidth=1.0, linestyle=(0, (4, 3)),
+           label="E=0.5 effectiveness threshold (0.6/0.7 dotted: supplementary E levels)"),
 ]
 fig.legend(handles=handles, loc="lower center", ncol=3, frameon=False,
            bbox_to_anchor=(0.5, -0.005))
-fig.suptitle("Communication-effectiveness index on the 5–200 m playback support",
-             color=INK, fontsize=10.5)
+fig.suptitle("Communication-effectiveness index on the 5–200 m playback support: "
+             "E=0.5 is the effectiveness radius", fontsize=10)
 fig.tight_layout(rect=(0, 0.05, 1, 0.96))
-fig.savefig(FIG / "F_index_v2.pdf", bbox_inches="tight")
+fig.savefig(FIG / "F_index_v2.pdf", **sci_style.SAVEFIG)
 plt.close(fig)
 
-# ---- Figure 2: effective radius with ranges ------------------------------
-fig, axes = plt.subplots(1, 3, figsize=(7.2, 2.9), sharey=True)
-for col, ct in enumerate(CALLS):
-    ax = axes[col]
+# ---- Figure 2: E=0.5 radius + F-recognition radii ------------------------
+fig, axes = plt.subplots(1, 2, figsize=(7.2, 3.5),
+                         gridspec_kw={"width_ratios": [1.0, 1.3]})
+ax = axes[0]
+sci_style.soften(ax)
+for i, ct in enumerate(CALLS):
     c = COLOR[ct]
-    sub = radius_df[radius_df["call_type"] == ct].set_index("threshold")
-    xs = np.arange(len(THRESHOLDS))
-    for i, t in enumerate(THRESHOLDS):
+    r = radius_df[(radius_df["threshold"] == 0.5)
+                  & (radius_df["call_type"] == ct)].iloc[0]
+    if np.isfinite(r["radius"]):
+        ax.plot([i], [r["radius"]], marker="o", color=c, markersize=5,
+                markeredgecolor=sci_style.SURFACE, markeredgewidth=0.9, zorder=4)
+        ax.plot([i, i], [5, r["radius_p_high"]], color=c, linewidth=1.0,
+                linestyle=(0, (3, 2)), alpha=0.9, zorder=2)
+        ax.plot([i, i], [r["radius_p_high"], r["radius_high"]], color=c,
+                linewidth=0.9, linestyle=(0, (1, 2)), alpha=0.8, zorder=2)
+        ax.plot([i - 0.07, i + 0.07], [r["radius_p_high"]] * 2, color=c,
+                linewidth=1.0, zorder=2)
+        ax.plot([i - 0.07, i + 0.07], [r["radius_high"]] * 2, color=c,
+                linewidth=0.9, zorder=2)
+        ax.annotate(f"{r['radius']:.0f}", (i, r["radius"]), textcoords="offset points",
+                    xytext=(8, 4), ha="left", va="bottom", color=INK, fontsize=8)
+        ax.plot([i - 0.20], [old_pub[ct]], marker="s", markerfacecolor="none",
+                markeredgecolor=REF, markersize=5, zorder=3)
+ax.axhline(5, color=INK2, linewidth=0.7, linestyle=(0, (2, 2)))
+ax.set_xlim(-0.5, 2.5)
+ax.set_ylim(0, 200)
+ax.set_xticks(range(len(CALLS)))
+ax.set_xticklabels(["Flat", "Modulated", "Two-voice"])
+ax.set_ylabel("Effective radius at E=0.5 (m)")
+ax.set_title("Effectiveness radius, E=0.5")
+ax.grid(True, axis="y")
+ax.grid(False, axis="x")
+ax.text(0.03, 0.97, "lower bound not identified\n(E_low never reaches 0.5)",
+        transform=ax.transAxes, ha="left", va="top", color=INK2, fontsize=7,
+        bbox=dict(facecolor=sci_style.SURFACE, edgecolor="none", alpha=0.85, pad=1))
+sci_style.panel_label(ax, "a")
+
+ax = axes[1]
+sci_style.soften(ax)
+offsets = {"flat": -0.10, "mod": 0.0, "tv": 0.10}
+for ct in CALLS:
+    c = COLOR[ct]
+    sub = recognition_df[recognition_df["call_type"] == ct].set_index("threshold")
+    for j, t in enumerate(THRESHOLDS):
         r = sub.loc[t]
-        if np.isfinite(r["radius"]):
-            ax.plot([i, i], [5, r["radius_high"]], color=c, linewidth=1.2,
-                    linestyle=(0, (3, 2)), alpha=0.9, zorder=2)
-            ax.plot([i], [r["radius"]], marker="o", color=c, markersize=6,
-                    markeredgecolor="white", markeredgewidth=0.9, zorder=4)
-            ax.annotate(f"{r['radius']:.0f}", (i, r["radius"]), textcoords="offset points",
-                        xytext=(8, 4), color=INK, fontsize=8)
-            if np.isfinite(r["radius_high"]):
-                ax.annotate(f"{r['radius_high']:.0f}", (i, r["radius_high"]),
-                            textcoords="offset points", xytext=(6, 2),
-                            color=INK2, fontsize=7)
-        else:
-            ax.plot([i], [6], marker="x", color=c, markersize=6, zorder=4)
-            ax.annotate("NC", (i, 6), textcoords="offset points", xytext=(5, 2),
-                        color=INK, fontsize=8)
-    # old Q4 radius at 0.5
-    ax.plot([-0.22], [old_pub[ct]], marker="s", markerfacecolor="none",
-            markeredgecolor=INK2, markersize=5, zorder=3)
-    ax.text(0.03, 0.97, f"old r(0.5) = {old_pub[ct]:.1f} m (open square)",
-            transform=ax.transAxes, ha="left", va="top", color=INK2, fontsize=7)
-    ax.axhline(5, color=INK2, linewidth=0.7, linestyle=(0, (2, 2)))
-    ax.set_xlim(-0.45, 2.45)
-    ax.set_ylim(0, 200)
-    ax.set_xticks(xs)
-    ax.set_xticklabels(["0.5", "0.6", "0.7"])
-    ax.set_title(CALL_LABEL[ct], color=INK)
-    ax.grid(True, axis="y", alpha=0.7)
-    ax.set_xlabel("Index threshold")
-    if col == 0:
-        ax.set_ylabel("Effective radius (m)")
-fig.suptitle("Effective radius: point (circle) and F/P outer upper bound (dashed). The lower bound is not identified\n"
-             "(the envelope never reaches the threshold on 5–200 m), so the whisker starts at the 5 m floor; NC = not crossed.",
-             color=INK, fontsize=8.5)
-fig.tight_layout(rect=(0, 0, 1, 0.89))
-fig.savefig(FIG / "F_radius_v2.pdf", bbox_inches="tight")
+        x = j + offsets[ct]
+        ax.plot([x, x], [r["radius_low"], r["radius_high"]], color=c, linewidth=2.0,
+                alpha=0.55, zorder=2, solid_capstyle="round")
+        ax.plot([x, x], [r["ci_low"], r["ci_high"]], color=c, linewidth=3.2,
+                alpha=0.25, zorder=1, solid_capstyle="round")
+        ax.plot([x], [r["radius"]], marker="o", color=c, markersize=5,
+                markeredgecolor=sci_style.SURFACE, markeredgewidth=0.8, zorder=4)
+ax.set_xlim(-0.45, 2.45)
+ax.set_ylim(0, 220)
+ax.set_xticks(range(len(THRESHOLDS)))
+ax.set_xticklabels(["0.5", "0.6", "0.7"])
+ax.set_xlabel("Recognition threshold on F")
+ax.set_ylabel("Recognition radius (m)")
+ax.set_title("Recognition radius, F=0.5/0.6/0.7")
+ax.grid(True, axis="y")
+ax.grid(False, axis="x")
+ax.text(0.03, 0.04, "pale thick bar: same-estimator 95% CI\n"
+                    "medium bar: k-profile + model-form range",
+        transform=ax.transAxes, ha="left", va="bottom", color=INK2, fontsize=6.5,
+        bbox=dict(facecolor=sci_style.SURFACE, edgecolor="none", alpha=0.85, pad=1))
+sci_style.panel_label(ax, "b")
+handles_fig = [Line2D([0], [0], color=COLOR[ct], linewidth=1.6, marker="o",
+                      markersize=5, label=CALL_LABEL[ct]) for ct in CALLS]
+handles_fig += [
+    Line2D([0], [0], color=INK2, linewidth=1.0, linestyle=(0, (3, 2)),
+           label="P-upper bound (F point)"),
+    Line2D([0], [0], color=INK2, linewidth=0.9, linestyle=(0, (1, 2)),
+           label="F/P upper envelope"),
+    Line2D([0], [0], color=REF, linewidth=0, marker="s", markerfacecolor="none",
+           markersize=5, label="old equal-weight radius"),
+]
+fig.legend(handles=handles_fig, loc="lower center", ncol=3, frameon=False,
+           fontsize=7, bbox_to_anchor=(0.5, 0.0))
+fig.suptitle("Effectiveness radius E=0.5 (index support 5–200 m) and F-recognition radii "
+             "(Q2 acoustic support 4–256 m)", fontsize=9)
+fig.tight_layout(rect=(0, 0.08, 1, 0.92))
+fig.savefig(FIG / "F_radius_v2.pdf", **sci_style.SAVEFIG)
 plt.close(fig)
 
-# ---- Figure 3: threshold x decay scenarios -------------------------------
+# ---- Figure 3: recognition thresholds x correlation decay ----------------
 fig, axes = plt.subplots(3, 3, figsize=(7.2, 6.1), sharex=True, sharey=True)
+# Decay is ordinal: single-hue blue ramp, light (0%) -> dark (20%).
+decay_cmap = sci_style.sequential_cmap()
+decay_face = {d: decay_cmap(0.20 + 0.75 * i / (len(DECAYS) - 1))
+              for i, d in enumerate(DECAYS)}
 for row, ct in enumerate(CALLS):
     c = COLOR[ct]
     for col, t in enumerate(THRESHOLDS):
         ax = axes[row, col]
+        sci_style.soften(ax)
         sub = scen_df[(scen_df["call_type"] == ct)
                       & (scen_df["threshold"] == t)].sort_values("decay")
         x = sub["decay"].to_numpy()
         r = sub["radius"].to_numpy()
+        lo = sub["low"].to_numpy()
         hi = sub["high"].to_numpy()
         good = np.isfinite(r)
-        ax.plot(x[good], r[good], color=c, linewidth=1.7, marker="o",
-                markersize=4.5, markeredgecolor="white", markeredgewidth=0.7,
-                zorder=4, label="point")
-        ax.plot(x[np.isfinite(hi)], hi[np.isfinite(hi)], color=c, linewidth=1.1,
-                linestyle=(0, (3, 2)), alpha=0.9, zorder=3, label="upper bound")
-        # label the no-decay point in every panel (helps when it is isolated)
+        band_ok = np.isfinite(lo) & np.isfinite(hi)
+        if band_ok.any():
+            ax.fill_between(x[band_ok], lo[band_ok], hi[band_ok], color=FILL[ct],
+                            alpha=0.40, linewidth=0)
+        ax.plot(x[good], r[good], color=c, linewidth=1.6, zorder=4)
+        ax.scatter(x[good], r[good], s=20,
+                   c=[decay_face[v] for v in x[good]],
+                   edgecolors=c, linewidths=0.7, zorder=5)
+        for xi, ri in zip(x[~good], r[~good]):
+            ax.plot([xi], [6], marker="x", color=c, markersize=5, zorder=4)
+            last = xi >= DECAYS[-1]
+            ax.annotate("NC", (xi, 6), textcoords="offset points",
+                        xytext=(-4, 2) if last else (4, 2),
+                        ha="right" if last else "left",
+                        color=INK, fontsize=7)
         if np.isfinite(r[0]):
             ax.annotate(f"{r[0]:.0f}", (0, r[0]), textcoords="offset points",
                         xytext=(5, 4), color=INK, fontsize=7)
-        for xi, ri in zip(x[~good], r[~good]):
-            ax.plot([xi], [6], marker="x", color=c, markersize=5, zorder=4)
-            ax.annotate("NC", (xi, 6), textcoords="offset points", xytext=(4, 2),
-                        color=INK, fontsize=7)
         ax.axhline(5, color=INK2, linewidth=0.7, linestyle=(0, (2, 2)))
         ax.set_xlim(-1, 21)
-        ax.set_ylim(0, 200)
+        ax.set_ylim(0, 220)
         ax.set_xticks([0, 5, 10, 20])
-        ax.grid(True, axis="y", alpha=0.7)
+        ax.grid(True, axis="y")
+        ax.grid(False, axis="x")
         if row == 0:
-            ax.set_title(f"threshold {t:.1f}", color=INK)
+            ax.set_title(f"F threshold {t:.1f}")
         if row == 2:
             ax.set_xlabel("Correlation decay (%)")
         if col == 0:
             ax.set_ylabel(f"{CALL_LABEL[ct]}\nradius (m)")
-handles = [Line2D([0], [0], color=INK2, linewidth=1.7, marker="o", markersize=4.5,
-                  label="point radius"),
-           Line2D([0], [0], color=INK2, linewidth=1.1, linestyle=(0, (3, 2)),
-                  label="F/P outer upper bound")]
+        sci_style.panel_label(ax, "abcdefghi"[row * 3 + col])
+handles = [Line2D([0], [0], color=INK2, linewidth=1.6, marker="o", markersize=4.5,
+                  label="point recognition radius"),
+           Patch(facecolor=FILL["flat"], alpha=0.40, edgecolor="none",
+                 label="k-profile + model-form range")]
 fig.legend(handles=handles, loc="lower center", ncol=2, frameon=False,
            bbox_to_anchor=(0.5, -0.005))
-fig.suptitle("Effective radius under threshold and correlation-decay scenarios "
-             "(5–200 m; NC = not crossed)", color=INK, fontsize=10)
+fig.suptitle("Recognition radius under F-threshold and correlation-decay scenarios "
+             "(Q2 acoustic support 4–256 m; NC = not crossed within support).\n"
+             "A 20% decay equals an F threshold of 0.625 at 0.5.",
+             fontsize=9)
 fig.tight_layout(rect=(0, 0.05, 1, 0.95))
-fig.savefig(FIG / "F_scen_v2.pdf", bbox_inches="tight")
+fig.savefig(FIG / "F_scen_v2.pdf", **sci_style.SAVEFIG)
+plt.close(fig)
+
+# ---- Figure 4: E=0.5 effectiveness under decay ---------------------------
+fig, axes = plt.subplots(1, 3, figsize=(7.2, 3.0), sharey=True)
+for col, ct in enumerate(CALLS):
+    ax = axes[col]
+    sci_style.soften(ax)
+    c = COLOR[ct]
+    sub = scen_e_df[scen_e_df["call_type"] == ct].sort_values("decay")
+    x = sub["decay"].to_numpy()
+    ax.plot(x, sub["radius"], color=c, linewidth=1.6, zorder=4, label="point")
+    ax.scatter(x, sub["radius"], s=20, c=[decay_face[v] for v in x],
+               edgecolors=c, linewidths=0.7, zorder=5)
+    ax.plot(x, sub["radius_p_high"], color=c, linewidth=1.1,
+            linestyle=(0, (3, 2)), label="P-upper (F point)")
+    ax.plot(x, sub["high"], color=c, linewidth=1.0, linestyle=(0, (1, 2)),
+            label="F/P upper")
+    for xi, ri in zip(x, sub["radius"]):
+        if not np.isfinite(ri):
+            ax.plot([xi], [6], marker="x", color=c, markersize=5)
+            ax.annotate("NC", (xi, 6), textcoords="offset points", xytext=(4, 2),
+                        color=INK, fontsize=7)
+    ax.axhline(5, color=INK2, linewidth=0.7, linestyle=(0, (2, 2)))
+    ax.set_xlim(-1, 21)
+    ax.set_ylim(0, 200)
+    ax.set_xticks([0, 5, 10, 20])
+    ax.set_title(CALL_LABEL[ct])
+    ax.grid(True, axis="y")
+    ax.grid(False, axis="x")
+    ax.set_xlabel("Correlation decay (%)")
+    if col == 0:
+        ax.set_ylabel("E=0.5 radius (m)")
+    if col == 2:
+        ax.legend(frameon=False, fontsize=7, loc="lower left")
+    sci_style.panel_label(ax, "abc"[col])
+fig.suptitle("Effectiveness radius E=0.5 under correlation decay: point, P-upper bound, "
+             "and F/P upper envelope (NC = point not crossed)", fontsize=9)
+fig.tight_layout(rect=(0, 0, 1, 0.93))
+fig.savefig(FIG / "F_scen_e_v2.pdf", **sci_style.SAVEFIG)
 plt.close(fig)
 
 # ---------------------------------------------------------------------------
-# 8. notes.md generated from the written CSVs
+# 10. notes.md generated from the written CSVs
 # ---------------------------------------------------------------------------
 index_df = pd.read_csv(HERE / "q4_index_v2.csv")
 radius_df = pd.read_csv(HERE / "q4_radius_v2.csv")
+recognition_df = pd.read_csv(HERE / "q4_recognition_v2.csv")
 resp_df = pd.read_csv(HERE / "q4_responders_v2.csv")
 scen_df = pd.read_csv(HERE / "q4_scen_v2.csv")
+scen_e_df = pd.read_csv(HERE / "q4_scen_e_v2.csv")
 sens_df = pd.read_csv(HERE / "q4_sensitivity.csv")
 
-# compact index table at selected distances
+# selected index values
 sel_d = [5, 50, 100, 150, 200]
 idx_rows = []
 for ct in CALLS:
@@ -710,42 +1068,64 @@ for ct in CALLS:
                          fmt(r["P"], 3), f"{fmt(r['P_low'], 3)}–{fmt(r['P_high'], 3)}",
                          fmt(r["E"], 3), f"{fmt(r['E_low'], 3)}–{fmt(r['E_high'], 3)}"])
 
-# radius table
+# E=0.5 radius table
 rad_rows = []
-for t in THRESHOLDS:
+for ct in CALLS:
+    r = radius_df[(radius_df["threshold"] == 0.5)
+                  & (radius_df["call_type"] == ct)].iloc[0]
+    rad_rows.append([ct, fmt(r["radius"], 2), fmt(r["radius_low"], 2),
+                     fmt(r["radius_high"], 1), r["status"],
+                     fmt(r["radius_p_low"], 1), fmt(r["radius_p_high"], 1),
+                     fmt(r["radius_f_low"], 1), fmt(r["radius_f_high"], 1),
+                     fmt(r["e_at_5m"], 3), fmt(r["e_low_at_5m"], 3),
+                     fmt(r["e_high_at_5m"], 3)])
+
+# E=0.6/0.7 supplementary table
+rad_supp_rows = []
+for t in [0.6, 0.7]:
     for ct in CALLS:
         r = radius_df[(radius_df["threshold"] == t)
                       & (radius_df["call_type"] == ct)].iloc[0]
-        rad_rows.append([
-            f"{t:.1f}", ct,
-            fmt(r["radius"], 1 if np.isfinite(r["radius"]) else 1),
-            fmt(r["radius_low"], 1), fmt(r["radius_high"], 1),
-            r["status"], r["radius_low_status"], r["radius_high_status"],
-            fmt(r["radius_f_low"], 1), fmt(r["radius_f_high"], 1),
-            fmt(r["radius_p_low"], 1), fmt(r["radius_p_high"], 1),
-        ])
+        rad_supp_rows.append([f"{t:.1f}", ct, fmt(r["radius"], 1),
+                              fmt(r["radius_high"], 1), r["status"],
+                              fmt(r["e_at_5m"], 3)])
 
-# responders primary table
-resp_rows_md = []
+# recognition table
+rec_rows_md = []
+for t in THRESHOLDS:
+    for ct in CALLS:
+        r = recognition_df[(recognition_df["threshold"] == t)
+                           & (recognition_df["call_type"] == ct)].iloc[0]
+        rec_rows_md.append([f"{t:.1f}", ct, fmt(r["radius"], 1),
+                            fmt(r["radius_low"], 1), fmt(r["radius_high"], 1),
+                            f"{fmt(r['ci_low'], 1)}–{fmt(r['ci_high'], 1)}",
+                            r["low_driver"], r["high_driver"]])
+
+# responders at d*
+resp_d_rows = []
 for ct in CALLS:
-    for d in sel_d:
-        r = resp_df[(resp_df["call_type"] == ct) & (resp_df["distance"] == d)
-                    & (resp_df["N"] == 8) & (resp_df["q"] == 1.0)].iloc[0]
-        resp_rows_md.append([ct, f"{d:.0f}", fmt(r["P"], 3), fmt(r["expected"], 2),
-                             f"{fmt(r['expected_low'], 2)}–{fmt(r['expected_high'], 2)}"])
+    sub = resp_df[(resp_df["call_type"] == ct) & (resp_df["at_d_star"])
+                  & (resp_df["q_basis"] == "scenario")]
+    p = float(sub["P"].iloc[0])
+    r8 = sub[(sub["N"] == 8) & np.isclose(sub["q"], 1.0)].iloc[0]
+    r03 = sub[(sub["N"] == 8) & np.isclose(sub["q"], 0.3)].iloc[0]
+    ind = resp_df[(resp_df["call_type"] == ct) & (resp_df["at_d_star"])
+                  & (resp_df["q_basis"] == "independent_bird") & (resp_df["N"] == 8)].iloc[0]
+    resp_d_rows.append([ct, fmt(d_star[ct], 1), fmt(p, 3),
+                        fmt(r8["expected"], 2), fmt(r03["expected"], 2),
+                        fmt(ind["q"], 3), fmt(ind["expected"], 2)])
 
-# responder sensitivity envelope at 5 m/200 m across N,q
-sens_resp_rows = []
+# responders sensitivity range at d* across N,q
+resp_sens_rows = []
 for ct in CALLS:
-    sub = resp_df[resp_df["call_type"] == ct]
-    for d in [5, 50, 200]:
-        s = sub[sub["distance"] == d]
-        lo = s["expected_low"].min()
-        hi = s["expected_high"].max()
-        sens_resp_rows.append([ct, f"{d:.0f}", fmt(s["expected"].min(), 2),
-                               fmt(s["expected"].max(), 2), fmt(lo, 2), fmt(hi, 2)])
+    sub = resp_df[(resp_df["call_type"] == ct) & (resp_df["at_d_star"])
+                  & (resp_df["q_basis"] == "scenario")]
+    resp_sens_rows.append([ct, fmt(sub["expected"].min(), 2),
+                           fmt(sub["expected"].max(), 2),
+                           fmt(sub["expected_low"].min(), 2),
+                           fmt(sub["expected_high"].max(), 2)])
 
-# scenario table (point radius / upper bound / status)
+# recognition scenarios table
 scen_rows_md = []
 for t in THRESHOLDS:
     for dec in DECAYS:
@@ -754,29 +1134,66 @@ for t in THRESHOLDS:
             r = scen_df[(scen_df["threshold"] == t) & (scen_df["decay"] == dec)
                         & (scen_df["call_type"] == ct)].iloc[0]
             if np.isfinite(r["radius"]):
-                cells.append(f"{ct}: {r['radius']:.1f} (≤{fmt(r['high'], 1)})")
+                cells.append(f"{r['radius']:.1f} ({fmt(r['low'], 1)}–{fmt(r['high'], 1)})")
             else:
-                cells.append(f"{ct}: NC (≤{fmt(r['high'], 1)})")
+                cells.append("NC")
         scen_rows_md.append([f"{t:.1f}", f"{dec}", cells[0], cells[1], cells[2]])
+
+# effectiveness decay table
+scen_e_rows_md = []
+for dec in DECAYS:
+    cells = []
+    for ct in CALLS:
+        r = scen_e_df[(scen_e_df["decay"] == dec)
+                      & (scen_e_df["call_type"] == ct)].iloc[0]
+        pt = f"{r['radius']:.1f}" if np.isfinite(r["radius"]) else "NC"
+        cells.append(f"{pt} (P-up {fmt(r['radius_p_high'], 1)}; F/P-up {fmt(r['high'], 1)})")
+    scen_e_rows_md.append([f"{dec}", cells[0], cells[1], cells[2]])
 
 # weighting table
 w_rows = []
-for scheme in ["equal", "q1_information", "entropy_distance_means",
-               "entropy_replicate_level"]:
+for scheme in ["equal", "q1_information", "entropy"]:
     for ct in CALLS:
         w = sens_df[(sens_df["weight_scheme"] == scheme)
                     & (sens_df["call_type"] == ct)].iloc[0]
-        radii = []
-        for t in THRESHOLDS:
-            r = sens_df[(sens_df["weight_scheme"] == scheme)
+        def rr(rt, th):
+            q = sens_df[(sens_df["weight_scheme"] == scheme)
                         & (sens_df["call_type"] == ct)
-                        & (sens_df["threshold"] == t)].iloc[0]
-            radii.append("NC" if not np.isfinite(r["radius"]) else f"{r['radius']:.1f}")
+                        & (sens_df["radius_type"] == rt)
+                        & (np.isclose(sens_df["threshold"], th))]
+            if not len(q):
+                return "—"
+            x = q.iloc[0]
+            return "NC" if not np.isfinite(x["radius"]) else f"{x['radius']:.1f}"
         w_rows.append([scheme, ct, f"{w['w_spectrogram']:.3f}",
                        f"{w['w_amplitude']:.3f}", f"{w['w_envelope']:.3f}",
-                       f"{w['d50_m']:.1f}", radii[0], radii[1], radii[2]])
+                       w["mode"], rr("E_effectiveness", 0.5),
+                       rr("F_recognition", 0.5), rr("F_recognition", 0.6),
+                       rr("F_recognition", 0.7)])
 
-# min/max driver at a few distances (for F envelope explanation)
+# old vs new weighting comparison
+w_old_rows = []
+for scheme in ["equal", "q1_information", "entropy"]:
+    for ct in CALLS:
+        e = sens_df[(sens_df["weight_scheme"] == scheme) & (sens_df["call_type"] == ct)
+                    & (sens_df["radius_type"] == "E_effectiveness")].iloc[0]
+        f5 = sens_df[(sens_df["weight_scheme"] == scheme) & (sens_df["call_type"] == ct)
+                     & (sens_df["radius_type"] == "F_recognition")
+                     & (np.isclose(sens_df["threshold"], 0.5))].iloc[0]
+        w_old_rows.append([scheme, ct, fmt(e["radius"], 2),
+                           fmt(e["old_reference_radius"], 1),
+                           fmt(f5["radius"], 1), fmt(f5["old_reference_radius"], 1)])
+
+# old vs new equal radii
+old_rows = []
+for ct in CALLS:
+    r = radius_df[(radius_df["threshold"] == 0.5)
+                  & (radius_df["call_type"] == ct)].iloc[0]
+    old_rows.append([ct, f"{old_pub[ct]:.1f}", f"{old_radius_method[ct]:.3f}",
+                     fmt(r["radius"], 2), fmt(r["radius_p_high"], 1),
+                     fmt(r["radius_high"], 1), r["radius_low_status"]])
+
+# F envelope drivers at selected distances
 driver_rows = []
 for ct in CALLS:
     for d in [5, 50, 100, 150, 200]:
@@ -788,60 +1205,70 @@ for ct in CALLS:
                             CANDIDATES[ct][lo_i]["source"],
                             fmt(vals.max(), 3), CANDIDATES[ct][hi_i]["source"]])
 
-# old vs new radii
-old_rows = []
-for ct in CALLS:
-    r = radius_df[(radius_df["threshold"] == 0.5)
-                  & (radius_df["call_type"] == ct)].iloc[0]
-    old_rows.append([ct, f"{old_pub[ct]:.1f}", f"{old_method[ct]:.3f}",
-                     fmt(r["radius"], 2), fmt(r["radius_high"], 1),
-                     r["radius_low_status"]])
+# convenience values for the notes
+r05 = {ct: radius_df[(radius_df.threshold == 0.5) & (radius_df.call_type == ct)].iloc[0]
+       for ct in CALLS}
+rec05 = {ct: recognition_df[(recognition_df.threshold == 0.5)
+                            & (recognition_df.call_type == ct)].iloc[0] for ct in CALLS}
+scen_e_20 = {ct: scen_e_df[(scen_e_df.decay == 20)
+                           & (scen_e_df.call_type == ct)].iloc[0] for ct in CALLS}
+sens_e = {(s, ct): sens_df[(sens_df.weight_scheme == s)
+                           & (sens_df.call_type == ct)
+                           & (sens_df.radius_type == "E_effectiveness")].iloc[0]
+          for s in ["equal", "q1_information", "entropy"] for ct in CALLS}
+sens_e6 = {ct: sens_e[("entropy", ct)] for ct in CALLS}
+sens_f7 = {(s, ct): sens_df[(sens_df.weight_scheme == s)
+                            & (sens_df.call_type == ct)
+                            & (sens_df.radius_type == "F_recognition")
+                            & (np.isclose(sens_df.threshold, 0.7))].iloc[0]
+           for s in ["equal", "q1_information", "entropy"] for ct in CALLS}
 
-p_primary = resp_df[(resp_df["is_primary"]) & (resp_df["distance"] == 5)]
-notes = f"""# Q4 v2 analysis notes — communication-effectiveness index on the corrected Q2/Q3
+notes = f"""# Q4 v2 analysis notes — effectiveness index, effectiveness radii, and recognition radii
 
 - Date: 2026-11-30
-- Agent: Q4-B
+- Agent: Q4-B (revision after Q4-A audit corrections)
 - Environment: `C:/ProgramData/Anaconda3/python.exe` (Python 3.14.6; numpy 2.4.6,
   pandas 3.0.3, scipy 1.18.0, matplotlib 3.11.0).
 - Scope: everything under `q4_work/analysis/`; no tracked file was modified.
 - Reproduce: `C:/ProgramData/Anaconda3/python.exe q4_work/analysis/build_q4_v2.py`
-  (deterministic; fixed fit seeds `20261128 + sum(ord(call_type + "logistic4"))`,
-  no Monte Carlo in this script — the Q3 bootstrap CI is read from CSV).
+  from any working directory (all paths are derived from `__file__`).
+  Deterministic; fixed fit seeds `20261128 + sum(ord(call_type + "logistic4"))`;
+  no Monte Carlo in this script — the Q3 bootstrap CI is read from CSV.
 
 ## 0. Verdict
 
 | Item | Result |
 |---|---|
-| Support | Index reported only on 5–200 m (13 Q3 v2 distances). No 4 m or 256 m index rows. |
-| Primary index | `E(d,c) = F(d) × P(d,c)`, an **index, not a probability**. |
-| Primary weights | Equal-weight Fisher-z composite of the three acoustic families (the Q2 v2 definition). |
-| Radius at E=0.5 | flat **{fmt(radius_df[(radius_df.threshold==0.5)&(radius_df.call_type=='flat')].radius.iloc[0],2)} m**, mod **{fmt(radius_df[(radius_df.threshold==0.5)&(radius_df.call_type=='mod')].radius.iloc[0],2)} m**, tv **{fmt(radius_df[(radius_df.threshold==0.5)&(radius_df.call_type=='tv')].radius.iloc[0],2)} m** (point); upper outer bounds **{fmt(radius_df[(radius_df.threshold==0.5)&(radius_df.call_type=='flat')].radius_high.iloc[0],1)} / {fmt(radius_df[(radius_df.threshold==0.5)&(radius_df.call_type=='mod')].radius_high.iloc[0],1)} / {fmt(radius_df[(radius_df.threshold==0.5)&(radius_df.call_type=='tv')].radius_high.iloc[0],1)} m**; lower envelope not crossed for all three. |
-| 20% decay | **All point radii not crossed** (old conclusion survives at the point estimate), but the F/P upper envelope still crosses E=0.5 (flat {fmt(scen_df[(scen_df.threshold==0.5)&(scen_df.decay==20)&(scen_df.call_type=='flat')].high.iloc[0],1)} m, mod {fmt(scen_df[(scen_df.threshold==0.5)&(scen_df.decay==20)&(scen_df.call_type=='mod')].high.iloc[0],1)} m, tv {fmt(scen_df[(scen_df.threshold==0.5)&(scen_df.decay==20)&(scen_df.call_type=='tv')].high.iloc[0],1)} m). |
-| Weight ranking | tv > mod > flat at E=0.5 under all four weight schemes; at E=0.6 the tv/mod ordering flips under the replicate-level entropy scheme (tv not crossed, mod {fmt(sens_df[(sens_df.weight_scheme=='entropy_replicate_level')&(sens_df.call_type=='mod')&(sens_df.threshold==0.6)].radius.iloc[0],1)} m) and flat crosses only under Q1-information weights. |
+| Support | Index, P and all E-based radii use only the observed 5–200 m playback support (13 Q3 v2 distances); 4 m and 256 m are outside the P support. F-only recognition radii use Q2's acoustic support 4–256 m. |
+| Index | `E(d,c) = F(d) × P(d,c)`, an **index, not a probability**. |
+| Primary F weighting | **Equal-weight Fisher-z** — this is what Q2 v2 and the old Q4 code actually use. |
+| Weight sensitivities | Q1-information (weighted Fisher-z) and entropy (weighted geometric mean), using Q2's canonical weights; **the old paper's invariance claim is false.** |
+| Effectiveness radius | E=0.5 only: flat **{fmt(r05['flat']['radius'],2)} m**, mod **{fmt(r05['mod']['radius'],2)} m**, tv **{fmt(r05['tv']['radius'],2)} m** (point). |
+| Recognition radii | F=0.5/0.6/0.7: flat {fmt(recognition_df[(recognition_df.threshold==0.5)&(recognition_df.call_type=='flat')].radius.iloc[0],1)}/{fmt(recognition_df[(recognition_df.threshold==0.6)&(recognition_df.call_type=='flat')].radius.iloc[0],1)}/{fmt(recognition_df[(recognition_df.threshold==0.7)&(recognition_df.call_type=='flat')].radius.iloc[0],1)} m; mod {fmt(recognition_df[(recognition_df.threshold==0.5)&(recognition_df.call_type=='mod')].radius.iloc[0],1)}/{fmt(recognition_df[(recognition_df.threshold==0.6)&(recognition_df.call_type=='mod')].radius.iloc[0],1)}/{fmt(recognition_df[(recognition_df.threshold==0.7)&(recognition_df.call_type=='mod')].radius.iloc[0],1)} m; tv {fmt(recognition_df[(recognition_df.threshold==0.5)&(recognition_df.call_type=='tv')].radius.iloc[0],1)}/{fmt(recognition_df[(recognition_df.threshold==0.6)&(recognition_df.call_type=='tv')].radius.iloc[0],1)}/{fmt(recognition_df[(recognition_df.threshold==0.7)&(recognition_df.call_type=='tv')].radius.iloc[0],1)} m (all finite). |
+| 20% decay, E=0.5 | All **point** radii not crossed (mod misses by {fmt(scen_e_20['mod']['margin_to_0p5'],4)} on 5–200 m; the old 4 m value was {fmt(0.5-0.8*old_e4['mod'],4)}). With the P upper CI the radii are {fmt(scen_e_20['flat']['radius_p_high'],1)} / {fmt(scen_e_20['mod']['radius_p_high'],1)} / {fmt(scen_e_20['tv']['radius_p_high'],1)} m; with the full F/P upper envelope {fmt(scen_e_20['flat']['high'],1)} / {fmt(scen_e_20['mod']['high'],1)} / {fmt(scen_e_20['tv']['high'],1)} m. The blanket “all not_crossed” is **not** uncertainty-robust. |
+| Responders | `N×P` is an **all-or-none upper bound**, not an expected count. At d*, N=8, q=1: {fmt(resp_d_rows[0][3],2)} / {fmt(resp_d_rows[1][3],2)} / {fmt(resp_d_rows[2][3],2)}; with q=0.3: {fmt(resp_d_rows[0][4],2)} / {fmt(resp_d_rows[1][4],2)} / {fmt(resp_d_rows[2][4],2)}; independent-bird conversion (N=8): {fmt(resp_d_rows[0][6],2)} / {fmt(resp_d_rows[1][6],2)} / {fmt(resp_d_rows[2][6],2)}. |
 
-## 1. What changed versus the old Q4
+## 1. What the Q4-A audit changed in this revision
 
-| Aspect | Old Q4 (`2026APMCM_C_Q1Q3/data_derived/q4_*.csv`) | This rebuild |
+| Issue | Old Q4 | This rebuild |
 |---|---|---|
-| Distance support | 4–256 m (4, 8, 16, 32, 64, 128, 256) | **5–200 m**, 13 observed distances; 4/256 m are outside support |
-| F source | `q2_fit.csv` logistic4 (same functional form) | `q2_selected_parameters_v2.csv` (Q2 v2 weighted fit) |
-| F uncertainty | none | pointwise **k-profile (95% profile) + model-form envelope** |
-| P source | old `q3_presp.csv` context="all" | `q3_presp_v2.csv` context="all" (robust bootstrap; 50/100/150 m explicit) |
-| P uncertainty | none | 2.5/97.5 percentile bootstrap CI per distance |
-| Radius method | PCHIP interpolation of E on the 7-node 4–256 m grid | continuous `F(d)·P(d)` with P PCHIP on the 13-node 5–200 m grid |
-| Radius output | point only | **point + lower/upper outer bounds + status** |
-| Weights | text claimed entropy, code used equal | equal primary; Q1-information and entropy sensitivities reported |
-| Responders | N=8 only | N∈{{3,8,15}} × q∈{{0.3,0.5,0.7,1.0}}; q is a scenario, not estimated |
-| Scenarios | threshold 0.5 with decay only, point only | full 3×4 grid with ranges and not-crossed flags |
+| Threshold semantics | 0.5/0.6/0.7 applied to E, labelled “recognition” | 0.5/0.6/0.7 are **F recognition thresholds**; E=0.5 is kept as the **effectiveness radius** |
+| Weighting | Paper claimed entropy, code used equal; no sensitivity | Equal-weight Fisher-z is primary; Q1-information and entropy are explicit sensitivities with Q2's canonical weights |
+| P support | 4–256 m grid | **5–200 m only**, Q3 v2 `in_support` asserted |
+| Responders | `N×P` called expected responders | `N×P` labelled all-or-none upper bound; `N×q×P` and independent-bird conversion reported at d* |
+| Uncertainty | point only | P 95% CI and F k-profile/model-form intervals propagated; point vs range labelled |
+| 20% decay | “all not_crossed” as a conclusion | point-only status plus P-upper and F/P-upper radii |
+| 0.5→0.7 equivalence | claimed | deleted; under `F'=(1-decay)F`, 20% decay equals an **F threshold of 0.625** (≈0.63 if correlations themselves are rescaled) |
 
 ## 2. Index definition and data sources
 
 **Index.** `E(d,c) = F(d) × P(d,c)`. Multiplication encodes the requirement that a
 call must be both recognisable (F) and acted upon (P); neither factor alone is
-communication. E is a dimensionless **index**, not a probability: it is the
-product of a fidelity (0–1) and a response probability (0–1), so it lies in
-[0,1], but it is not the probability of any event.
+communication. E is a dimensionless **index, not a probability**: it is the
+product of a fidelity and a response probability, so it lies in [0,1], but it is
+not the probability of any event. In particular, **0.6 and 0.7 are not
+effectiveness thresholds**; they are recognition thresholds on F and are
+reported on F only.
 
 **F(d).** Q2 v2 four-parameter logistic
 `F(d) = L + (U−L)/(1+exp(k(d−d50)))`, weighted least squares to the seven Q2
@@ -853,53 +1280,66 @@ distance means (4–256 m). Parameters:
             f"{float(q2sel[q2sel.call_type==ct].sse_weighted.iloc[0]):.6f}"]
            for ct in CALLS])}
 
-**F envelope.** At every distance, `F_low`/`F_high` are the pointwise minimum and
+**F interval.** At every distance, `F_low`/`F_high` are the pointwise minimum and
 maximum over {len(CANDIDATES['flat'])}/{len(CANDIDATES['mod'])}/{len(CANDIDATES['tv'])}
 curves (flat/mod/tv): the primary curve, the three alternative model forms
-(hill4, weibull4, anchored logistic3; the model-form logistic4 row duplicates
-the primary and is not double-counted), and every k-profile refit inside the
-95% profile ({len(CANDIDATES['flat'])-4}/{len(CANDIDATES['mod'])-4}/{len(CANDIDATES['tv'])-4}
-profile fits). This is a **plausibility envelope, not a confidence interval**.
-It mixes a profile-likelihood range (k) with a model-selection range (form).
+(hill4, weibull4, anchored logistic3), and every k-profile refit inside the 95%
+profile ({len(CANDIDATES['flat'])-4}/{len(CANDIDATES['mod'])-4}/{len(CANDIDATES['tv'])-4}
+profile fits). This is a **plausibility interval, not a CI**. It mixes a
+profile-likelihood range (k) with a model-selection range (form). The same
+envelope, solved at F=0.5/0.6/0.7, defines the recognition-radius range.
 
 **P(d).** `q3_presp_v2.csv`, `context="all"`. That context is the **context-free
 logit** `ResponseYesNo ~ CallType + Distance + Npenguins` with `Npenguins=8`,
 i.e. a model-based marginalisation over contexts (context is dropped, not
 averaged with observed context weights). `p_resp` is the mean over 200 robust
 bootstrap fits; `ci_low`/`ci_high` are the 2.5/97.5 percentiles. P is claimed
-only on the observed playback support 5–200 m.
+only on the observed playback support 5–200 m; the `in_support` flag is
+asserted for every row used.
 
-**E envelope.** `E_low = F_low × P_low`, `E_high = F_high × P_high`, evaluated
-pointwise. This is an **outer envelope, not a joint 95% CI**: F and P are
-independent data sources, and the envelope pairs the low (high) end of each at
-every distance. It is deliberately conservative.
+**E envelope.** `E_low = F_low × P_low`, `E_high = F_high × P_high`, pointwise.
+This is an **outer envelope, not a joint 95% CI**: F and P are independent data
+sources, and the envelope pairs the low (high) end of each at every distance.
+It is deliberately conservative. The narrower P-only propagation (F point,
+P CI) is reported separately.
 
-## 3. Support: 5–200 m only
+### 2.1 Input snapshot
+
+The Q2 v2 profile files were regenerated at 00:36 during this build; the
+numbers below are from the files as read by this run. `q4_input_snapshot.csv`
+records the same hashes for audit.
+
+{md_table(["file", "mtime", "SHA-256 (16)", "rows"],
+          [[r["file"], r["mtime"], r["sha256_16"], r["rows"]]
+           for _, r in snapshot_df.iterrows()])}
+
+## 3. Support: 5–200 m for P/E; 4–256 m for F-only recognition
 
 | Distance | Status | Reason |
 |---|---|---|
-| 4 m | **outside support** | Below the minimum observed playback distance (5 m); Q3 v2 has no 4 m prediction. No index is reported. |
-| 5–200 m | in support | 13 observed distances with Q3 v2 predictions and CIs. |
-| 256 m | **outside support** | Q2 has observed 256 m fidelity means ({fmt(float(q2dist[q2dist.call_type=='flat'].observed_256_mean.iloc[0]),3)} / {fmt(float(q2dist[q2dist.call_type=='mod'].observed_256_mean.iloc[0]),3)} / {fmt(float(q2dist[q2dist.call_type=='tv'].observed_256_mean.iloc[0]),3)} for flat/mod/tv), but Q3 v2 has no 256 m response prediction. No index is reported. |
+| 4 m | **outside P support** | Below the minimum observed playback distance (5 m); Q3 v2 has no 4 m response prediction. No index or E radius is reported there. |
+| 5–200 m | in support | 13 observed distances with Q3 v2 predictions and CIs; used for E and all P-based quantities. |
+| 256 m | **outside P support** | Q2 has observed 256 m fidelity means ({fmt(float(q2dist[q2dist.call_type=='flat'].observed_256_mean.iloc[0]),3)} / {fmt(float(q2dist[q2dist.call_type=='mod'].observed_256_mean.iloc[0]),3)} / {fmt(float(q2dist[q2dist.call_type=='tv'].observed_256_mean.iloc[0]),3)} for flat/mod/tv), but Q3 v2 has no 256 m response prediction. |
 
-`q4_index_v2.csv` therefore contains 3 × 13 = 39 rows, all
-`support_status="in_support"`; the old 4 m and 256 m rows are withdrawn.
+`q4_index_v2.csv` contains 3 × 13 = 39 rows, all `support_status="in_support"`.
+The old 4 m and 256 m index rows are withdrawn. The F-only recognition radii
+(`q4_recognition_v2.csv`) use Q2's acoustic support 4–256 m because they do not
+involve P; the tv F=0.5 upper range reaches 204 m, which is an F uncertainty
+statement, not a response-supported index distance.
 
 ## 4. Index values (selected distances; full table in `q4_index_v2.csv`)
 
 {md_table(["call_type", "d (m)", "F", "F range", "P", "P range", "E", "E range"], idx_rows)}
 
 At the point estimate E crosses 0.5 at
-{fmt(radius_df[(radius_df.threshold==0.5)&(radius_df.call_type=='flat')].radius.iloc[0],1)} /
-{fmt(radius_df[(radius_df.threshold==0.5)&(radius_df.call_type=='mod')].radius.iloc[0],1)} /
-{fmt(radius_df[(radius_df.threshold==0.5)&(radius_df.call_type=='tv')].radius.iloc[0],1)} m
-(flat/mod/tv); by 150 m E is
+{fmt(r05['flat']['radius'],1)} / {fmt(r05['mod']['radius'],1)} / {fmt(r05['tv']['radius'],1)} m
+(flat/mod/tv). By 150 m E is
 {fmt(float(index_df[(index_df.call_type=='flat')&(index_df.distance_m==150)].E.iloc[0]),3)} /
 {fmt(float(index_df[(index_df.call_type=='mod')&(index_df.distance_m==150)].E.iloc[0]),3)} /
 {fmt(float(index_df[(index_df.call_type=='tv')&(index_df.distance_m==150)].E.iloc[0]),3)}.
-The lower envelope is below 0.5 everywhere on the support (see §5).
+The lower envelope is below 0.5 everywhere on the support.
 
-### 4.1 Which curves drive the F envelope
+### 4.1 Which curves drive the F interval
 
 {md_table(["call_type", "d (m)", "F_low", "driver of F_low", "F_high", "driver of F_high"], driver_rows)}
 
@@ -911,215 +1351,301 @@ k-profile also touches the grid ceiling (k_high = 50; the fitted curve is
 clipped at k=exp(2)=7.389 by the parameter transform), i.e. tv steepness is not
 identified above that value.
 
-## 5. Effective radius with uncertainty
+## 5. Effectiveness radius: E=0.5 (the only E threshold used)
 
 `q4_radius_v2.csv`. All radii solve the relevant curve on 5 ≤ d ≤ 200 m; the
-largest crossing is used (some pointwise CI bounds are not monotone, see §10
-item 8).
-`radius_low`/`radius_high` are the crossings of `E_low`/`E_high`.
+largest crossing is used (some pointwise P CI bounds are not monotone). Only
+the E=0.5 row is an effectiveness radius; the E=0.6/0.7 rows are kept only as
+a supplementary E-level diagnostic and are not recognition thresholds.
 
-{md_table(["t", "call_type", "radius", "radius_low", "radius_high", "status",
-           "low status", "high status", "F-only low", "F-only high",
-           "P-only low", "P-only high"], rad_rows)}
+{md_table(["call_type", "radius", "radius_low", "radius_high", "status",
+           "P-only low", "P-only high", "F-only low", "F-only high",
+           "E(5 m)", "E_low(5 m)", "E_high(5 m)"], rad_rows)}
 
 Key facts:
 
-- At E=0.5 the point radii are flat {fmt(radius_df[(radius_df.threshold==0.5)&(radius_df.call_type=='flat')].radius.iloc[0],2)} m,
-  mod {fmt(radius_df[(radius_df.threshold==0.5)&(radius_df.call_type=='mod')].radius.iloc[0],2)} m,
-  tv {fmt(radius_df[(radius_df.threshold==0.5)&(radius_df.call_type=='tv')].radius.iloc[0],2)} m.
-- **The lower bound is not identified**: `E_low(5 m)` is
-  {fmt(radius_df[(radius_df.threshold==0.5)&(radius_df.call_type=='flat')].e_low_at_5m.iloc[0],3)} /
-  {fmt(radius_df[(radius_df.threshold==0.5)&(radius_df.call_type=='mod')].e_low_at_5m.iloc[0],3)} /
-  {fmt(radius_df[(radius_df.threshold==0.5)&(radius_df.call_type=='tv')].e_low_at_5m.iloc[0],3)}
-  (flat/mod/tv), all below 0.5, so no `radius_low` exists on the support. This is
-  driven mainly by the P lower CI (P_low(5 m) =
-  {fmt(P_FUN['flat']['low'](5.0),3)}/{fmt(P_FUN['mod']['low'](5.0),3)}/{fmt(P_FUN['tv']['low'](5.0),3)})
-  combined with the F lower envelope, not by F alone: the F-only ranges are finite
-  and much narrower (e.g. flat {fmt(radius_df[(radius_df.threshold==0.5)&(radius_df.call_type=='flat')].radius_f_low.iloc[0],1)}–{fmt(radius_df[(radius_df.threshold==0.5)&(radius_df.call_type=='flat')].radius_f_high.iloc[0],1)} m).
-- The upper bounds at E=0.5 are
-  {fmt(radius_df[(radius_df.threshold==0.5)&(radius_df.call_type=='flat')].radius_high.iloc[0],1)} /
-  {fmt(radius_df[(radius_df.threshold==0.5)&(radius_df.call_type=='mod')].radius_high.iloc[0],1)} /
-  {fmt(radius_df[(radius_df.threshold==0.5)&(radius_df.call_type=='tv')].radius_high.iloc[0],1)} m
-  (flat/mod/tv). The mod and tv upper bounds are inflated by the anchored
-  logistic3 form; they are outer bounds, not expected values.
-- At E=0.6 only mod ({fmt(radius_df[(radius_df.threshold==0.6)&(radius_df.call_type=='mod')].radius.iloc[0],1)} m)
-  and tv ({fmt(radius_df[(radius_df.threshold==0.6)&(radius_df.call_type=='tv')].radius.iloc[0],1)} m)
-  cross at the point estimate; flat does not (E(5 m)=
-  {fmt(radius_df[(radius_df.threshold==0.6)&(radius_df.call_type=='flat')].e_at_5m.iloc[0],3)} < 0.6).
-- At E=0.7 **no call type crosses** at the point estimate (maximum E on the
-  support is below 0.7); the upper envelopes do cross near the colony
-  (flat {fmt(radius_df[(radius_df.threshold==0.7)&(radius_df.call_type=='flat')].radius_high.iloc[0],1)} m,
-  mod {fmt(radius_df[(radius_df.threshold==0.7)&(radius_df.call_type=='mod')].radius_high.iloc[0],1)} m,
-  tv {fmt(radius_df[(radius_df.threshold==0.7)&(radius_df.call_type=='tv')].radius_high.iloc[0],1)} m).
+- Point radii at E=0.5: flat {fmt(r05['flat']['radius'],2)} m, mod {fmt(r05['mod']['radius'],2)} m,
+  tv {fmt(r05['tv']['radius'],2)} m.
+- **The lower bound is not identified.** `E_low(5 m)` is
+  {fmt(r05['flat']['e_low_at_5m'],3)} / {fmt(r05['mod']['e_low_at_5m'],3)} /
+  {fmt(r05['tv']['e_low_at_5m'],3)} (flat/mod/tv), all below 0.5, so the joint
+  lower envelope never reaches 0.5 on the support and `radius_low` is undefined
+  (`radius_low_status = not_crossed`). The F-only ranges are finite and much
+  narrower: flat {fmt(r05['flat']['radius_f_low'],1)}–{fmt(r05['flat']['radius_f_high'],1)} m,
+  mod {fmt(r05['mod']['radius_f_low'],1)}–{fmt(r05['mod']['radius_f_high'],1)} m,
+  tv {fmt(r05['tv']['radius_f_low'],1)}–{fmt(r05['tv']['radius_f_high'],1)} m.
+- **P-only upper bounds** (F at its point curve): flat {fmt(r05['flat']['radius_p_high'],1)} m,
+  mod {fmt(r05['mod']['radius_p_high'],1)} m, tv {fmt(r05['tv']['radius_p_high'],1)} m.
+  **Joint F/P upper bounds:** flat {fmt(r05['flat']['radius_high'],1)} m,
+  mod {fmt(r05['mod']['radius_high'],1)} m, tv {fmt(r05['tv']['radius_high'],1)} m.
+  The audit's 66.4/123.9/174.0 m are reproduced **exactly** as the old 7-node
+  PCHIP interpolation of `E = F_point × P_high` (66.36/123.89/173.95; the
+  `radius_p_high_oldgrid` column of `q4_radius_v2.csv`). They are
+  coarse-grid interpolation artifacts: the continuous P-only solve gives
+  {fmt(r05['flat']['radius_p_high'],1)}/{fmt(r05['mod']['radius_p_high'],1)}/
+  {fmt(r05['tv']['radius_p_high'],1)} m, and a 13-node PCHIP gives
+  66.5/125.1/133.0. The tv value is the largest artifact (174.0 vs 130.5)
+  because the old grid jumps from 128 m to 256 m while F drops sharply just
+  after 131 m. The joint F/P upper envelope is 73.6/140.1/175.2 m. Both
+  decompositions are in the CSV, so the range is not hidden.
+- The P-only lower bound is below 0.5 at the support endpoints for flat and mod
+  and only touches 0.5 in a non-monotone pocket for tv
+  (largest crossing {fmt(r05['tv']['radius_p_low'],1)} m); the joint lower
+  envelope never reaches 0.5. The honest statement is “lower bound not
+  identified”, not “radius = 0”.
 
-## 6. Expected responders
+### 5.1 Supplementary E=0.6/0.7 rows (not recognition thresholds)
 
-Primary definition: `R(d) = N × P(d)` with `N = 8`, the **median** group size in
-Data02 (quartiles 3 and 15; mean 10.8). The same table also reports
-`R = N × q × P` with N∈{{3,8,15}} and q∈{{0.3,0.5,0.7,1.0}}. **q is a scenario
-for the proportion of a group that responds (e.g. because of individual
-heterogeneity or partial group attendance); it is not an estimated parameter**
-and multiplying by q is not a substitute for a group-level response model.
+{md_table(["E threshold", "call_type", "radius", "F/P upper", "status", "E(5 m)"], rad_supp_rows)}
 
-Primary values (N=8, q=1.0; full grid in `q4_responders_v2.csv`):
+E=0.6 is unreachable for flat (E(5 m)=0.595 on 5–200 m; the old 4 m value was
+0.597). E=0.7 is unreachable for all three call types at the point estimate
+(max E = {fmt(float(index_df[(index_df.call_type=='flat')&(index_df.distance_m==5)].E.iloc[0]),3)} /
+{fmt(float(index_df[(index_df.call_type=='mod')&(index_df.distance_m==5)].E.iloc[0]),3)} /
+{fmt(float(index_df[(index_df.call_type=='tv')&(index_df.distance_m==5)].E.iloc[0]),3)}
+at 5 m; the old 4 m values were 0.597/0.624/0.612). These rows are retained
+only to make the unreachability explicit; they must not be described as
+recognition thresholds.
 
-{md_table(["call_type", "d (m)", "P", "expected", "expected range"], resp_rows_md)}
+## 6. Recognition radii: F=0.5/0.6/0.7
 
-Across the N×q grid the expected responder count spans:
+`q4_recognition_v2.csv` solves F(d)=0.5/0.6/0.7 on the **Q2 acoustic support
+4–256 m** (recognition is an F quantity; the index and P remain restricted to
+5–200 m). `radius_low`/`radius_high` are the min/max over the k-profile refits
+and the distinct model forms; `ci_low`/`ci_high` are Q2 v2's same-estimator
+bootstrap CI. These are the radii that answer the problem's “recognition
+threshold” scenarios. Point radii are all inside 200 m; the tv F=0.5 upper
+range reaches {fmt(recognition_df[(recognition_df.threshold==0.5)&(recognition_df.call_type=='tv')].radius_high.iloc[0],1)} m,
+which is an F-only uncertainty range, not a P-supported index distance.
 
-{md_table(["call_type", "d (m)", "min expected", "max expected", "min low", "max high"], sens_resp_rows)}
+{md_table(["F threshold", "call_type", "radius", "range low", "range high",
+           "same-estimator 95% CI", "low driver", "high driver"], rec_rows_md)}
 
-## 7. Threshold × correlation-decay scenarios
+All nine recognition radii are finite; unlike E=0.6/0.7, the F thresholds are
+reachable for every call type. The recognition ranges are wide where the
+k-profile or model-form uncertainty is large (e.g. tv F=0.5 spans
+{fmt(recognition_df[(recognition_df.threshold==0.5)&(recognition_df.call_type=='tv')].radius_low.iloc[0],1)}–{fmt(recognition_df[(recognition_df.threshold==0.5)&(recognition_df.call_type=='tv')].radius_high.iloc[0],1)} m).
 
-Scenario definition: `F'(d) = (1 − decay/100) × F(d)` applied to the point
-curve and to both envelope ends; thresholds 0.5/0.6/0.7; decay 0/5/10/20%.
-`q4_scen_v2.csv` has 36 rows. Cell format below: point radius (upper outer
-bound); `NC` means the point curve never reaches the threshold on 5–200 m.
+## 7. Expected responders: group-level upper bound and q scenarios
 
-{md_table(["threshold", "decay %", "flat", "mod", "tv"], scen_rows_md)}
+Primary definition and interpretation:
 
-**Does the old “20% decay → all not crossed” conclusion survive?**
-At the point estimate, **yes**: with a 20% correlation loss the maximum index on
-the support is {fmt(float((1-0.2)*radius_df[(radius_df.threshold==0.5)&(radius_df.call_type=='flat')].e_at_5m.iloc[0]),3)} /
-{fmt(float((1-0.2)*radius_df[(radius_df.threshold==0.5)&(radius_df.call_type=='mod')].e_at_5m.iloc[0]),3)} /
-{fmt(float((1-0.2)*radius_df[(radius_df.threshold==0.5)&(radius_df.call_type=='tv')].e_at_5m.iloc[0]),3)}
-(flat/mod/tv), all below 0.5. With uncertainty, **no**: the upper envelope still
-reaches 0.5 (flat {fmt(scen_df[(scen_df.threshold==0.5)&(scen_df.decay==20)&(scen_df.call_type=='flat')].high.iloc[0],1)} m,
-mod {fmt(scen_df[(scen_df.threshold==0.5)&(scen_df.decay==20)&(scen_df.call_type=='mod')].high.iloc[0],1)} m,
-tv {fmt(scen_df[(scen_df.threshold==0.5)&(scen_df.decay==20)&(scen_df.call_type=='tv')].high.iloc[0],1)} m).
-The honest statement is therefore: *a 20% loss puts every point estimate below
-the 0.5 threshold, but the data uncertainty does not exclude a usable radius at
-the upper envelope.* At 0.6 with 20% decay only mod has an upper-bound crossing
-({fmt(scen_df[(scen_df.threshold==0.6)&(scen_df.decay==20)&(scen_df.call_type=='mod')].high.iloc[0],1)} m);
-at 0.7, 10% decay already leaves no crossing even at the upper envelope.
+- `P(d)` is a **group-level any-response probability** from a trial-level
+  `ResponseYesNo` model with `Npenguins=8`. Therefore `R = N × P` is an
+  **all-or-none upper bound** (“all N respond whenever the group responds”),
+  **not** the expected number of responding individuals.
+- Expected individuals are reported as `R = N × q × P` with
+  N∈{{3,8,15}} and q∈{{0.3,0.5,0.7,1.0}}. **q is a scenario for the
+  responding proportion, not an estimated parameter**; Data02 does not provide
+  clean individual counts.
+- An independent-bird alternative uses `q = 1 − (1 − P)^(1/N)`, which is the
+  per-bird probability implied by independent responses and a group-level
+  any-response probability P; then the expected count is Nq. This is an
+  assumption, not a measurement.
 
-## 8. F-composite weighting sensitivity
+N=8 is the Data02 median group size (quartiles 3 and 15; mean 10.8; 139
+experiments).
 
-Primary: equal-weight Fisher-z composite across the three acoustic families
-(spectrogram, amplitude, envelope), exactly as Q2 v2. Alternative schemes:
+The CSV carries a `formula` column: scenario rows use `N*q*P`; the
+independent-bird rows use `N*q` with `q=1-(1-P)^(1/N)` (so their `expected`
+is not `N*q*P`). `at_d_star` marks the rows evaluated at the E=0.5 radius
+(36 d* scenario rows plus 9 independent-bird rows). At d*:
 
-- **q1_information**: weight each family by the sum of Q1 mutual information
-  (quartile-discretised, `ex1_work/analysis/q1_information.csv`) over the
-  continuous features mapped to it: source (F01, Fpeak) → spectrogram;
-  filter (Q25, Q50, Q75) → amplitude; temporal (Duration) → envelope. Raw
-  sums {q1_raw['spectrogram']:.6f} / {q1_raw['amplitude']:.6f} / {q1_raw['envelope']:.6f},
-  normalised {Q1_WEIGHTS['spectrogram']:.3f} / {Q1_WEIGHTS['amplitude']:.3f} /
-  {Q1_WEIGHTS['envelope']:.3f}.
-- **entropy_distance_means**: entropy-weight method on the seven family
-  distance means (min–max scaled per family), per call type.
-- **entropy_replicate_level**: entropy-weight method on all valid replicate ×
-  distance values per family (min–max scaled), per call type; this is the more
-  stable entropy variant.
+{md_table(["call_type", "d* (m)", "P(d*)", "N×P (upper bound, N=8)", "N×q×P (q=0.3)",
+           "independent q (N=8)", "independent Nq"], resp_d_rows)}
+
+Across the N×q scenario grid at d*:
+
+{md_table(["call_type", "min expected", "max expected", "min low", "max high"], resp_sens_rows)}
+
+The old file reported only eight grid distances and only N×P; it did not answer
+“alongside d*” and mislabelled the upper bound as an expected count.
+
+## 8. Scenario A: recognition threshold × correlation decay (F thresholds)
+
+`q4_scen_v2.csv`. Definition: `F'(d) = (1 − decay/100) × F(d)`; thresholds
+0.5/0.6/0.7 are **F recognition thresholds**. Cell format: point radius
+(recognition range low–high); `NC` = point curve never reaches the threshold
+on the 4–256 m acoustic support. The `scaled_threshold` column is
+`threshold/(1−decay)`; e.g. at
+20% decay and threshold 0.5 it is 0.625, which is the correct F-threshold
+equivalent of a 20% correlation loss (not 0.7). When the point curve is not
+crossed but some profile/model-form curves are (e.g. tv F=0.7 at 10% decay),
+`low`/`high` refer to those alternative curves' near-colony crossings; they do
+not create a point radius.
+
+{md_table(["F threshold", "decay %", "flat", "mod", "tv"], scen_rows_md)}
+
+The old claim “a 20% loss of correlation is equivalent to raising the
+recognition threshold from 0.5 to 0.7” is **deleted**. Under the stated
+operational scaling the equivalent F threshold is exactly **0.625**; if the
+underlying correlations are rescaled as r→0.8r before recomputing the Fisher
+composite, F falls by about 21–21.5%, giving an equivalent threshold near
+**0.63**. Either way it is not 0.7. The old equivalence also compared an
+F threshold with an E quantity, which is a category error.
+
+## 9. Scenario B: effectiveness E=0.5 under correlation decay
+
+`q4_scen_e_v2.csv`. The effectiveness index is scaled as `E' = (1−decay) × E`
+and solved at E=0.5. This is a separate question from the recognition
+scenarios: it asks when the product of recognition and response crosses the
+effectiveness criterion.
+
+{md_table(["decay %", "flat", "mod", "tv"], scen_e_rows_md)}
+
+At 20% decay **all point radii are not crossed**, but the margin for mod is
+only {fmt(scen_e_20['mod']['margin_to_0p5'],4)} on 5–200 m (E(5 m)=
+{fmt(scen_e_20['mod']['e_at_5m'],5)}; the old 4 m value was
+{fmt(0.8*old_e4['mod'],5)}, a margin of {fmt(0.5-0.8*old_e4['mod'],4)}, which is
+the audit's 0.0006). With the P upper CI the radii are
+{fmt(scen_e_20['flat']['radius_p_high'],1)} / {fmt(scen_e_20['mod']['radius_p_high'],1)} /
+{fmt(scen_e_20['tv']['radius_p_high'],1)} m; with the full F/P upper envelope they are
+{fmt(scen_e_20['flat']['high'],1)} / {fmt(scen_e_20['mod']['high'],1)} /
+{fmt(scen_e_20['tv']['high'],1)} m. The audit's 36.7/80.6/111.4 m are reproduced
+**exactly** as the old 7-node PCHIP interpolation of
+`0.8 × F_point × P_high` (36.67/80.59/111.37; the `radius_p_high_oldgrid`
+column of `q4_scen_e_v2.csv`). They are coarse-grid artifacts; the continuous
+solve gives
+{fmt(scen_e_20['flat']['radius_p_high'],1)}/{fmt(scen_e_20['mod']['radius_p_high'],1)}/
+{fmt(scen_e_20['tv']['radius_p_high'],1)} m. The tv difference (111.4 vs 126.8)
+comes from the old grid's 128→256 m gap: F is still ~0.77 at 120 m and P_high
+is ~0.88, so the continuous crossing is 126.8 m, while PCHIP through the 128
+and 256 nodes bends the curve to 111.4 m. Both P-only and joint-upper values
+are in the CSV, so the conclusion does not depend on which one is quoted:
+**the blanket “all not_crossed” is not robust once P uncertainty is included.**
+
+## 10. F-composite weighting sensitivity (canonical Q2 schemes)
+
+The primary F is the **equal-weight Fisher-z** composite
+(`tanh(mean_j arctanh r_j)`), exactly as Q2 v2 and the old Q4 code. The two
+sensitivity schemes are Q2's own:
+
+- **q1_information**: weighted Fisher-z with weights
+  {W_Q1[0]:.3f}/{W_Q1[1]:.3f}/{W_Q1[2]:.3f} (spectrogram/amplitude/envelope).
+- **entropy**: weighted **geometric** mean of the raw family correlations with
+  weights {W_ENT[0]:.4f}/{W_ENT[1]:.4f}/{W_ENT[2]:.4f}. This is not a weighted
+  Fisher-z mean; the distinction matters, because the geometric mean is much
+  lower in the near field.
 
 The equal-weight refit reproduces the shipped Q2 v2 parameters (max parameter
-difference < 1e-6), confirming the composite reconstruction.
+difference < 1e-6). Results with Q3 v2 P (full table in `q4_sensitivity.csv`):
 
-{md_table(["scheme", "call_type", "w_spec", "w_amp", "w_env", "d50 (m)", "r(0.5)", "r(0.6)", "r(0.7)"], w_rows)}
+{md_table(["scheme", "call_type", "w_spec", "w_amp", "w_env", "mode",
+           "E=0.5 radius", "F=0.5", "F=0.6", "F=0.7"], w_rows)}
 
-**Ranking.** At E=0.5 the order **tv > mod > flat** holds under all four
-schemes (tv {fmt(sens_df[(sens_df.weight_scheme=='entropy_replicate_level')&(sens_df.call_type=='tv')&(sens_df.threshold==0.5)].radius.iloc[0],1)}–{fmt(sens_df[(sens_df.weight_scheme=='q1_information')&(sens_df.call_type=='tv')&(sens_df.threshold==0.5)].radius.iloc[0],1)} m,
-mod {fmt(sens_df[(sens_df.weight_scheme=='entropy_distance_means')&(sens_df.call_type=='mod')&(sens_df.threshold==0.5)].radius.iloc[0],1)}–{fmt(sens_df[(sens_df.weight_scheme=='q1_information')&(sens_df.call_type=='mod')&(sens_df.threshold==0.5)].radius.iloc[0],1)} m,
-flat {fmt(sens_df[(sens_df.weight_scheme=='entropy_replicate_level')&(sens_df.call_type=='flat')&(sens_df.threshold==0.5)].radius.iloc[0],1)}–{fmt(sens_df[(sens_df.weight_scheme=='q1_information')&(sens_df.call_type=='flat')&(sens_df.threshold==0.5)].radius.iloc[0],1)} m).
-But magnitudes move a lot: the flat point radius at 0.5 ranges from
-{fmt(sens_df[(sens_df.weight_scheme=='entropy_replicate_level')&(sens_df.call_type=='flat')&(sens_df.threshold==0.5)].radius.iloc[0],1)} m
-(replicate-level entropy, which up-weights the envelope family to
-{sens_df[(sens_df.weight_scheme=='entropy_replicate_level')&(sens_df.call_type=='flat')&(sens_df.threshold==0.5)].w_envelope.iloc[0]:.3f}
-and lowers the flat curve) to
-{fmt(sens_df[(sens_df.weight_scheme=='q1_information')&(sens_df.call_type=='flat')&(sens_df.threshold==0.5)].radius.iloc[0],1)} m
-(Q1-information, which down-weights the envelope family to
-{sens_df[(sens_df.weight_scheme=='q1_information')&(sens_df.call_type=='flat')&(sens_df.threshold==0.5)].w_envelope.iloc[0]:.3f}
-and raises the fitted flat upper plateau to U =
-{sens_df[(sens_df.weight_scheme=='q1_information')&(sens_df.call_type=='flat')&(sens_df.threshold==0.5)].U.iloc[0]:.3f}).
-At E=0.6 the tv/mod ordering **flips** under
-`entropy_replicate_level` (tv not crossed; mod
-{fmt(sens_df[(sens_df.weight_scheme=='entropy_replicate_level')&(sens_df.call_type=='mod')&(sens_df.threshold==0.6)].radius.iloc[0],1)} m),
-and flat crosses only under `q1_information`
-({fmt(sens_df[(sens_df.weight_scheme=='q1_information')&(sens_df.call_type=='flat')&(sens_df.threshold==0.6)].radius.iloc[0],1)} m).
-So the qualitative headline (two-voice longest, flat shortest at 0.5) is robust,
-but the 0.6 threshold statements are weight-dependent.
+Old-versus-new (old = old Q2 sensitivity fit + old Q3 P on the 4–256 m grid;
+new = Q2 v2 composite + Q3 v2 P; E radii solved continuously on 5–200 m, F
+radii on 4–256 m):
 
-## 9. Comparison with the old Q4 radii
+{md_table(["scheme", "call_type", "new E=0.5", "old E=0.5", "new F=0.5", "old F=0.5"], w_old_rows)}
+
+**The old paper's invariance claim is false.** At E=0.5 the ordering
+tv > mod > flat happens to survive all three schemes, but the magnitudes do
+not: flat moves from {fmt(sens_e[('equal','flat')]['radius'],1)} m (equal) to
+{fmt(sens_e[('entropy','flat')]['radius'],1)} m (entropy), a 53% reduction;
+tv moves from {fmt(sens_e[('equal','tv')]['radius'],1)} to
+{fmt(sens_e[('entropy','tv')]['radius'],1)} m; Q1-information moves flat to
+{fmt(sens_e[('q1_information','flat')]['radius'],1)} m and mod to
+{fmt(sens_e[('q1_information','mod')]['radius'],1)} m. At high recognition
+thresholds the **ranking flips**: at F=0.7, equal gives tv
+{fmt(sens_f7[('equal','tv')]['radius'],1)} > mod {fmt(sens_f7[('equal','mod')]['radius'],1)}
+> flat {fmt(sens_f7[('equal','flat')]['radius'],1)}; entropy gives mod
+{fmt(sens_f7[('entropy','mod')]['radius'],1)} > tv
+{fmt(sens_f7[('entropy','tv')]['radius'],1)} > flat
+{fmt(sens_f7[('entropy','flat')]['radius'],1)}. At E=0.6, the entropy scheme
+has E(5 m) = {fmt(sens_e6['flat']['e_at_5m'],3)} /
+{fmt(sens_e6['mod']['e_at_5m'],3)} / {fmt(sens_e6['tv']['e_at_5m'],3)} and no
+crossing for any call type, whereas equal gives crossings for mod and tv and
+Q1-information gives crossings for all three (`e_0p6_status` in
+`q4_sensitivity.csv`). The choice of weighting must therefore be stated and
+the sensitivity reported; it cannot be dismissed as invariant.
+
+One numerical correction to the audit's old sensitivity table: the old
+q1-information tv E=0.5 radius of 141.1 m is a **coarse-grid PCHIP artifact**.
+The q1-information tv logistic drops sharply just after 128 m; solving the
+continuous curve gives {fmt(sens_e[('q1_information','tv')]['radius'],2)} m.
+The old entropy and Q1-information flat/mod values are reproduced by our
+implementation, so this is a grid effect, not a scheme difference.
+
+## 11. Comparison with the old Q4 radii (equal weight)
 
 The committed old radii were 39.7 / 89.1 / 128.8 m (flat/mod/tv) at E=0.5.
 Reproducing the old method (PCHIP interpolation of E on the old 4–256 m,
 7-node grid with the old `q2_fit` and `q3_presp`) gives
-{old_method['flat']:.3f} / {old_method['mod']:.3f} / {old_method['tv']:.3f} m, confirming the
-comparison baseline.
+{old_radius_method['flat']:.3f} / {old_radius_method['mod']:.3f} / {old_radius_method['tv']:.3f} m.
 
-{md_table(["call_type", "old published (m)", "old method reproduced (m)",
-           "new point (m)", "new upper bound (m)", "new lower status"], old_rows)}
+{md_table(["call_type", "old published", "old method reproduced", "new E=0.5 point",
+           "P-only upper", "F/P upper", "new lower status"], old_rows)}
 
 New point radii differ from the old by
-{radius_df[(radius_df.threshold==0.5)&(radius_df.call_type=='flat')].radius.iloc[0]-old_pub['flat']:+.2f} /
-{radius_df[(radius_df.threshold==0.5)&(radius_df.call_type=='mod')].radius.iloc[0]-old_pub['mod']:+.2f} /
-{radius_df[(radius_df.threshold==0.5)&(radius_df.call_type=='tv')].radius.iloc[0]-old_pub['tv']:+.2f} m
-(flat/mod/tv). The causes, in order of size:
+{r05['flat']['radius']-old_pub['flat']:+.2f} /
+{r05['mod']['radius']-old_pub['mod']:+.2f} /
+{r05['tv']['radius']-old_pub['tv']:+.2f} m (flat/mod/tv). Causes:
 
-1. **Grid/interpolation.** The old radius interpolated E with PCHIP on only
-   seven nodes (4, 8, …, 256); the new radius evaluates the continuous
-   F(d)·P(d) with P PCHIP on 13 nodes (5–200). The old grid's largest gap is
-   64→128 m, exactly where the mod crossing lies; PCHIP through that gap bends
-   the curve and moves the mod crossing by ~2.9 m. Re-solving with the old
-   E-grid interpolation reproduces 89.1 m; the new continuous solve gives
-   {fmt(radius_df[(radius_df.threshold==0.5)&(radius_df.call_type=='mod')].radius.iloc[0],2)} m.
+1. **Grid/interpolation.** The old radius interpolated E with PCHIP on seven
+   nodes (4, 8, …, 256); the new radius evaluates the continuous F(d)·P(d) with
+   P PCHIP on 13 nodes (5–200). The old grid's largest gap is 64→128 m, exactly
+   where the mod crossing lies; PCHIP through that gap moves the mod crossing
+   by about 2.9 m.
 2. **P source.** Old and new context="all" P curves agree to <0.004 at shared
    distances (max |Δ| ≈ 0.0022 at 200 m), so P source is a minor contributor;
    the new grid adds 50/100/150 m and removes 4/256 m.
 3. **F source.** The old `q2_fit` and Q2 v2 logistic4 parameters are
-   numerically identical (committed vs v2 delta ~1e-9), so F is not a source
-   of the difference.
+   numerically identical (delta ~1e-9), so F is not a source of the difference.
 
-## 10. Estimability and caveats
+## 12. Estimability and caveats
 
 1. **P(d) is identified only on 5–200 m.** No statement is made beyond 200 m,
-   and no index is reported at 4 m or 256 m. The 256 m Q2 fidelity means exist,
-   but without a Q3 response support there is no defensible E(256).
+   and no index or radius is reported at 4 m or 256 m. The 256 m Q2 fidelity
+   means exist, but without Q3 response support there is no defensible E(256).
 2. **“context=all” is a context-free model**, not an average over the observed
-   context mix. It answers a marginal call-type/distance question. Context-specific
-   radii are out of scope here.
+   context mix. It answers a marginal call-type/distance question.
 3. **F and P envelopes are not CIs and cannot be combined into one.** `E_low`/
    `E_high` are pointwise outer bounds; no joint coverage is claimed. The F part
    mixes a 95% profile-likelihood range in k with a model-form range; the P part
-   is a 95% bootstrap CI. `E_low` is especially conservative because it pairs
-   the lowest F with the lowest P at every distance.
+   is a 95% bootstrap CI. `E_low` pairs the lowest F with the lowest P at every
+   distance, which is why the joint lower bound is not identified.
 4. **tv steepness is not identified.** The k profile touches the grid ceiling
    (k_high = 50; the curve transform clips k at exp(2) = 7.389). The near-field
-   tv index is bounded by U, but the transition location is uncertain, which is
-   why the tv F band is wide at 100–200 m.
+   tv index is bounded by U, but the transition location is uncertain.
 5. **The anchored logistic3 upper envelope is conservative for tv.** Its
    weighted SSE is 0.01983 versus 0.00719 for logistic4; it is included because
    Q2 v2 reports it as a distinct model form, not because it fits equally well.
-6. **Radius lower bound not identified.** At every threshold considered, the
-   lower envelope never reaches the threshold on 5–200 m, so `radius_low` is
-   undefined and the lower status is `not_crossed`. Reporting a point radius
-   without this caveat would overstate precision.
-7. **N and q are scenarios.** N=8 is the sample median group size; q is an
-   assumed responding proportion, not estimated from Data02. Neither enters the
-   index E itself; they only scale expected responders.
-8. **Non-monotone CI bounds.** Some P CI endpoints are not monotone in distance
-   (sampling noise), so an envelope can have more than one crossing. The radius
-   is defined as the **largest** crossing (last distance at which the curve is
-   at or above the threshold). This affects only a few P-only crossings, not the
-   joint point/upper radii.
-9. **Q3 bootstrap size.** P CIs use 200 bootstrap replicates (Q3 v2 convention);
-   Monte Carlo error in the CI endpoints is not propagated separately.
+6. **Threshold semantics.** 0.5/0.6/0.7 are recognition thresholds on F. Only
+   E=0.5 is an effectiveness radius. Reporting E=0.6/0.7 as “recognition
+   scenarios” is wrong; E=0.7 is unreachable at the point estimate for all
+   call types, and E=0.6 is unreachable for flat.
+7. **Responders.** `N×P` is an all-or-none upper bound, not an expected count.
+   N=8 is the sample median group size; q is a scenario, not an estimate.
+   Data02 does not provide clean individual responder counts (the VR columns
+   do not match Npenguins in 27/139 call rows), so the independent-bird
+   conversion is an assumption, not a measurement.
+8. **Non-monotone CI bounds.** Some P CI endpoints are not monotone in
+   distance, so an envelope can have more than one crossing. Radii are defined
+   as the **largest** crossing. This affects only a few P-only crossings.
+9. **Q3 bootstrap size.** P CIs use 200 bootstrap replicates; Monte Carlo error
+   in the CI endpoints is not propagated separately.
 10. **E is an index, not a probability.** Its scale is the product of two
     bounded factors; comparisons are meaningful, absolute probability
     statements are not.
 
-## 11. File manifest
+## 13. File manifest
 
 | File | Rows | Content |
 |---|---|---|
 | `q4_index_v2.csv` | 39 | call_type × 13 distances; F/F_low/F_high, P/P_low/P_high, E/E_low/E_high, support_status |
-| `q4_radius_v2.csv` | 9 | threshold × call_type; point radius, joint lower/upper, statuses, F-only/P-only decomposition |
-| `q4_responders_v2.csv` | 468 | call_type × 13 distances × N{{3,8,15}} × q{{0.3,0.5,0.7,1.0}}; P, expected and CI range |
-| `q4_scen_v2.csv` | 36 | threshold × decay × call_type; point radius, low/high, statuses |
-| `q4_sensitivity.csv` | 36 | weight scheme × threshold × call_type; radius, weights, fitted parameters |
-| `figures/F_index_v2.pdf` | — | F(d) and E(d) with envelopes and thresholds |
-| `figures/F_radius_v2.pdf` | — | point radius, upper bound, NC, old 0.5 radius |
-| `figures/F_scen_v2.pdf` | — | radius vs decay for 3 thresholds × 3 call types |
-| `build_q4_v2.py` | — | deterministic build script |
+| `q4_radius_v2.csv` | 9 | E thresholds 0.5/0.6/0.7; point radius, joint lower/upper, statuses, P-only/F-only decomposition |
+| `q4_recognition_v2.csv` | 9 | F=0.5/0.6/0.7 recognition radius, k-profile/model-form range, same-estimator CI |
+| `q4_responders_v2.csv` | 513 | grid (468) + d* scenario rows (36) + d* independent-bird rows (9) |
+| `q4_scen_v2.csv` | 36 | F-threshold × decay × call_type; point radius, range, statuses, scaled threshold |
+| `q4_scen_e_v2.csv` | 12 | E=0.5 × decay × call_type; point, P-only and F/P upper radii |
+| `q4_sensitivity.csv` | 36 | canonical equal/Q1-information/entropy schemes; E=0.5 and F=0.5/0.6/0.7 radii; old references |
+| `q4_input_snapshot.csv` | 10 | input file, mtime, size, SHA-256 prefix, row count |
+| `figures/F_index_v2.pdf` | — | F(d), E(d), envelopes, E=0.5 and unreachable 0.6/0.7 levels |
+| `figures/F_radius_v2.pdf` | — | (a) E=0.5 effectiveness radius with ranges; (b) F recognition radii 0.5/0.6/0.7 |
+| `figures/F_scen_v2.pdf` | — | recognition radius vs decay for 3 F thresholds × 3 call types |
+| `figures/F_scen_e_v2.pdf` | — | E=0.5 effectiveness radius vs decay (point, P-upper, F/P upper) |
+| `build_q4_v2.py` | — | deterministic, repo-relative build script |
 | `notes.md` | — | this file |
 
 All figures are vector PDFs with DejaVu Sans and `pdf.fonttype=42`.
@@ -1129,14 +1655,24 @@ All figures are vector PDFs with DejaVu Sans and `pdf.fonttype=42`.
 
 print("wrote q4_index_v2.csv rows=%d" % len(index_df))
 print("wrote q4_radius_v2.csv rows=%d" % len(radius_df))
+print("wrote q4_recognition_v2.csv rows=%d" % len(recognition_df))
 print("wrote q4_responders_v2.csv rows=%d" % len(resp_df))
 print("wrote q4_scen_v2.csv rows=%d" % len(scen_df))
+print("wrote q4_scen_e_v2.csv rows=%d" % len(scen_e_df))
 print("wrote q4_sensitivity.csv rows=%d" % len(sens_df))
 print("max |equal composite - q2_composite_v2| = %.3e" % max_comp_diff)
 for ct in CALLS:
     r = radius_df[(radius_df.threshold == 0.5) & (radius_df.call_type == ct)].iloc[0]
-    print("r(0.5) %-4s point %.2f low %s high %.1f (%s/%s)"
-          % (ct, r["radius"], r["radius_low"], r["radius_high"],
-             r["radius_low_status"], r["radius_high_status"]))
-print("old radii reproduced:", {ct: round(old_method[ct], 3) for ct in CALLS})
+    print("E=0.5 %-4s point %.2f  P-upper %.1f  F/P-upper %.1f  (low %s)"
+          % (ct, r["radius"], r["radius_p_high"], r["radius_high"],
+             r["radius_low_status"]))
+for ct in CALLS:
+    vals = [recognition_df[(recognition_df.threshold == t)
+                           & (recognition_df.call_type == ct)].radius.iloc[0]
+            for t in THRESHOLDS]
+    print("F thresholds %-4s %.1f / %.1f / %.1f" % (ct, *vals))
+for scheme in ["equal", "q1_information", "entropy"]:
+    print("weights %-15s E=0.5: %.2f / %.2f / %.2f"
+          % (scheme, *(sens_e[(scheme, ct)]["radius"] for ct in CALLS)))
+print("old radii reproduced:", {ct: round(old_radius_method[ct], 3) for ct in CALLS})
 print("figures:", sorted(p.name for p in FIG.glob("*.pdf")))

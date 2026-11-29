@@ -849,11 +849,16 @@ def _wilson(k, n, z=1.96):
 
 
 def run_figures():
+    import sys
+
     import matplotlib
     matplotlib.use("Agg")
     import matplotlib.pyplot as plt
-    plt.rcParams["font.family"] = "DejaVu Sans"
-    plt.rcParams["pdf.fonttype"] = 42
+
+    sys.path.insert(0, str(ROOT / "paper_work" / "style"))
+    import sci_style
+
+    sci_style.apply_style()
     FIG.mkdir(parents=True, exist_ok=True)
     d = load_data()
 
@@ -862,7 +867,10 @@ def run_figures():
                  ("headsup", "HeadsUpYesNo", "Heads-up"),
                  ("vocal", "VocalYesNo", "Vocalisation"),
                  ("approach", "ApproachYesNo", "Approach")]
-    colors = {"call": "#2ca02c", "control": "#999999"}
+    colors = {"call": sci_style.COLORS["flat"],
+              "control": sci_style.COLORS["control"]}
+    fills = {"call": sci_style.FILLS["flat"],
+             "control": sci_style.FILLS["control"]}
     fig, axes = plt.subplots(2, 2, figsize=(10, 8))
     for ax, (bname, col, label) in zip(axes.ravel(), behaviors):
         x = np.arange(len(CONTEXTS))
@@ -877,19 +885,25 @@ def run_figures():
             err = [[r - lo for r, lo in zip(rates, lows)],
                    [hi - r for r, hi in zip(rates, highs)]]
             ax.bar(x + (j - 0.5) * width, rates, width, yerr=err,
-                   label=typ, color=colors[typ], alpha=0.85, capsize=3)
+                   label=typ, color=fills[typ], edgecolor=colors[typ],
+                   linewidth=0.8,
+                   error_kw=dict(ecolor=colors[typ], lw=1.0, capthick=1.0),
+                   capsize=3)
         for i, ctx in enumerate(CONTEXTS):
             n = int(len(d[(d["Type"] == "call") & (d["Context"] == ctx)]))
             ax.text(i, -0.06, f"n={n}", ha="center", va="top", fontsize=8)
         ax.set_xticks(x); ax.set_xticklabels(CONTEXTS, fontsize=9)
         ax.set_ylabel("Response rate"); ax.set_ylim(-0.12, 1.02)
-        ax.set_title(label, fontsize=11)
+        ax.set_title(label, fontsize=10, loc="left")
         ax.legend(frameon=False, fontsize=8)
-        ax.grid(axis="y", alpha=0.25)
+        ax.grid(axis="y", alpha=0.6)
+        sci_style.soften(ax)
+    for ax, letter in zip(axes.ravel(), "abcd"):
+        sci_style.panel_label(ax, letter)
     fig.suptitle("Response rate by context: call vs control "
-                 "(95% Wilson CI)", fontsize=12)
+                 "(95% Wilson CI)", fontsize=10.5)
     fig.tight_layout(rect=[0, 0, 1, 0.96])
-    fig.savefig(FIG / "F6_v2.pdf", format="pdf", bbox_inches="tight")
+    fig.savefig(FIG / "F6_v2.pdf", format="pdf", **sci_style.SAVEFIG)
     plt.close(fig)
     print("[fig] wrote F6_v2.pdf")
 
@@ -897,7 +911,9 @@ def run_figures():
     call = d[d["Type"] == "call"]
     resp = call[call["HeadsUpYesNo"] == 1]
     fig, ax = plt.subplots(figsize=(8, 5))
-    palette = {50: "#1f77b4", 100: "#ff7f0e", 150: "#2ca02c"}
+    # Distance is ordinal, so use the single-hue blue ramp (light -> dark).
+    palette = {50: sci_style.SEQ_BLUE[3], 100: sci_style.SEQ_BLUE[4],
+               150: sci_style.SEQ_BLUE[5]}
     for dist in KEY_DISTANCES:
         g = resp[resp["Distance"] == dist]
         times = np.sort(g["HeadsUpLatency"].to_numpy(float))
@@ -919,17 +935,19 @@ def run_figures():
     ax.set_ylabel("P(latency > t | responded)")
     ax.set_title("Heads-up latency among responders by distance\n"
                  "(conditional on responding; no censoring time assumed)",
-                 fontsize=11)
+                 fontsize=10)
     ax.set_ylim(0, 1.05)
     ax.legend(title="Distance", frameon=False)
-    ax.grid(alpha=0.25)
+    ax.grid(alpha=0.6)
     ax.text(0.98, 0.72,
             "Non-responders excluded. The observation window is not recorded,\n"
             "so no censoring time is imputed.",
             transform=ax.transAxes, ha="right", va="top", fontsize=7.5,
-            bbox=dict(boxstyle="round", fc="white", ec="0.7", alpha=0.9))
+            bbox=dict(boxstyle="round", fc=sci_style.SURFACE,
+                      ec=sci_style.GRID, alpha=0.95))
+    sci_style.soften(ax)
     fig.tight_layout()
-    fig.savefig(FIG / "F7_v2.pdf", format="pdf", bbox_inches="tight")
+    fig.savefig(FIG / "F7_v2.pdf", format="pdf", **sci_style.SAVEFIG)
     plt.close(fig)
     print("[fig] wrote F7_v2.pdf")
     add_sens("f7_definition", "n_censoring_times_assumed", 0,

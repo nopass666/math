@@ -1,0 +1,98 @@
+% !Mode:: "TeX:UTF-8"
+%% Standalone main file for Section 1 (Introduction), 2026 APMCM Problem C.
+%% Compile inside this directory:  pdflatex main_intro.tex  (twice)
+\documentclass{apmcmthesis}
+
+\usepackage{url}
+\usepackage{enumitem}
+
+% Slightly tighter page for the standalone section preview (two pages).
+\geometry{top=24mm,bottom=24mm,left=28mm,right=28mm}
+
+\newcommand{\doi}[1]{\url{https://doi.org/#1}}
+
+%%%%%%%%%%%% Fill in the competition information %%%%%%%%%%%%
+\tihao{C}
+\baominghao{apmcm263XXXXX}
+
+\begin{document}
+
+\pagestyle{frontmatterstyle}
+
+% Compact layout so that the 900--1200-word introduction fits 1--2 pages.
+\linespread{1.0}\selectfont
+\fontsize{10}{12}\selectfont
+\setlength{\parskip}{0pt}
+
+\begin{center}
+  {\large\bfseries 2026 APMCM Problem C}\\[1pt]
+  {\normalsize Acoustic Communication and Playback Responses of African Penguins at Sea}
+\end{center}
+\vspace{0.2em}
+
+\input{../01_intro.tex}
+
+{\footnotesize
+\setlength{\itemsep}{0pt}
+\begin{thebibliography}{99}
+
+\bibitem{iucn2024}
+IUCN, The IUCN Red List of Threatened Species: \textit{Spheniscus demersus},
+https://www.iucnredlist.org, 2024.
+
+\bibitem{mcinnes2020}
+McInnes A. M., Thiebault A., Cloete T., Pichegru L., Aubin T., McGeorge C.,
+Pistorius P. A., Social context and prey composition are associated with calling
+behaviour in a diving seabird, \textit{Ibis}, 162(3): 1047--1059, 2020.
+\doi{10.1111/ibi.12806}
+
+\bibitem{thiebault2026}
+Thiebault A., Huetz C., Aubin T., Pichegru L., Carpenter-Kling T., McInnes A.,
+Charrier I., Contact and recruit -- the importance of acoustic communication in the
+foraging strategy of a flightless seabird, \textit{Open Research Europe}, 6: 343,
+2026. Version 1; peer review awaiting. \doi{10.12688/openreseurope.24618.1}
+
+\bibitem{favaro2014}
+Favaro L., Ozella L., Pessani D., The vocal repertoire of the African penguin
+(\textit{Spheniscus demersus}): structure and function of calls, \textit{PLoS ONE},
+9(7): e103460, 2014. \doi{10.1371/journal.pone.0103460}
+
+\bibitem{favaro2015}
+Favaro L., Gamba M., Alfieri C., Pessani D., McElligott A. G., Vocal individuality
+cues in the African penguin (\textit{Spheniscus demersus}): a source--filter theory
+approach, \textit{Scientific Reports}, 5: 17255, 2015. \doi{10.1038/srep17255}
+
+\bibitem{aubin2000}
+Aubin T., Jouventin P., Hildebrand C., Penguins use the two-voice system to recognize
+each other, \textit{Proceedings of the Royal Society of London B}, 267(1448):
+1081--1087, 2000. \doi{10.1098/rspb.2000.1112}
+
+\bibitem{kondo2009}
+Kondo N., Watanabe S., Contact calls: information and social function, \textit{Japanese
+Psychological Research}, 51(3): 197--208, 2009.
+\doi{10.1111/j.1468-5884.2009.00399.x}
+
+\bibitem{marler2004}
+Marler P., Bird calls: their potential for behavioral neurobiology, \textit{Annals of
+the New York Academy of Sciences}, 1016(1): 31--44, 2004.
+\doi{10.1196/annals.1298.034}
+
+\bibitem{osiecka2023}
+Osiecka A. N., Briefer E. F., Kidawa D., Wojczulanis-Jakubas K., Seabird's cry:
+repertoire and vocal expression of contextual valence in the little auk
+(\textit{Alle alle}), \textit{Scientific Reports}, 13: 8623, 2023.
+\doi{10.1038/s41598-023-35857-3}
+
+\bibitem{thiebault2019}
+Thiebault A., Charrier I., Pistorius P., Aubin T., At sea vocal repertoire of a
+foraging seabird, \textit{Journal of Avian Biology}, 50(5): e02032, 2019.
+\doi{10.1111/jav.02032}
+
+\bibitem{zenodo}
+Thiebault A., African penguins sea-surface vocalisations and playback experiment at
+sea, Zenodo data set, 2026. \doi{10.5281/zenodo.21376649}
+
+\end{thebibliography}
+}
+
+\end{document}

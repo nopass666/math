@@ -179,66 +179,76 @@ def main() -> int:
     # (a) ratio distribution: not a harmonic
     ax = axes[0]
     ax.hist(ratio, bins=np.arange(1.0, 1.35, 0.02), color=c.COLORS["tv"],
-            edgecolor="white", linewidth=0.4, alpha=0.9)
-    ax.axvline(1.0, color="0.3", linestyle="--", linewidth=1.0,
+            edgecolor="white", linewidth=0.6, alpha=0.92)
+    ax.axvline(1.0, color=c.sci_style.MUTED, linestyle="--", linewidth=1.0,
                label="same frequency (1.0)")
-    ax.axvline(2.0, color="#d62728", linestyle=":", linewidth=1.4,
+    ax.axvline(2.0, color=c.COLORS["mod"], linestyle=":", linewidth=1.4,
                label="second harmonic (2.0)")
     ax.set_xlim(0.95, 2.1)
     ax.set_xlabel("F02 / F01")
     ax.set_ylabel("Two-voice calls")
-    ax.set_title("(a) F02/F01 = 1.07-1.25: not a harmonic")
+    ax.set_title("F02/F01 = 1.07-1.25: not a harmonic")
     ax.legend(fontsize=7.5, loc="upper center")
-    ax.grid(axis="y", alpha=0.25)
+    ax.grid(axis="y", alpha=0.5)
     ax.text(1.55, ax.get_ylim()[1] * 0.72,
-            f"median {ratio.median():.3f}", ha="center", fontsize=8)
+            f"median {ratio.median():.3f}", ha="center", fontsize=8,
+            color=c.sci_style.TEXT)
+    c.soften(ax)
+    c.panel_label(ax, "a")
 
     # (b) Delta versus PulseRate
     ax = axes[1]
-    ax.scatter(pulse, delta, s=32, color=c.COLORS["tv"], marker=c.MARKERS["tv"],
+    ax.scatter(pulse, delta, s=18, color=c.COLORS["tv"], marker=c.MARKERS["tv"],
                edgecolor="white", linewidth=0.4, zorder=3,
                label=f"tv calls with both (n={len(delta)})")
     lim = [10, 55]
-    ax.plot(lim, lim, color="0.45", linestyle="--", linewidth=1.0,
+    ax.plot(lim, lim, color=c.sci_style.MUTED, linestyle="--", linewidth=1.0,
             label="Delta = PulseRate")
     xx = np.linspace(min(pulse) - 2, max(pulse) + 2, 50)
     ax.plot(xx, lr.intercept + lr.slope * xx, color=c.COLORS["mod"],
-            linestyle="-.", linewidth=1.1,
+            linestyle="-.", linewidth=1.6,
             label=f"OLS (slope {lr.slope:.2f}, R2={r2:.2f})")
     ax.set_xlim(lim)
     ax.set_ylim(lim)
     ax.set_xlabel("PulseRate (Hz)")
     ax.set_ylabel("Delta = F02 - F01 (Hz)")
-    ax.set_title("(b) Beat hypothesis: Delta ~ PulseRate")
+    ax.set_title("Beat hypothesis: Delta ~ PulseRate")
     ax.legend(fontsize=7, loc="upper left")
-    ax.grid(alpha=0.2)
+    ax.grid(alpha=0.35)
     ax.text(0.97, 0.03,
             f"Spearman rho={rho:.3f}, p={p_rho:.3f}\n"
             f"permutation p={p_rho_perm:.3f}",
-            transform=ax.transAxes, ha="right", fontsize=7.5)
+            transform=ax.transAxes, ha="right", fontsize=7.5,
+            color=c.sci_style.MUTED)
+    c.soften(ax)
+    c.panel_label(ax, "b")
 
     # (c) Delta vs PulseRate distributions
     ax = axes[2]
     data = [delta, pulse, pm]
     labels = ["Delta (tv)", "PulseRate (tv)", "PulseRate (mod)"]
-    colors = [c.COLORS["tv"], c.COLORS["mod"], c.COLORS["mod"]]
+    colors = [c.COLORS["tv"], c.sci_style.COLORS["violet"], c.COLORS["mod"]]
     markers = [c.MARKERS["tv"], c.MARKERS["tv"], c.MARKERS["mod"]]
     rng_j = np.random.default_rng(c.SEED)
     for i, (vals, lab, col, mk) in enumerate(zip(data, labels, colors, markers)):
         jitter = rng_j.uniform(-0.09, 0.09, len(vals))
         ax.scatter(np.full(len(vals), i) + jitter, vals, s=16, color=col,
-                   marker=mk, alpha=0.65, edgecolor="white", linewidth=0.2)
+                   marker=mk, alpha=0.70, edgecolor="white", linewidth=0.2)
         med = np.median(vals)
-        ax.plot([i - 0.22, i + 0.22], [med, med], color="black", linewidth=1.6)
-        ax.text(i + 0.24, med, f"{med:.1f}", va="center", fontsize=7.5)
+        ax.plot([i - 0.22, i + 0.22], [med, med], color=c.sci_style.TEXT,
+                linewidth=1.6)
+        ax.text(i + 0.24, med, f"{med:.1f}", va="center", fontsize=7.5,
+                color=c.sci_style.TEXT)
     ax.set_xticks(range(3))
     ax.set_xticklabels(labels, fontsize=8)
     ax.set_ylabel("Frequency (Hz)")
-    ax.set_title("(c) Delta tracks the tv pulse-rate scale")
-    ax.grid(axis="y", alpha=0.25)
+    ax.set_title("Delta tracks the tv pulse-rate scale")
+    ax.grid(axis="y", alpha=0.5)
+    c.soften(ax)
+    c.panel_label(ax, "c")
 
     fig.suptitle("Two-voice structure: the second fundamental sits 17-60 Hz "
-                 "above the first, close to the pulse rate", fontsize=11)
+                 "above the first, close to the pulse rate", fontsize=10)
     fig.tight_layout(rect=(0, 0, 1, 0.93))
     c.savefig(fig, "F_beat.pdf")
     plt.close(fig)
