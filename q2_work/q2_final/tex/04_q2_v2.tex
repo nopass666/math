@@ -130,7 +130,7 @@ trend summary of the seven means, not a per-distance law.
 
 \begin{figure}[!ht]
   \centering
-  \includegraphics[width=0.56\textwidth]{F5_v2.pdf}
+  \includegraphics[width=0.48\textwidth]{F5_v2.pdf}
   \caption{Composite fidelity with observed means $\pm$ SD, the logistic fit
   and the $k$-profile 95\% range. The diamond is the observed 256~m mean; its
   maximum and $n$ are annotated. No observed 256~m value exceeds 0.5.}
@@ -147,8 +147,10 @@ $k=0.028$ (0.005429); tv $L=0.2792$, $U=0.7672$, $d_{50}=131.34$~m, $k=0.44$
 concentrated between 128 and 256~m, close to a step. The far-field floors
 0.164/0.230/0.279 follow the observed 256~m means 0.176/0.251/0.279.
 
-Flat's $k$-profile is bounded and narrow (0.016--0.045); mod reaches 4.1; tv touches the grid
-upper bound of 50 without closing. For tv, fixing $k$ between 0.25 and 2.0 and
+Flat's $k$-profile is bounded and narrow (0.016--0.045); both mod and tv touch the grid
+upper bound of 50 without closing (profile lower bounds 0.0082 and 0.0062). The
+difference is only the lower bound and the ridge geometry, not identifiability.
+For tv, fixing $k$ between 0.25 and 2.0 and
 re-optimising $L,U,d_{50}$ changes the weighted SSE by less than
 $4\times10^{-10}$: the data cannot distinguish curves over that steepness
 range. The statement ``tv turns at 131.3~m'' therefore means only ``tv crosses
@@ -182,10 +184,10 @@ Table~\ref{tab:distance} reports the four quantities side by side. At
 $F=0.50$, flat has a point of 92.46~m, a same-estimator 95\% CI of
 90.52--94.50 (width 3.98~m), a $k$-profile range of 84.68--106.81 (22.13~m) and
 a model-form range of 89.41--92.46 (3.05~m). Mod has 144.65~m,
-140.39--149.17 (8.78~m), 128.12--180.08 (51.96~m) and 144.65--158.34
-(13.69~m). tv has 131.77~m, 131.68--131.86 (0.18~m), 128.22--204.09
-(75.86~m) and 131.76--173.05 (41.29~m). The tv interval is 0.18~m wide while
-its $k$-profile spans 75.86~m: the narrow interval says the mean curve crosses
+140.39--149.17 (8.78~m), 128.04--180.08 (52.04~m) and 144.65--158.34
+(13.69~m). tv has 131.77~m, 131.68--131.86 (0.18~m), 128.06--204.09
+(76.03~m) and 131.76--173.05 (41.29~m). The tv interval is 0.18~m wide while
+its $k$-profile spans 76.03~m: the narrow interval says the mean curve crosses
 0.5 precisely, not that the tv distance is known to 0.2~m. Treating 0.18~m as
 the full uncertainty is the most dangerous misreading of the old package.
 
@@ -203,18 +205,18 @@ Call & $\tau$ & Point & Same-estimator 95\% CI & $k$-profile 95\% range & Model-
 flat & 0.50 & 92.46 & 90.52--94.50 & 84.68--106.81 & 89.41--92.46 \\
 flat & 0.60 & 70.90 & 69.12--72.79 & 70.63--79.50 & 67.27--70.90 \\
 flat & 0.70 & 48.88 & 47.12--50.70 & 48.87--54.80 & 47.36--48.88 \\
-mod  & 0.50 & 144.65 & 140.39--149.17 & 128.12--180.08 & 144.65--158.34 \\
-mod  & 0.60 & 121.03 & 118.02--124.17 & 121.03--130.80 & 120.31--121.79 \\
-mod  & 0.70 & 93.59 & 89.69--97.52 & 77.10--127.73 & 81.96--93.59 \\
-tv   & 0.50 & 131.77 & 131.68--131.86 & 128.22--204.09 & 131.76--173.05 \\
-tv   & 0.60 & 129.86 & 129.73--129.99 & 127.97--164.29 & 124.73--133.15 \\
+mod  & 0.50 & 144.65 & 140.39--149.17 & 128.04--180.08 & 144.65--158.34 \\
+mod  & 0.60 & 121.03 & 118.02--124.17 & 121.02--130.80 & 120.31--121.79 \\
+mod  & 0.70 & 93.59 & 89.69--97.52 & 77.10--127.85 & 81.96--93.59 \\
+tv   & 0.50 & 131.77 & 131.68--131.86 & 128.06--204.09 & 131.76--173.05 \\
+tv   & 0.60 & 129.86 & 129.73--129.99 & 127.94--164.29 & 124.73--133.15 \\
 tv   & 0.70 & 127.17 & 126.99--127.34 & 67.43--127.95 & 72.07--127.17 \\
 \bottomrule
 \end{tabular}
 \end{table}
 
 Sensitivity has five layers: (i) the $k$-profile, at 0.50 tv moves between
-128.22 and 204.09~m and mod between 128.12 and 180.08~m; (ii) model form, the
+128.06 and 204.09~m and mod between 128.04 and 180.08~m; (ii) model form, the
 anchored form moves the tv 0.50 upper bound to 173.05~m and the 0.70 lower bound
 to 72.07~m; (iii) replicates, spreads of 33.5--141.4, 106.2--242.4 and
 130.3--244.4~m at 0.50, which measure heterogeneity, not CI; (iv) missingness,
@@ -235,7 +237,7 @@ not ``right-censoring'' and not ``tv reaches at least 256~m''.
 
 \begin{figure}[!ht]
   \centering
-  \includegraphics[width=0.54\textwidth]{F6_v2.pdf}
+  \includegraphics[width=0.46\textwidth]{F6_v2.pdf}
   \caption{Effective distances at the three tiers. Thick bars are the point and
   same-estimator 95\% CI; thin lines the $k$-profile 95\% range; pale bars the
   model-form range. The tv same-estimator intervals are narrower than 0.2~m
@@ -251,8 +253,8 @@ lowest far-field floor ($L=0.164$, 256~m mean 0.176, maximum 0.317), so it is
 unsuitable for long-range transfer regardless of the uncertainty range. The
 criterion-dependent layer: mod is furthest at 0.50 (144.65~m) and tv at 0.60
 and 0.70 (129.86 and 127.17~m). The indistinguishable layer: at 0.50 the mod
-and tv $k$-profile ranges overlap substantially (128.12--180.08 versus
-128.22--204.09) and the model-form ranges overlap (144.65--158.34 versus
+and tv $k$-profile ranges overlap substantially (128.04--180.08 versus
+128.06--204.09) and the model-form ranges overlap (144.65--158.34 versus
 131.76--173.05); the 12.9~m point gap is not a robust ranking. If one answer is
 required: by the reliable criterion or the far-field residual, tv is best
 suited to long-range transfer; by the potential-recognition criterion, mod
@@ -318,6 +320,14 @@ heads-up/mod has 49/1,000 above 200~m under experiment-ID resampling (in-range
 97.5th percentile 191.97~m) and 13/500 under track resampling (188.63~m);
 approach/mod's indicator model has 14/500 under track resampling. The intervals
 are not truncated, but they are not measured behavioural ranges either.
+A further caveat: the joint-bootstrap intervals are conditional on the
+point-$k$ branch. A separate sensitivity refits the behaviour model at the
+$k$-profile bounds ($k_{\mathrm{low}}$ and $k=50$): heads-up flat
+86.7--135.8~m; heads-up mod 149.6--193.4~m and heads-up tv 140.2--177.7~m,
+both with the $k=50$ end below the acoustic floor and the upper end
+right-censored above 200~m; approach flat 43.6--69.7, mod 72.3--128.0 and tv
+81.8--129.8~m; vocal not estimable. Where the $k=50$ end falls below the
+acoustic floor, the finite range is a lower bound.
 
 The distance-gap sensitivity confirms the fragility: adding the pair-level
 absolute gap per 10~m leaves all three coefficients non-significant (vocal
@@ -341,7 +351,7 @@ effect is not significant at 5\%. The behavioural layer is exploratory.
 
 \begin{figure}[!ht]
   \centering
-  \includegraphics[width=0.58\textwidth]{F_behavior_effects.pdf}
+  \includegraphics[width=0.50\textwidth]{F_behavior_effects.pdf}
   \caption{Behavioural layer after separating call-versus-control from
   fidelity. Panel A: call-versus-control odds ratios (filled: no-fidelity
   indicator model; open: indicator + F model; thick: experiment-ID cluster CI;
@@ -402,9 +412,10 @@ identical numbers across layers.
 \section{Limitations}
 \label{sec:q2-limitations}
 
-(i) \emph{The mod and tv steepness is not identified.} Mod's $k$-profile
-reaches 4.1 and tv's exceeds 50; for tv, fixing $k$ between 0.25 and 2.0 changes
-the SSE by less than $4\times10^{-10}$. The steepness is reported to two
+(i) \emph{The mod and tv steepness is not identified.} Both mod's and tv's
+$k$-profiles reach the grid upper bound of 50 (lower bounds 0.0082 and 0.0062);
+for tv, fixing $k$ between 0.25 and 2.0 changes the SSE by less than
+$4\times10^{-10}$. The steepness is reported to two
 significant figures, and $d_{50}$ and the threshold distances are not precise
 physical quantities; the tv 0.5 and 0.6 distances (131.8 and 129.9~m) lie
 between the 128 and 256~m observations and are interpolations.
@@ -429,7 +440,11 @@ within-call slope is negative, all three distances are in the non-positive
 state, and the joint-bootstrap valid fraction is 0.108/0.176. The heads-up and
 approach projections are model-dependent weak tendencies
 (130.1/193.4/140.2~m and 53.1/105.7/129.8~m), differ from the shipped model by
-0.8--32.0~m, and are unstable in the 49 matched pairs.
+0.8--32.0~m, and are unstable in the 49 matched pairs. The joint-bootstrap
+intervals are conditional on the point-$k$ branch; the $k$-profile-bound refit
+moves the heads-up and approach distances by tens of metres
+(Section~\ref{sec:q2-p26}), so the intervals do not cover the full acoustic
+uncertainty.
 
 (v) \emph{The 300 rows are not independent.} They have no recording or batch
 identifier and are not 300 independent field experiments; the same-estimator
@@ -454,28 +469,25 @@ behavioural standard errors are optimistic.
 \section{Conclusion}
 \label{sec:q2-conclusion}
 
-The three fitted curves decline monotonically but with different shapes: flat
+The fitted curves decline monotonically with different shapes: flat
 degrades earliest and most gradually ($d_{50}=74.76$~m, $k=0.022$), mod has the
 latest midpoint ($d_{50}=135.84$~m), and tv has the longest plateau with a
 near-step decline between 128 and 256~m ($k=0.44$, not identified). At the
 minimum-similarity criterion 0.50 the effective distances are 92.46~m (flat),
 144.65~m (mod) and 131.77~m (tv); at the reliable criterion 0.70 they are
-48.88, 93.59 and 127.17~m; point estimates differ from the committed values by
-at most 0.0048~m. Uncertainty must be reported in four parts: the
+48.88, 93.59 and 127.17~m. Uncertainty must be reported in four parts: the
 same-estimator 95\% CIs at 0.50 are 90.52--94.50, 140.39--149.17 and
-131.68--131.86~m; the $k$-profile ranges are 84.68--106.81, 128.12--180.08 and
-128.22--204.09~m; the model-form ranges are 89.41--92.46, 144.65--158.34 and
+131.68--131.86~m; the $k$-profile ranges are 84.68--106.81, 128.04--180.08 and
+128.06--204.09~m; the model-form ranges are 89.41--92.46, 144.65--158.34 and
 131.76--173.05~m. The tv 0.18~m interval is not the full uncertainty; its
-$k$-profile spans 75.86~m. No observed 256~m fidelity exceeds 0.5 (maxima
+$k$-profile spans 76.03~m. No observed 256~m fidelity exceeds 0.5 (maxima
 0.317/0.386/0.419), so the old ``$\ge256$~m right-censored'' claim is
 withdrawn. Flat is worst at long range under every criterion; mod is furthest
 at 0.50; tv is furthest at 0.60/0.70 and has the highest far-field floor
 ($L=0.279$). The mod--tv ordering is a tendency, not an established ranking.
 Behaviourally, the identifiable effect is call versus control (vocal OR 48.14,
 95\% CI 17.13--135.30; heads-up 6.59, 3.55--12.22; approach structurally
-separated), while the within-call slopes are $-1.61$ ($p=0.189$), 2.33
-($p=0.068$) and 4.98 ($p=0.065$). The vocal linked distances are not
-estimable; the heads-up and approach ones are model-dependent projections, not
-measured ranges. Q3's direct distance odds ratios are null (0.9969--1.005) and
-call types do not differ, so Q2's behavioural projections are not validated by
-Q3. The main Q2 conclusions rest on the acoustic layer.
+separated), while the within-call slopes are weak ($-1.61$ to 4.98,
+$p=0.065$--0.189). The vocal linked distances are not estimable; the heads-up
+and approach ones are model-dependent projections. Q3's distance odds ratios
+are null, so these projections are not validated by Q3. 

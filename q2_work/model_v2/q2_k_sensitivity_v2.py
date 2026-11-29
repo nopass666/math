@@ -69,7 +69,7 @@ def main():
     trials_by_scenario = {}
     fits_by_scenario = {}
     for label, params in scenarios.items():
-        trials = behavior.build_trials(params)
+        trials, _ = behavior.build_trials(params)
         trials_by_scenario[label] = trials
         fits_by_scenario[label] = {}
         for behavior_name, column, _ in behavior.BEHAVIORS:
@@ -125,6 +125,14 @@ def main():
                         "point_status": statuses["point"],
                         "k_low_status": statuses["k_low"],
                         "k_high_status": statuses["k_high"],
+                        "range_low_censored": statuses["k_low"] in (
+                            "above_acoustic_ceiling",
+                            "distance_below_5m",
+                        ),
+                        "range_high_censored": statuses["k_high"] in (
+                            "below_acoustic_floor",
+                            "distance_above_200m",
+                        ),
                         "point_near_probability": near_probability["point"],
                         "note": (
                             "Acoustic k-profile sensitivity only: behavior model refitted "
@@ -149,6 +157,7 @@ def main():
                 "k_high_distance_m",
                 "range_low_m",
                 "range_high_m",
+                "range_high_censored",
             ]
         ].to_string(index=False)
     )

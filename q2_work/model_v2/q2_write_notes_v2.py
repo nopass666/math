@@ -605,6 +605,7 @@ def main():
                     "k_high_distance_m",
                     "range_low_m",
                     "range_high_m",
+                    "range_high_censored",
                 ],
                 {
                     "behavior": "Behavior",
@@ -614,17 +615,35 @@ def main():
                     "k_high_distance_m": "k_high (m)",
                     "range_low_m": "Range low",
                     "range_high_m": "Range high",
+                    "range_high_censored": "High censored",
                 },
             )
         )
         lines.append("")
         shifts = (ks["range_high_m"] - ks["range_low_m"]).dropna()
+        censored = ks[ks["range_high_censored"]]
         lines.append(
-            "Across the displayed 50% median scenarios the k-profile range is "
+            "Across the displayed 50% median scenarios the finite k-profile range is "
             f"{shifts.min():.1f}-{shifts.max():.1f} m wide. These ranges are larger "
             "than several of the point-branch bootstrap intervals; they are the "
             "missing ridge uncertainty."
         )
+        if len(censored):
+            lines.append("")
+            label_map = {"vocal": "vocal", "head_up": "heads-up", "approach": "approach"}
+            censored_labels = [
+                f"{label_map.get(r.behavior, r.behavior)}/{r.call_type}"
+                for r in censored.itertuples()
+            ]
+            if len(censored_labels) == 1:
+                censored_text = censored_labels[0]
+            else:
+                censored_text = ", ".join(censored_labels[:-1]) + " and " + censored_labels[-1]
+            lines.append(
+                f"For {censored_text} the k=50 bound falls below the acoustic floor, "
+                "so the true upper end is right-censored (>200 m) and the finite "
+                "range shown is a lower bound."
+            )
         lines.append("")
     lines.append("## 6. Reconciliation with Q3")
     lines.append("")
