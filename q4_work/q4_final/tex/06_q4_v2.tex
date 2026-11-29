@@ -44,7 +44,12 @@ Data02 median (quartiles 3 and 15; range 1--40). \texttt{context="all"} is a
 model-based marginalisation, not an observed-context average. $P$ is the
 probability that the \emph{group} responds at all, not that a given bird
 responds; \texttt{p\_resp} is the mean of 200 robust bootstrap fits and
-\texttt{ci\_low}/\texttt{ci\_high} are the 2.5/97.5 percentiles. Data02
+\texttt{ci\_low}/\texttt{ci\_high} are the 2.5/97.5 percentiles. The index is
+therefore explicitly an \emph{any-response} index. Using all eight
+response-combination probabilities would require a behaviour-weighting rule
+(e.g.\ whether approach and vocalisation count equally), which is outside the
+present index definition; the combination evidence enters only the design
+recommendations. Data02
 \cite{zenodo} contains 139 paired experiments (278 rows) at 13 playback
 distances from 5 to 200~m.
 
@@ -131,8 +136,9 @@ decay (0/5/10/20\%); group size ($N=3/8/15$); and responding proportion
 uses $F'(d)=(1-\delta)F(d)$; effectiveness decay uses $E'(d)=(1-\delta)E(d)$.
 These are different questions. The E scaling is operational: rescaling the
 correlations as $r\to0.8r$ and recomputing the Fisher composite lowers F by
-about 21.0--21.5\%, slightly more than 20\%, so the 20\% E scenario is mildly
-optimistic and is flagged in Section~\ref{sec:q4limits}.
+about 21.0--21.6\% (per-distance 20.1--22.3\%), slightly more than 20\%, so the
+20\% E scenario is mildly optimistic and is flagged in
+Section~\ref{sec:q4limits}.
 
 \subsection{Results}
 \label{sec:q4results}
@@ -164,11 +170,17 @@ becomes, under entropy, mod (62.4) $>$ tv (34.7) $>$ flat (25.2). At $E=0.6$,
 equal weights leave flat unreached, Q1-information reaches all three
 (9.8/49.1/102.3~m), and entropy reaches none ($E(5\,\mathrm{m})=
 0.540/0.591/0.566$). A radius is comparable only within a stated weighting;
-across schemes the honest object is a range.
+across schemes the honest object is a range. A context-stratified sensitivity
+(Q3 context-specific P at $N=8$ with the Q2 point F) gives $E=0.5$ radii flat
+NC/22.81/82.15~m, mod 32.03/65.05/134.26~m and tv 52.68/120.95/131.13~m
+(after/commuting/searching). Context is not significant (stage-1 cluster Wald
+$p=0.187$), so \texttt{context="all"} remains primary and these are sensitivities
+(Chinese report Table~4a;
+\texttt{q4\_context\_}\allowbreak\texttt{sensitivity.csv}).
 
 \begin{figure}[!htbp]
   \centering
-  \includegraphics[width=0.76\textwidth]{F_index_v2.pdf}
+  \includegraphics[width=0.68\textwidth]{F_index_v2.pdf}
   \caption{Communication-effectiveness index on the 5--200~m playback support.
   Top: fidelity $F(d)$ with the $k$-profile/model-form envelope. Bottom:
   $E(d)=F\times P$ with the joint envelope; the dashed line is $E=0.5$ and the
@@ -238,7 +250,10 @@ identified. The old audit values 66.4/123.9/174.0~m are reproduced exactly as a
 seven-node PCHIP artifact of the old grid; the continuous P-only solve gives
 66.5/125.0/130.5~m, and the tv difference (174.0 versus 130.5) comes from the
 old 128-to-256~m gap while F falls sharply just after 131~m. Both decompositions
-are in the CSV.
+are in the CSV. The tv joint upper bound (175.2~m) is a conservative model-form
+bound driven by anchored logistic3 (weighted SSE 0.01983 versus 0.00719 for
+logistic4); the tv P-only lower bound has a non-monotone pocket at 49.2~m, but
+the joint lower envelope never reaches 0.5.
 
 The F recognition radii at 0.5/0.6/0.7 are flat 92.5/70.9/48.9~m, mod
 144.6/121.0/93.6~m and tv 131.8/129.9/127.2~m; all nine are finite. The
@@ -261,7 +276,7 @@ more than the change of P over the relevant distance range.
 
 \begin{figure}[!htbp]
   \centering
-  \includegraphics[width=0.76\textwidth]{F_radius_v2.pdf}
+  \includegraphics[width=0.68\textwidth]{F_radius_v2.pdf}
   \caption{(a) $E=0.5$ effectiveness radius with the P-only upper bound
   (dashed) and the joint F/P upper envelope (dotted); the open square is the
   old equal-weight radius. The lower bound is not identified because the lower
@@ -324,12 +339,10 @@ birds respond independently. Near $d^\ast$, P changes slowly (13--18\% over the
 entire support), so the uncertainty in the responder count is dominated by the
 $q$ and $N$ assumptions, not by distance.
 
-We therefore report the all-or-none upper bound first and label it as an upper
-bound, then give $q=0.3$ and the independent-bird inversion as lower-side
-scenarios. The 27/139 discrepancy between VR entries and \texttt{Npenguins} is
-why no individual $q$ can be estimated. A count such as 5.42 is compatible
-with the data only as an upper bound; it is not the expected number of
-responding individuals.
+We report the all-or-none upper bound first, then $q=0.3$ and the
+independent-bird inversion as lower-side scenarios. The 27/139 VR--\texttt{Npenguins}
+discrepancy is why no individual $q$ is estimable; a count such as 5.42 is
+compatible with the data only as an upper bound.
 
 \subsubsection{P4.4 Threshold and correlation-decay scenarios}
 \label{sec:q4p4}
@@ -370,30 +383,29 @@ point curve: the scenario is a fidelity reduction, not a reduction in
 willingness to respond. The within-scenario change in P is therefore zero by
 construction, an assumption rather than an estimate. For reference, P declines
 by only 18.2\%/15.8\%/13.0\% from 5 to 200~m and equals 0.678/0.709/0.742 at
-$d^\ast$; the radius shrinkage is driven by F/E scaling. A scenario in which
-noise also changes responsiveness would require new behavioural data. The decay
-trajectories are shown in supporting Figs.~S1 and S2
-(\texttt{F\_scen\_v2.pdf}, \texttt{F\_scen\_e\_v2.pdf}).
+$d^\ast$; the radius shrinkage is driven by F/E scaling, and a noise effect on
+responsiveness would need new behavioural data. The decay trajectories are
+shown in supporting Figs.~S1 and S2 (\texttt{F\_scen\_v2.pdf},
+\texttt{F\_scen\_e\_v2.pdf}).
 
 \subsubsection{P4.5 Experimental improvements}
 \label{sec:q4p5}
 
 Table~\ref{tab:q4exp} lists seven improvements, each with a quantitative basis,
 an applicability condition and a limitation. The design is strong on the
-call-versus-control contrast but thin at long distance, at the level of
-individual response, and in the observation window. At 150~m there are eight
-call trials with six any-responses (6/8) but only one heads-up event (1/8);
-this is sparse sampling, not a communication boundary. At 200~m there are five
-call trials with five any-responses and one heads-up event. The pooled distance
-odds ratio is 0.997 per metre (95\% CI 0.989--1.005, $p=0.459$): the data are
-compatible with a shallow decline and with no decline, and only added
-replication can separate them.
+call-versus-control contrast but thin at long distance and in the observation
+window. At 150~m there are eight call trials with six any-responses (6/8) but
+only one heads-up event (1/8); this is sparse sampling, not a communication
+boundary. At 200~m there are five call trials with five any-responses and one
+heads-up event. The pooled distance odds ratio is 0.997 per metre (95\% CI
+0.989--1.005, $p=0.459$): the data are compatible with a shallow decline and
+with no decline, and only added replication can separate them.
 
 \begin{table}[!htbp]
   \centering
   \scriptsize
   \setlength{\tabcolsep}{3pt}
-  \renewcommand{\arraystretch}{1.03}
+  \renewcommand{\arraystretch}{1.0}
   \caption{Seven experimental improvements (EXP1--EXP7), with quantitative
   basis, applicability conditions and limitations. Counts are from Data02;
   model quantities are from the Q3/Q4 tables in the Chinese report,
@@ -422,24 +434,22 @@ rules, not measured causal effects. The two quantitative anchors are the radii
 and the 20\% stress scenario. For effective communication, use the $E=0.5$
 radii (39.83/91.98/128.06~m) with the joint upper envelope (73.6/140.1/175.2~m)
 as a precautionary buffer. For signal recognition, use the $F=0.5$ radii
-(92.5/144.6/131.8~m) and say so explicitly; the flat effectiveness radius is
-only 43\% of its recognition radius, so the two cannot be interchanged.
+(92.5/144.6/131.8~m) and say so explicitly; the two cannot be interchanged.
 
-Noise and vessel measures must be presented as a scenario, not a dose-response.
-The data contain no noise, vessel or sea-state measurement. The defensible
-statement is conditional: if noise acts by reducing cross-representation
-correlation, the entropy weighting and the 20\% decay case bracket a plausible
-range, and the point all-below-0.5 result must be reported with the upper-bound
-radii (36.5/82.1/126.8~m P-only; 42.4/127.8/127.9~m joint). The 0/139 control
-approach is a sample zero, not a structural impossibility; its exact 95\% upper
-bound is 2.62\%, so it cannot support a claim that calls never attract birds or
-that playback is a safe deterrent.
+Noise and vessel measures are scenarios, not dose-response: no noise, vessel or
+sea-state measurement enters the data. The defensible statement is conditional:
+if noise reduces cross-representation correlation, the entropy weighting and the
+20\% decay case bracket a plausible range, and the point all-below-0.5 result
+must be reported with the upper-bound radii (36.5/82.1/126.8~m P-only;
+42.4/127.8/127.9~m joint). The 0/139 control approach is a sample zero (exact
+95\% upper bound 2.62\%), not structural impossibility; it cannot support a claim
+that calls never attract birds or that playback is a safe deterrent.
 
 \begin{table}[!htbp]
   \centering
   \scriptsize
   \setlength{\tabcolsep}{3pt}
-  \renewcommand{\arraystretch}{1.03}
+  \renewcommand{\arraystretch}{1.0}
   \caption{Seven conservation recommendations (CON1--CON7), with quantitative
   basis, applicability conditions and limitations. Radii are model-based
   indices, not measured habitat boundaries.}
@@ -473,12 +483,11 @@ coincide.
 For management, the defensible object is a screening range, not a line. The
 point radius is the centre, the joint upper envelope the precautionary buffer,
 and the weight span (18.8--128.9~m) the model uncertainty. The radii are not
-measured habitat-use boundaries, and the analysis contains no noise or vessel
-measurement; a buffer in metres should be tied to a stated weighting, threshold
-and group-size assumption. Foraging-habitat protection can use the flat-based
-radius where flat calls dominate the communication window and the tv-based
-radius where two-voice calls dominate, but neither is a causal fitness
-threshold.
+habitat-use boundaries, and no noise or vessel measurement enters the analysis;
+a buffer should state its weighting, threshold and group-size assumption.
+Foraging-habitat protection can use the flat-based radius where flat calls
+dominate and the tv-based radius where two-voice calls dominate, but neither is
+a causal fitness threshold.
 
 The Q1--Q4 chain is explicit: Q1 defines the call types, Q2 turns structure into
 fidelity, Q3 turns playback into response probability, and Q4 multiplies the
@@ -508,10 +517,10 @@ and the index support remain bounded by design.
   \item Behavioural support is 5--200~m. E, P and all E radii are undefined
   outside it; 4~m and 256~m have no response prediction. F-only recognition
   radii use the 4--256~m acoustic support.
-  \item The analysis is observational and the scenarios are hypothetical. No
-  noise, vessel or sea-state measurement enters the data; 20\% decay is a
-  stress test. $E'=(1-\delta)E$ is slightly optimistic relative to rescaling
-  correlations ($r\to0.8r$ lowers F by 21.0--21.5\%).
+  \item The analysis is observational: no noise, vessel or sea-state
+  measurement enters the data, and 20\% decay is a stress test. $E'=(1-\delta)E$
+  is slightly optimistic relative to rescaling correlations (F falls
+  21.0--21.6\%).
   \item The envelopes are not joint confidence regions. F mixes a profile
   likelihood range with a model-selection range; P is a 200-replicate bootstrap
   interval; the envelope claims no joint coverage. Some P intervals are

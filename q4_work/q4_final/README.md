@@ -9,7 +9,7 @@ analysis CSVs, with Q2 v2 / Q3 v2 tables where a recommendation cites them.
 
 | Path | Description |
 |---|---|
-| `Q4_REPORT.md` | Chinese academic report (~9,100 Chinese characters): title, abstract, keywords, sections 1–7, Appendix A (traceability A1–A30), B (reproduction commands), C (file list). Embeds all four Q4 figures. |
+| `Q4_REPORT.md` | Chinese academic report (~9,600 Chinese characters): title, abstract, keywords, sections 1–7, Appendix A (traceability A1–A31), B (reproduction commands), C (file list). Embeds all four Q4 figures and the context-sensitivity table (Table 4a). |
 | `tex/main_q4.tex` | English section master file (abstract, contents, bibliography) |
 | `tex/06_q4_v2.tex` | English section body: data/index construction, methods, P4.1–P4.6, discussion, limitations, conclusion |
 | `tex/main_q4.pdf` | Compiled PDF: 10 pages total, **8 body pages** (body page numbers 1–8; front matter 2 pages) |
@@ -18,6 +18,7 @@ analysis CSVs, with Q2 v2 / Q3 v2 tables where a recommendation cites them.
 | `figures/F_radius_v2.pdf` | (a) E=0.5 effectiveness radius with P-only and F/P upper bounds; (b) F=0.5/0.6/0.7 recognition radii |
 | `figures/F_scen_v2.pdf` | Recognition radius vs correlation decay, 3 F thresholds × 3 call types |
 | `figures/F_scen_e_v2.pdf` | E=0.5 effectiveness radius vs decay (point, P-upper, F/P upper) |
+| `q4_context_sensitivity.csv` | Context-stratified E=0.5 sensitivity (after/commuting/searching/all), from Q3 v2 context-specific P at N=8 and the Q2 point F curve |
 
 The Chinese report embeds all four figures. The English section embeds
 `F_index_v2.pdf` (Fig. 1) and `F_radius_v2.pdf` (Fig. 2) and cites
@@ -56,6 +57,10 @@ same text runs much longer.
 - **Weight sensitivity (E=0.5)**: equal 39.83/91.98/128.06 m; Q1-information
   47.09/100.39/128.91 m; entropy 18.79/66.50/92.65 m (flat cut 52.8%, tv cut
   27.7%). At F=0.7 the ranking flips under entropy.
+- **Context sensitivity (E=0.5)**: flat NC/22.81/82.15 m, mod
+  32.03/65.05/134.26 m, tv 52.68/120.95/131.13 m (after/commuting/searching).
+  Q3's stage-1 context Wald test is not significant (p=0.187), so
+  context="all" remains the primary marginalisation and these are sensitivities.
 - **20% decay**: all point E values below 0.5 (E(5 m) = 0.4759/0.4989/0.4894;
   mod margin 0.00107); P-upper radii 36.5/82.1/126.8 m; joint F/P upper
   42.4/127.8/127.9 m. Point-only, not uncertainty-robust.
@@ -104,12 +109,17 @@ files and columns (A1–A30). The main mappings:
 - Weight sensitivity: `q4_work/analysis/q4_sensitivity.csv`
 - Recommendations: `q4_work/analysis/q4_recommendations.csv`
 - Input hashes: `q4_work/analysis/q4_input_snapshot.csv`
+- Context-stratified E=0.5 sensitivity: `q4_work/q4_final/q4_context_sensitivity.csv`
 
 ## Caveats carried into both deliverables
 
 - **E is not a probability.** It is the product of a similarity and a
   group-level response probability; E=0.5 is an effectiveness criterion, not a
   success rate.
+- **The index is an any-response index.** Using all eight response-combination
+  probabilities would require a behaviour-weighting rule (e.g. whether approach
+  and vocalisation count equally), which is outside the present definition; the
+  combination evidence is used only in the design recommendations.
 - **The lower bound is not identified.** The joint lower envelope is below 0.5
   at 5 m for all call types and never crosses; the lower radius is undefined,
   not zero.
@@ -123,7 +133,8 @@ files and columns (A1–A30). The main mappings:
   prediction; F-only recognition radii use the 4–256 m acoustic support.
 - **The analysis is observational.** No noise, vessel or sea-state measurement
   enters the data; 20% decay is a stress scenario, and E'=(1−δ)E is slightly
-  optimistic relative to rescaling correlations (F falls 21.0–21.5%).
+  optimistic relative to rescaling correlations (F falls 21.0–21.6%;
+  per-distance 20.1–22.3%).
 - **Envelopes are not joint CIs.** F mixes a profile-likelihood range with a
   model-form range; P is a 200-replicate bootstrap interval; the outer envelope
   claims no joint coverage.

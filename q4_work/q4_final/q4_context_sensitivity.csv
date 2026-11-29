@@ -1,0 +1,13 @@
+call_type,context,radius_m,status,e_at_5m,p_at_5m,p_at_200m,f_method,p_method,note
+flat,after,,not_crossed,0.4956,0.5793,0.4439,Q2 v2 equal-weight Fisher-z logistic4 point curve,Q3 v2 context-specific logit at Npenguins=8,E(5 m) below 0.5; no crossing on 5-200 m
+flat,commuting,22.81,crossed,0.5434,0.6352,0.4952,Q2 v2 equal-weight Fisher-z logistic4 point curve,Q3 v2 context-specific logit at Npenguins=8,largest crossing
+flat,searching,82.15,crossed,0.7916,0.9254,0.8637,Q2 v2 equal-weight Fisher-z logistic4 point curve,Q3 v2 context-specific logit at Npenguins=8,largest crossing
+flat,all,39.83,crossed,0.5949,0.6955,0.5690,Q2 v2 equal-weight Fisher-z logistic4 point curve,Q3 v2 context-free logit at Npenguins=8,primary marginalisation
+mod,after,32.03,crossed,0.5227,0.6302,0.4936,Q2 v2 equal-weight Fisher-z logistic4 point curve,Q3 v2 context-specific logit at Npenguins=8,largest crossing
+mod,commuting,65.05,crossed,0.5676,0.6844,0.5445,Q2 v2 equal-weight Fisher-z logistic4 point curve,Q3 v2 context-specific logit at Npenguins=8,largest crossing
+mod,searching,134.26,crossed,0.7778,0.9378,0.8931,Q2 v2 equal-weight Fisher-z logistic4 point curve,Q3 v2 context-specific logit at Npenguins=8,largest crossing
+mod,all,91.98,crossed,0.6237,0.7520,0.6334,Q2 v2 equal-weight Fisher-z logistic4 point curve,Q3 v2 context-free logit at Npenguins=8,primary marginalisation
+tv,after,52.68,crossed,0.5190,0.6764,0.5436,Q2 v2 equal-weight Fisher-z logistic4 point curve,Q3 v2 context-specific logit at Npenguins=8,largest crossing
+tv,commuting,120.95,crossed,0.5581,0.7274,0.5932,Q2 v2 equal-weight Fisher-z logistic4 point curve,Q3 v2 context-specific logit at Npenguins=8,largest crossing
+tv,searching,131.13,crossed,0.7303,0.9519,0.9126,Q2 v2 equal-weight Fisher-z logistic4 point curve,Q3 v2 context-specific logit at Npenguins=8,largest crossing
+tv,all,128.06,crossed,0.6117,0.7973,0.6936,Q2 v2 equal-weight Fisher-z logistic4 point curve,Q3 v2 context-free logit at Npenguins=8,primary marginalisation
