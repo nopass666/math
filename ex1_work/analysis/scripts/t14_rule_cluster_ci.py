@@ -49,6 +49,13 @@ def main() -> int:
         boot[b] = pooled.mean()
     lo, hi = np.quantile(boot, [0.025, 0.975])
 
+    # call-level reference interval is read from q1_rule.csv, never re-typed
+    rule_csv = pd.read_csv(c.ANALYSIS_DIR / "q1_rule.csv")
+    acc_row = rule_csv[(rule_csv["section"] == "metric")
+                       & (rule_csv["item"] == "accuracy")].iloc[0]
+    call_lo = float(acc_row["ci_low"])
+    call_hi = float(acc_row["ci_high"])
+
     rows = [
         {
             "scheme": "point_estimate",
@@ -76,8 +83,8 @@ def main() -> int:
         {
             "scheme": "call_level_bootstrap_reference",
             "accuracy": round(acc, 6),
-            "ci_low": 0.898148,
-            "ci_high": 0.981481,
+            "ci_low": round(call_lo, 6),
+            "ci_high": round(call_hi, 6),
             "n_boot": 2000,
             "n_dates": len(unique_dates),
             "n_calls": len(df),

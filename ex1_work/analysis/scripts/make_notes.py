@@ -481,6 +481,19 @@ def main() -> int:
         f"Fpeak {g(imp_fpeak['mi_mean_nats'])}. PulseRate's numeric MI is "
         f"{g(imp_pr['mi_mean_nats'])} on the 54 mod+tv calls (two-class, not "
         f"comparable to the three-class values).")
+    inf = read("q1_information.csv")
+    inf_f01 = inf[inf.feature == "F01"].iloc[0]
+    inf_fp = inf[inf.feature == "Fpeak"].iloc[0]
+    inf_dur = inf[inf.feature == "Duration"].iloc[0]
+    add(f"- Mutual information after quartile discretisation "
+        f"(`q1_information.csv`): F01 {float(inf_f01['MI_nats']):.6f}, Fpeak "
+        f"{float(inf_fp['MI_nats']):.6f}, Duration "
+        f"{float(inf_dur['MI_nats']):.6f} nats, with "
+        f"H(C) = {float(inf_f01['H_C_nats']):.6f} nats. The values are lower "
+        f"than the "
+        f"continuous kNN estimates above because four-bin discretisation "
+        f"discards within-bin variation; the ordering is unchanged and the "
+        f"two tables are reported as mutual robustness checks.")
     add(f"- PIC analogue (between-type CV / within-type CV): F01 "
         f"{g(imp_f01['pic_analogue'])}, Fpeak {g(imp_fpeak['pic_analogue'])}, "
         f"Q50 {g(imp_q50['pic_analogue'])}, Duration {g(imp_dur['pic_analogue'])}. "

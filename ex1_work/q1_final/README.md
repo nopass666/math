@@ -137,7 +137,7 @@ C:\ProgramData\Anaconda3\python.exe -I "C:\Users\admin\Desktop\亚太杯\math\ex
 | 闸门 | 本包对应物 |
 |---|---|
 | G1 可复现 | `analysis/scripts/run_all.py`、`run_ex1.py`、固定种子、`ENV.md`、16 张 CSV + 6 张图 |
-| G2 可追溯 | 中文报告附录 A（77 条：数值 → 文件 → 列/行）；`analysis_notes.md` |
+| G2 可追溯 | 中文报告附录 A（96 条：数值 → 文件 → 列/行）；`analysis_notes.md` |
 | G3 统计有效 | 40.74%/35.25%/置换零分布；BH 校正；ε²、Cliff's δ、Wilks λ；结构性缺失不插补 |
 | G4 要求覆盖 | 中文报告 4.1–4.7 与英文 1.3.1–1.3.7 逐条对应 R1–R7 |
 | G5 外部一致 | `crosswalk/validation.csv`：F/P/E 与 Q4 逐格对齐（≤ 4.9×10⁻⁵），半径 1 位小数一致 |

@@ -38,7 +38,7 @@
 
 ### 2.2 变量与结构性缺失
 
-8 个声学量沿用母表定义：Duration 为示波器上测得的时长（s）；F01 与 F02 为用谐波光标手工测量的第一、第二基频（Hz）；Fpeak 为 180–3000 Hz 平均振幅谱上振幅最大的频率（Hz）；Q25、Q50、Q75 为同一平均谱上能量分布的三分位（Hz）；PulseRate 为幅度调制率（Hz），仅对显示拍或调制的叫声测量。需要强调，F02 不是 F01 的谐波：24 条 two-voice 叫声的 F02/F01 全部落在 1.068–1.247 之间，中位 1.110，没有任何一条接近 2.0（图 4a）。因此本文一律称其为"第二基频"，而不使用"二次谐波"这一在物理上不成立的表述。
+8 个声学量沿用母表定义：Duration 为示波器上测得的时长（s）；F01 与 F02 为用谐波光标手工测量的第一、第二基频（Hz）；Fpeak 为 180–3000 Hz 平均振幅谱上振幅最大的频率（Hz）；Q25、Q50、Q75 为同一平均谱上能量分布的三分位（Hz）；PulseRate 为幅度调制率（Hz），仅对显示拍或调制的叫声测量。需要强调，F02 不是 F01 的谐波：24 条 two-voice 叫声的 F02/F01 全部落在 1.068–1.247 之间，中位 1.110，没有任何一条接近 2.0（图 5a）。因此本文一律称其为"第二基频"，而不使用"二次谐波"这一在物理上不成立的表述。
 
 缺失不是随机的，而是分为两层。第一层是结构性缺失：F02 在 flat 与 modulated 中根本不存在（0/84），在 two-voice 中 24/24 存在；PulseRate 在 flat 中因无幅度调制而完全不定义（0/44）。第二层是普通不可测：modulated 有 6/40、two-voice 有 4/24 条叫声虽有调制，但脉冲序列无法可靠提取。二者必须分开报告：把 84 条 F02 缺失与 44 条脉冲率缺失当作普通缺失去插补，会制造出不存在的声学结构；把 modulated 与 two-voice 的 10 条不可测当作结构缺失，则会高估结构标志的完备性。本文对任何缺失值都不插补，改用两个 0/1 标志 has_F02 与 has_pulse 承载结构信息，数值型 F02 只在 two-voice 内部（n = 24）分析，数值型 PulseRate 只在 modulated 与 two-voice 的可测子集（n = 34 与 n = 20）内比较。
 
@@ -161,9 +161,9 @@ Q2 给出三类叫声的传播保真度 F(d)（四参数 logistic，d 为距离�
 | 对比 | U | p_raw | BH p | Cliff's δ | 方向 |
 |---|---|---|---|---|---|
 | Fpeak flat–mod | 1240 | 0.00128195 | 0.0243571 | 0.409091 | flat > mod |
-| Fpeak flat–tv | 728 | 0.0104577 | 0.0618156 | 0.378788 | flat > tv |
-| F01 flat–tv | 737.5 | 0.00729473 | 0.0618156 | 0.396780 | flat > tv |
-| F01 mod–tv | 659.5 | 0.0130138 | 0.0618156 | 0.373958 | mod > tv |
+| Fpeak flat–tv | 728 | 0.0104577 | 0.0618154 | 0.378788 | flat > tv |
+| F01 flat–tv | 737.5 | 0.00729473 | 0.0618154 | 0.396780 | flat > tv |
+| F01 mod–tv | 659.5 | 0.0130138 | 0.0618154 | 0.373958 | mod > tv |
 | Q50 flat–tv | 701.5 | 0.0263935 | 0.100295 | 0.328598 | flat > tv |
 | PulseRate mod–tv | 279 | 0.278497 | 0.48104 | −0.179412 | tv > mod |
 | 高模 Fpeak flat–mod | 610 | 0.139767 | 0.419301 | 0.220000 | flat > mod |
@@ -468,8 +468,8 @@ two-voice 的第二个结构标志是第二基频。F02/F01 = 1.068–1.247，�
 | T77 | F 格重建最大绝对误差 | 4.8978e-05 | `crosswalk/validation.csv` | `max_abs_diff`，F(d) 行 |
 | T77a | E 格重建最大绝对误差 | 4.9913e-05 | `crosswalk/validation.csv` | `max_abs_diff`，E(d) 行 |
 | T78 | Fpeak flat–mod：U = 1240，p_raw = 0.00128195，BH = 0.0243571，δ = 0.409091 | 1240；0.00128195；0.0243571；0.409091 | `analysis/q1_pairwise_effects.csv` | `measure=Fpeak`，`subset=all`，`group_a=flat`，`group_b=mod` |
-| T79 | F01 flat–tv：U = 737.5，p_raw = 0.00729473，BH = 0.0618156，δ = 0.396780 | 737.5；0.00729473；0.0618156；0.396780 | `analysis/q1_pairwise_effects.csv` | `measure=F01`，`subset=all`，`group_a=flat`，`group_b=tv` |
-| T79b | Fpeak flat–tv / F01 mod–tv / Q50 flat–tv / PulseRate mod–tv 的 U、p_raw、BH、δ | 728、737.5、701.5、279；0.0104577、0.0130138、0.0263935、0.278497；0.0618156、0.0618156、0.100295、0.48104；0.378788、0.373958、0.328598、−0.179412 | `analysis/q1_pairwise_effects.csv` | 对应 `measure/subset/group_a/group_b` 行 |
+| T79 | F01 flat–tv：U = 737.5，p_raw = 0.00729473，BH = 0.0618154，δ = 0.396780 | 737.5；0.00729473；0.0618154；0.396780 | `analysis/q1_pairwise_effects.csv` | `measure=F01`，`subset=all`，`group_a=flat`，`group_b=tv` |
+| T79b | Fpeak flat–tv / F01 mod–tv / Q50 flat–tv / PulseRate mod–tv 的 U、p_raw、BH、δ | 728、737.5、701.5、279；0.0104577、0.0130138、0.0263935、0.278497；0.0618154、0.0618154、0.100295、0.48104；0.378788、0.373958、0.328598、−0.179412 | `analysis/q1_pairwise_effects.csv` | 对应 `measure/subset/group_a/group_b` 行 |
 | T80 | 高模 Fpeak flat–mod：p_raw = 0.139767，BH = 0.419301，δ = 0.220000 | 0.139767；0.419301；0.220000 | `analysis/q1_pairwise_effects.csv` | `measure=Fpeak`，`subset=high_mode_ge500Hz`，`group_a=flat`，`group_b=mod` |
 | T80b | 高模 Fpeak flat–tv 与 mod–tv：BH = 0.539018、0.855883；δ = 0.163333、−0.037333 | 0.539018；0.855883；0.163333；−0.037333 | `analysis/q1_pairwise_effects.csv` | `subset=high_mode_ge500Hz`，对应 `group_a/group_b` |
 | T81 | F02 flat–tv 优势比 0.000229，95% CI [4.41×10⁻⁶, 0.011919] | 0.000229；4.41e-06；0.011919 | `analysis/q1_structural_or.csv` | `odds_ratio_ha`、`ci_low`、`ci_high`，`measure=F02`，`group_a=flat`，`group_b=tv` |

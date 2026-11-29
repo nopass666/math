@@ -46,3 +46,6 @@ q1_final/tex/review/
 # 文献抓取测试残留
 research/unpaywall/
 research/openalex_test.json
+
+# 验证包装副本
+verify/round2/wrapper/

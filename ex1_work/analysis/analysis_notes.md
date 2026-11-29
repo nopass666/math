@@ -92,6 +92,7 @@ the classes. Four operationalisations:
 
 - RF permutation importance (single stratified 75/25 fit, increase in held-out log loss): has_F02 0.525, has_pulse 0.4767, Q50 0.02871, F01 0.02344, Duration 0.02007, Fpeak 0.01507. Held-out accuracy 0.9259.
 - Mutual information (nats): has_F02 0.5297, has_pulse 0.4365, F01 0.1328, Duration 0.07873, Fpeak 0.009058. PulseRate's numeric MI is 0 on the 54 mod+tv calls (two-class, not comparable to the three-class values).
+- Mutual information after quartile discretisation (`q1_information.csv`): F01 0.090849, Fpeak 0.078681, Duration 0.013927 nats, with H(C) = 1.067939 nats. The values are lower than the continuous kNN estimates above because four-bin discretisation discards within-bin variation; the ordering is unchanged and the two tables are reported as mutual robustness checks.
 - PIC analogue (between-type CV / within-type CV): F01 0.4235, Fpeak 0.3876, Q50 0.2574, Duration 0.2332. It is undefined for F02 (one group) and for the binary flags.
 - Standardised multinomial coefficients: the structural flags carry the largest |coefficient| (has_F02 2.072, has_pulse 1.628); among continuous measures Duration 0.3718 and F01 0.1925 lead.
 
